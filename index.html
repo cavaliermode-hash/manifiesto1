@@ -1807,7 +1807,7 @@ function invHTML(r, vImg){
     b += p(T('A continuación, le presentamos los detalles que <b>MetLife</b> estará cubriendo con base en su registro y alineado a la agenda el cual le adjuntamos.'), 'padding-bottom:4px');
     b += blk('🅿️', 'MetLife estará cubriendo', [['Estacionamiento', r.est ? '<b>Los días del evento</b> · Torre Manacar' : '<b>No aplica</b>'], ['Hospedaje', '<b>No aplica</b>']]);
     b += verde('📅 Cita', 'Jueves 3 de diciembre a las <b>12:00 h</b> · MetLife Torre Manacar, piso 7.');
-    b += blk('🍽️', 'Durante el evento · jueves 3 de diciembre', [['Incluye', '<b>Alimentos programados</b> de acuerdo con la agenda del evento.']]);
+    b += blk('🍽️', 'Durante el evento · jueves 3 de diciembre', [['Incluye', '<b>Alimentos programados</b> de acuerdo con la agenda del evento.'], ['Código de vestimenta', `<b>${e.dc}</b>`]]);
     b += imp(T('Le agradecería una confirmación de recepción de este mensaje.', INK, 'bold'));
     b += p(T('Si necesita más información o tiene preguntas específicas, no dude en ponerse en contacto.'), 'padding-top:8px');
     b += p(T('Continúo a sus órdenes.'), 'padding-top:8px') + p(T('Saludos cordiales,'), 'padding-top:8px');
@@ -1845,7 +1845,7 @@ function invHTML(r, vImg){
   }
   if(hotel && !r.pe2 && !tc && !cta) b += blk('🧳', 'Resguardo de equipaje', [['A su llegada', `Su equipaje será <b>resguardado en el ${esc(HOTEL.n)}</b>, donde se hospedará, para su mayor comodidad en el desplazamiento a la sede del evento; <b>se le entregará a su regreso al hotel</b>.`]]);
   if(hotel && !r.pe2) b += blk('🏨', 'Hospedaje', [['NH T2 Aeropuerto', '<b>Check in 3 dic</b> · <b>Check out 4 dic</b> · 1 noche']]);
-  b += blk('🍽️', 'Durante el evento · jueves 3 de diciembre', [['Incluye', '<b>Alimentos programados</b> de acuerdo con la agenda del evento.']]);
+  b += blk('🍽️', 'Durante el evento · jueves 3 de diciembre', [['Incluye', '<b>Alimentos programados</b> de acuerdo con la agenda del evento.'], ['Código de vestimenta', `<b>${e.dc}</b>`]]);
   if(hotel) b += verde('🚐 Traslado al hotel', 'Al terminar la cena, a las <b>23:00 h</b>, traslado al <b>Hotel NH T2 Aeropuerto</b>.');
   if(cta) b += blk('🚙', 'Regreso por su cuenta', [['Fecha', hotel ? '<b>Viernes 4 de diciembre</b>' : '<b>Jueves 3 de diciembre</b>, al terminar el evento'], ['Desde', '<b>' + (hotel ? esc(HOTEL.n) : 'Sede del evento') + '</b>'], ['Regreso', 'Por su cuenta. <b>No aplica traslado terrestre.</b>']]);
   else if(tc) b += blk('🚐', 'Traslado terrestre de regreso', [['Fecha', hotel ? '<b>Viernes 4 de diciembre</b>' : '<b>Jueves 3 de diciembre</b>'], ['Desde', '<b>' + (hotel ? esc(HOTEL.n) : 'Sede del evento') + '</b>'], ['Hacia', r.pk ? 'La misma dirección de recogida (<b>' + tc + '</b>)' : '<b>' + tc + '</b>'], ['Horario', r.pk && r.pk.rh ? 'Salida' + (hotel ? ' del hotel' : '') + ' a las <b>' + esc(r.pk.rh) + ' h</b>' : 'Se le compartirá <b>al finalizar el evento</b>']]);
@@ -1877,7 +1877,7 @@ function invWa(r){
     L.push('', SEP, '📋 *DETALLES DE SU PARTICIPACIÓN*', SEP, '', 'A continuación, le presentamos los detalles que *MetLife* estará cubriendo con base en su registro y alineado a la agenda el cual le adjuntamos.');
     sec('🅿️', 'MetLife estará cubriendo', [['Estacionamiento', r.est ? '*Los días del evento* · Torre Manacar' : '*No aplica*'], ['Hospedaje', '*No aplica*']]);
     sec('📅', 'Cita', [['', 'Jueves 3 de diciembre a las *12:00 h* · MetLife Torre Manacar, piso 7.']]);
-    sec('🍽️', 'Durante el evento · jueves 3 de diciembre', [['Incluye', '*Alimentos programados* de acuerdo con la agenda del evento.']]);
+    sec('🍽️', 'Durante el evento · jueves 3 de diciembre', [['Incluye', '*Alimentos programados* de acuerdo con la agenda del evento.'], ['Código de vestimenta', `*${e.dc}*`]]);
     L.push('', '*Le agradecería una confirmación de recepción de este mensaje.*');
   } else {
     L.push('', SEP, '📋 *PARA SU PARTICIPACIÓN LE ESTAMOS CONSIDERANDO' + (vuelo ? ' - PROPUESTA DE VUELOS' : '') + '*', SEP);
@@ -1894,7 +1894,7 @@ function invWa(r){
     }
     if(hotel && !r.pe2){ if(!tc && !cta) sec('🧳', 'Resguardo de equipaje', [['A su llegada', `Su equipaje será *resguardado en el ${HOTEL.n}*, donde se hospedará, para su mayor comodidad en el desplazamiento a la sede del evento; *se le entregará a su regreso al hotel*.`]]);
       sec('🏨', 'Hospedaje', [['NH T2 Aeropuerto', '*Check in 3 dic* · *Check out 4 dic* · 1 noche']]); }
-    sec('🍽️', 'Durante el evento · jueves 3 de diciembre', [['Incluye', '*Alimentos programados* de acuerdo con la agenda del evento.']]);
+    sec('🍽️', 'Durante el evento · jueves 3 de diciembre', [['Incluye', '*Alimentos programados* de acuerdo con la agenda del evento.'], ['Código de vestimenta', `*${e.dc}*`]]);
     if(hotel) sec('🚐', 'Traslado al hotel', [['', 'Al terminar la cena, a las *23:00 h*, traslado al *Hotel NH T2 Aeropuerto*.']]);
     if(cta) sec('🚙', 'Regreso por su cuenta', [['Fecha', hotel ? '*Viernes 4 de diciembre*' : '*Jueves 3 de diciembre*, al terminar el evento'], ['Desde', `*${hotel ? HOTEL.n : 'Sede del evento'}*`], ['Regreso', 'Por su cuenta. *No aplica traslado terrestre.*']]);
     else if(tc) sec('🚐', 'Traslado terrestre de regreso', [['Fecha', hotel ? '*Viernes 4 de diciembre*' : '*Jueves 3 de diciembre*'], ['Desde', `*${hotel ? HOTEL.n : 'Sede del evento'}*`], ['Hacia', r.pk ? `La misma dirección de recogida (*${tc}*)` : `*${tc}*`], ['Horario', r.pk && r.pk.rh ? `Salida${hotel ? ' del hotel' : ''} a las *${r.pk.rh} h*` : 'Se le compartirá *al finalizar el evento*']]);
@@ -1936,9 +1936,9 @@ document.addEventListener('click', e => { const b = e.target.closest('[data-cinv
 });
 /* Copiar el texto del WhatsApp de invitación (el mismo que abre el botón de WhatsApp) sin abrir WhatsApp */
 document.addEventListener('click', e => { const b = e.target.closest('[data-cwac]'); if(!b) return; e.preventDefault();
-  const r = DATA[+b.dataset.cwac], msg = $('#cmsg2'), t = invWa(r), h0 = b.innerHTML;
+  const r = DATA[+b.dataset.cwac], msg = $('#cmsg2'), t = window.KO && KO.waSeg ? KO.waSeg(r) : invWa(r), h0 = b.innerHTML;
   const ok = () => { b.innerHTML = '✓'; setTimeout(() => { b.innerHTML = h0; }, 1800);
-    if(msg) msg.innerHTML = `<b>WhatsApp de invitación de ${esc(tcase(r.n))} copiado.</b> Pégalo (Ctrl+V, ⌘V o mantén presionado › Pegar) en el chat de WhatsApp.`; };
+    if(msg) msg.innerHTML = `<b>${window.KO ? 'Información de participación (sin saludo)' : 'WhatsApp de invitación'} de ${esc(tcase(r.n))} copiada.</b> Pégalo (Ctrl+V, ⌘V o mantén presionado › Pegar) en el chat de WhatsApp.`; };
   const txt = () => { const a = document.createElement('textarea'); a.value = t; document.body.appendChild(a); a.select(); try{ document.execCommand('copy'); ok(); }catch(err){} a.remove(); };
   try{ navigator.clipboard.writeText(t).then(ok, txt); }catch(err){ txt(); }
 });
@@ -2824,7 +2824,7 @@ function vFiltra(id){
 document.addEventListener('input', e => { if(VQ[e.target.id]) vFiltra(e.target.id); });
 addEventListener('DOMContentLoaded', () => Object.entries(VQ).forEach(([id, sel]) => { const c = $(sel); if(c) new MutationObserver(() => vFiltra(id)).observe(c, {childList:true, subtree:true}); }));
 /* Botones 📄 PDF, 💬 WhatsApp y ✉️ correo de una persona (Claves y Traslados y pernoctas) */
-function accBtns(i, vuelos){ const n = DATA[i].n; return `<td class="cpdf"><div class="cbx">${vuelos && [DATA[i].ida, DATA[i].reg, DATA[i].c1, DATA[i].c2].some(Boolean) ? `<button class="cvue cvf${CLA_VF.has(i) ? ' on' : ''}" data-cvf="${i}" title="Ver los vuelos de ${esc(tcase(n))}" aria-label="Ver los vuelos de ${esc(tcase(n))}" aria-expanded="${CLA_VF.has(i)}">🛫</button><button class="cvue" data-vpdf="${i}" title="Descargar el PDF de vuelos de ${esc(tcase(n))}" aria-label="PDF de vuelos de ${esc(tcase(n))}">🎫</button>` : ''}${TEL[n] ? '' : '<span class="cwa na" title="Sin teléfono registrado">—</span>'}${TEL[n] ? `<a class="cwa cwainv" href="https://wa.me/52${TEL[n]}?text=${encodeURIComponent(invWa(DATA[i]))}" target="_blank" rel="noopener" title="WhatsApp de INVITACIÓN a ${esc(tcase(n))} (${TEL[n]})" aria-label="WhatsApp de invitación a ${esc(tcase(n))}">📲</a>` : ''}<button class="ccopy cwacp" type="button" data-cwac="${i}" title="Copiar el texto del WhatsApp de INVITACIÓN de ${esc(tcase(n))} (sin abrir WhatsApp)" aria-label="Copiar WhatsApp de invitación de ${esc(tcase(n))}">💬</button><button class="ccopy cinv" type="button" data-cinv="${i}" title="Copiar correo de INVITACIÓN de ${esc(tcase(n))} (con formato y la propuesta de vuelos)" aria-label="Copiar invitación de ${esc(tcase(n))}">📨</button><button class="ccopy" type="button" data-cmail="${i}" title="Copiar correo de CONFIRMACIÓN de ${esc(tcase(n))} (itinerario con claves e información importante)" aria-label="Copiar confirmación de ${esc(tcase(n))}">📋</button></div></td>`; }
+function accBtns(i, vuelos){ const n = DATA[i].n; return `<td class="cpdf"><div class="cbx">${vuelos && [DATA[i].ida, DATA[i].reg, DATA[i].c1, DATA[i].c2].some(Boolean) ? `<button class="cvue cvf${CLA_VF.has(i) ? ' on' : ''}" data-cvf="${i}" title="Ver los vuelos de ${esc(tcase(n))}" aria-label="Ver los vuelos de ${esc(tcase(n))}" aria-expanded="${CLA_VF.has(i)}">🛫</button><button class="cvue" data-vpdf="${i}" title="Descargar el PDF de vuelos de ${esc(tcase(n))}" aria-label="PDF de vuelos de ${esc(tcase(n))}">🎫</button>` : ''}${TEL[n] ? '' : '<span class="cwa na" title="Sin teléfono registrado">—</span>'}${TEL[n] ? `<a class="cwa cwainv" href="https://wa.me/52${TEL[n]}?text=${encodeURIComponent(invWa(DATA[i]))}" target="_blank" rel="noopener" title="WhatsApp de INVITACIÓN a ${esc(tcase(n))} (${TEL[n]})" aria-label="WhatsApp de invitación a ${esc(tcase(n))}">📲</a>` : ''}<button class="ccopy cwacp" type="button" data-cwac="${i}" title="${window.KO ? `Copiar la información de participación de ${esc(tcase(n))} para WhatsApp (sin saludo, para después de la plantilla de bienvenida)` : `Copiar el texto del WhatsApp de INVITACIÓN de ${esc(tcase(n))} (sin abrir WhatsApp)`}" aria-label="Copiar WhatsApp de invitación de ${esc(tcase(n))}">💬</button><button class="ccopy cinv" type="button" data-cinv="${i}" title="Copiar correo de INVITACIÓN de ${esc(tcase(n))} (con formato y la propuesta de vuelos)" aria-label="Copiar invitación de ${esc(tcase(n))}">📨</button><button class="ccopy" type="button" data-cmail="${i}" title="Copiar correo de CONFIRMACIÓN de ${esc(tcase(n))} (itinerario con claves e información importante)" aria-label="Copiar confirmación de ${esc(tcase(n))}">📋</button></div></td>`; }
 function rolBar(){ const el = document.getElementById('rolbar'); if(!el) return;
   const A = DATA.filter(r => !esDec(r)), nD = DATA.length - A.length;
   const c = {}; A.forEach(r => { const k = (r.rol || 'SIN ROL').toUpperCase(); c[k] = (c[k] || 0) + 1; });
@@ -3459,7 +3459,7 @@ $('#creset').addEventListener('click', async () => {
   window.addEventListener('resize', setH);
   if(window.ResizeObserver) new ResizeObserver(setH).observe(h); setH(); requestAnimationFrame(setH);
 })();
-const APP_V = 603;
+const APP_V = 623;
 const PIN_KEY = 'manifiesto-pin';
 const OPEN_PIN = 'abierto'; // acceso abierto: la página ya no pide PIN. Para volver a pedirlo, dejar vacío ('').
 try{ localStorage.removeItem(PIN_KEY); }catch(e){}
@@ -3652,6 +3652,7 @@ const EVK = [
   {k:'agentes', n:'KO Agentes', d:'Miércoles 20 y jueves 21 de enero de 2027', c:'#1F4E8C', sede:'Hotel Barceló Santa Fe', dir:'C. Guillermo González Camarena 300, Álvaro Obregón, CDMX', clima:'9° / 20°', ag:[
     ['Miércoles 20 de enero', [['11:00 – 13:00','Comida de bienvenida · Terraza exterior'],['13:00 – 18:30','Sesión de trabajo · Salón México'],['18:30 – 19:30','Tiempo libre'],['19:30','Cena premiación · Salón México']], 'Dress code: casual de negocios'],
     ['Jueves 21 de enero', [['07:00 – 08:45','Desayuno · Terraza exterior'],['09:00 – 14:00','Sesión de trabajo · Salón México'],['14:00 – 15:30','Comida · Terraza exterior']], 'Dress code: smart casual']]}];
+EVK.forEach(e => { e.dc = 'Smart Casual'; (e.ag || []).forEach(d => { d[2] = 'Dress code: Smart Casual'; }); });
 const SV = p => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`;
 const C = SV('<rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/>');
 const AR = SV('<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>');
@@ -3690,7 +3691,7 @@ const agHTML = e => { if(!e.ag) return '';
     <div class="icard"><span class="ii" aria-hidden="true">📍</span><div><p class="ik">Sede y hotel</p><p class="iv">${e.sede} · ${e.dir}</p></div></div>
     <div class="icard"><span class="ii" aria-hidden="true">🏨</span><div><p class="ik">Hospedaje foráneos</p><p class="iv">Check-in ${x.ci.toLowerCase()} · Check-out ${x.co.toLowerCase()} · ${x.noches} ${x.noches === 1 ? 'noche' : 'noches'}. Locales: no aplica hospedaje.</p></div></div>
     ${e.clima ? `<div class="icard"><span class="ii" aria-hidden="true">🌦️</span><div><p class="ik">Clima</p><p class="iv">${e.clima}</p></div></div>` : ''}
-    <div class="icard dress"><span class="ii" aria-hidden="true">🧳</span><div><p class="ik">Código de vestimenta</p><p class="iv">${dcs.length ? e.ag.filter(d => d[2]).map(([dia, , dc]) => `<b>${dia}:</b> ${dc.replace(/^Dress code:\s*/i, '')}`).join('<br>') : 'Se compartirá más adelante.'}</p></div></div>
+    <div class="icard dress"><span class="ii" aria-hidden="true">🧳</span><div><p class="ik">Código de vestimenta</p><p class="iv">${!dcs.length ? 'Se compartirá más adelante.' : new Set(dcs).size === 1 ? `<b>${dcs[0].replace(/^Dress code:\s*/i, '')}</b>` : e.ag.filter(d => d[2]).map(([dia, , dc]) => `<b>${dia}:</b> ${dc.replace(/^Dress code:\s*/i, '')}`).join('<br>')}</p></div></div>
   </div></section>
   <section class="faq kofaq"><h2>Preguntas frecuentes</h2>${faq.map(([q, r]) => `<details><summary>${q}</summary><p>${r}</p></details>`).join('')}</section>
   <p class="foot kofoot">Sitio informativo operado por la agencia de viajes que coordina el evento ${e.n} 2027 para que sus invitados consulten su itinerario. No es un sitio oficial de MetLife ni de ninguna aerolínea, y no solicita contraseñas de otros servicios ni datos de pago. · <a href="privacidad.html" style="color:inherit">Aviso de privacidad</a></p>`; };
@@ -3846,7 +3847,7 @@ const kFechas = e => e.d.charAt(0).toLowerCase() + e.d.slice(1);
 const kNoches = x => x.noches + (x.noches === 1 ? ' noche' : ' noches');
 const KBYE = (r, e) => (kTipo(r) === 'loc' ? 'Quedamos a sus órdenes para cualquier duda sobre su participación.' : 'Le deseamos un excelente viaje y quedamos a sus órdenes para cualquier duda sobre su itinerario.') + ` Será un gusto contar con su presencia en ${e.n} 2027.`;
 window.KO.bye = r => KBYE(r, evDe(r));
-const KMET = x => `Le recordamos que MetLife cubre únicamente las noches de hotel y los traslados terrestres dentro de las fechas del evento (check in ${x.ci.toLowerCase()} · check out ${x.co.toLowerCase()}).`;
+const KMET = x => `Le recordamos que MetLife cubre únicamente las noches de hotel y los traslados terrestres dentro de las fechas del evento.`;
 const kHtml = () => { const MUT = '#5C6B80', INK = '#16301F', G = '#136c34';
   const T = (t, c = INK, w = 'normal', extra = '') => { const x = `<font color="${c}" face="Calibri" size="2"><span style="font-family:Calibri,Arial,sans-serif;font-size:11pt;font-weight:${w};color:${c};${extra}">${t}</span></font>`; return w === 'bold' ? `<b>${x}</b>` : x; };
   const p = (t, st = '') => `<tr><td style="font-family:Calibri,Arial,sans-serif;font-size:11pt;line-height:1.45;color:${INK};${st}">${t}</td></tr>`;
@@ -3871,7 +3872,16 @@ const kHtml = () => { const MUT = '#5C6B80', INK = '#16301F', G = '#136c34';
       </table></td></tr></table></td></tr></table></td></tr>`; };
   const wrap = b => `<table width="100%" cellpadding="4" cellspacing="0" style="width:100%;max-width:1000px;font-family:Calibri,Arial,sans-serif;font-size:11pt;background:#ffffff">${b}</table>`;
   return {MUT, INK, G, T, p, h2, blk, verde, imp, dia, key, card, wrap}; };
-const kHosp = (r, e, x) => [[e.sede, `<b>Check in ${kCorto(x.ini)}</b> · <b>Check out ${kCorto(x.fin)}</b> · ${kNoches(x)}`]].concat(r.hs ? [['Habitación', esc2(r.hs.replace(/^Habitación\s*/i, '').replace(/^\w/, c => c.toUpperCase()))]] : []);
+const kHsAmt = r => { const m = String(r.hs || '').match(/\$\s?([\d,]+(?:\.\d+)?)/); return m ? +m[1].replace(/,/g, '') : 0; };
+const kMx = n => '$' + n.toLocaleString('es-MX', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+const kHsTxt = (r, x, md) => { const a = kHsAmt(r), B = t => md ? `*${t}*` : `<b>${t}</b>`; if(!a) return '';
+  return `Su hospedaje está considerado en habitación compartida. Si prefiere una ${B('habitación sencilla')} (sin compartir), esta tiene un costo de ${B(kMx(a) + ' por noche')}` + (x.noches > 1 ? ` (${kMx(a * x.noches)} por las ${x.noches} noches del evento)` : '') + `, no incluye desayuno y sería cubierta por su parte. ${B('Le agradeceremos confirmarnos si desea solicitarla')}, para gestionarla con anticipación con el hotel.`; };
+const kHab = (r, md) => { const B = t => md ? `*${t}*` : `<b>${t}</b>`, E = t => md ? t : esc2(t);
+  if(r.hab === 'sencilla') return `${B('Sencilla')} (sin compartir), reservada a su nombre para su estancia durante el evento.`;
+  if(r.hab === 'compartida') return `${B('Compartida')}, de acuerdo con su registro.`;
+  if(r.hab === 'nocomp' || kHsAmt(r)) return `${B('Compartida')}, de acuerdo con el esquema del evento.`;
+  return ''; };
+const kHosp = (r, e, x) => [[e.sede, `<b>Check in ${kCorto(x.ini)}</b> · <b>Check out ${kCorto(x.fin)}</b> · ${kNoches(x)}`]].concat(kHab(r) ? [['Habitación', kHab(r)]] : []);
 const kNotas = r => (r.notas || []).filter(n => n.k === 'ko').map(n => n.t);
 /* INVITACIÓN (correo) */
 const koInv = (r, e) => { const H = kHtml(), {T, p, h2, blk, verde, imp, card} = H, x = KOX[e.k], t = kTipo(r), INK = H.INK, MUT = H.MUT;
@@ -3884,17 +3894,19 @@ const koInv = (r, e) => { const H = kHtml(), {T, p, h2, blk, verde, imp, card} =
     b += p(T('A continuación, le presentamos los detalles que <b>MetLife</b> estará cubriendo con base en su registro y alineado a la agenda del evento.'), 'padding-bottom:4px');
     b += blk('🅿️', 'MetLife estará cubriendo', [['Estacionamiento', r.est ? `<b>Los días del evento</b> · ${e.sede}` : '<b>No aplica</b>'], ['Hospedaje', '<b>No aplica</b> (participante local)']]);
     b += verde('📅 Registro', `<b>${x.reg}</b> · ${e.sede}.`);
-    b += blk('🍽️', 'Durante el evento · ' + kFechas(e).replace(/ de 2027$/, ''), [['Incluye', '<b>Alimentos programados</b> de acuerdo con la agenda del evento.']]);
+    b += blk('🍽️', 'Durante el evento · ' + kFechas(e).replace(/ de 2027$/, ''), [['Incluye', '<b>Alimentos programados</b> de acuerdo con la agenda del evento.'], ['Código de vestimenta', `<b>${e.dc}</b>`]]);
     b += imp(T('Le agradecería una confirmación de recepción de este mensaje.', INK, 'bold'));
   } else {
     b += h2(t === 'vue' ? 'Para su participación le estamos considerando - Propuesta de vuelos' : 'Para su participación le estamos considerando');
     if(t === 'ter') b += blk('🚐', 'Traslado terrestre de llegada', [['Fecha', `<b>${x.ci}</b>`], ['Punto de salida y horario', 'Por confirmar. Se lo compartiremos <b>al cierre del registro</b> del evento.'], ['Hacia', `<b>${e.sede}</b>`]]);
     else { const L = [[r.c1, 'Ida'], [r.ida, 'Ida'], [r.reg, 'Regreso'], [r.c2, 'Regreso']].filter(y => y[0]);
       b += L.length ? L.map(([l, d]) => card(d, l)).join('') + p(T('Horarios en hora local de cada aeropuerto.', MUT), 'font-size:9pt;padding-bottom:4px') : p(T('Su vuelo se encuentra en proceso de emisión.'));
-      b += blk('🧳', 'Su vuelo incluye', [['Boleto de avión', 'Clase <b>turista</b>'], ['Equipaje de mano', 'En cabina, máximo <b>15 kg</b>'], ['Equipaje documentado', 'Si requiere documentar equipaje adicional, podemos agregar una maleta documentada de hasta <b>25 kg</b>; confírmenos si desea incluir este servicio para gestionarlo con anticipación.']]); }
+      b += blk('🧳', 'Su vuelo incluye', [['Boleto de avión', 'Clase <b>turista</b>'], ['Equipaje de mano', 'En cabina, máximo <b>15 kg</b>'], ['Equipaje documentado', 'Si requiere documentar equipaje adicional, podemos agregar una maleta documentada de hasta <b>25 kg</b>; confírmenos si desea incluir este servicio para gestionarlo con anticipación.']]);
+      b += verde('🚐 Traslado aeropuerto – hotel incluido', 'Le esperaremos en la <b>salida de vuelos nacionales</b> con una <b>pancarta con el logotipo del evento</b>. El horario del <b>traslado de regreso al aeropuerto</b> se dará a conocer <b>al concluir las sesiones del evento</b>.'); }
     b += blk('🏨', 'Hospedaje', kHosp(r, e, x));
-    b += blk('🍽️', 'Durante el evento · ' + kFechas(e).replace(/ de 2027$/, ''), [['Incluye', '<b>Alimentos programados</b> de acuerdo con la agenda del evento.']]);
-    if(t === 'ter') b += blk('🚐', 'Traslado terrestre de regreso', [['Fecha', `<b>${x.co}</b>`], ['Desde', `<b>${e.sede}</b>`], ['Horario', 'Se le compartirá <b>al cierre del registro</b>']]);
+    if(kHsAmt(r)) b += blk('🛏️', 'Habitación sencilla (opcional)', [['', kHsTxt(r, x, false)]]);
+    b += blk('🍽️', 'Durante el evento · ' + kFechas(e).replace(/ de 2027$/, ''), [['Incluye', '<b>Alimentos programados</b> de acuerdo con la agenda del evento.'], ['Código de vestimenta', `<b>${e.dc}</b>`]]);
+    if(t === 'ter') b += blk('🚐', 'Traslado terrestre de regreso a su ciudad de origen', [['Fecha', `<b>${x.co}</b>`], ['Punto de salida', `<b>${e.sede}</b>`], ['Destino', 'Su ciudad de origen'], ['Horario', 'Se le confirmará <b>al cierre del registro</b> del evento.']]);
     kNotas(r).forEach(n => { b += blk('📍', 'Observación', [['', `<b>${esc2(n)}</b>`]]); });
     if(t === 'vue'){ b += imp(T('Importante.- ', INK, 'bold') + T('Si desea realizar algún cambio de fecha u horario posterior a su confirmación, esto generará un <b>cargo por cambio</b> y posiblemente <b>diferencia de tarifa</b>, los cuales tendrán que ser cubiertos por su parte.') + '<br><br>' + T(esc2(KMET(x)).replace('MetLife', '<b>MetLife</b>')));
       b += p(T('Esperamos su validación respondiendo con la siguiente leyenda: <b>“Estoy de acuerdo con el itinerario de vuelo, proceder con la compra”</b>.'), 'padding-top:12px'); }
@@ -3922,9 +3934,12 @@ const koConf = (r, e) => { const H = kHtml(), {T, p, h2, blk, verde, dia, key, c
     legs.forEach(([l, d]) => add(l.f, d === 'Ida' ? 1 : 5, (dosClaves(r) && (d === 'Ida' ? l === (r.c1 || r.ida) : l === (r.reg || r.c2)) ? key(d === 'Ida' ? 'Clave de reserva de ida' : 'Clave de reserva de regreso', d === 'Ida' ? r.ci : r.cr) : '') + card(d, l)));
     if(t === 'ter'){ add(x.ini, 1, verde('🚐 Traslado terrestre de llegada', `Desde su ciudad a <b>${e.sede}</b>. El <b>punto de salida y el horario</b> se le compartirán al cierre del registro.`));
       add(x.fin, 5, verde('🚐 Traslado terrestre de regreso', `De <b>${e.sede}</b> a su ciudad. El horario se le compartirá al cierre del registro.`)); }
-    add(x.ini, 2, blk('🏨', 'Hospedaje', kHosp(r, e, x)));
+    if(t === 'vue' && legs.length){ const li = [r.ida, r.c1].find(Boolean), lr = [r.reg, r.c2].find(Boolean);
+      if(li) add(li.f, 1.5, verde('🚐 Traslado aeropuerto – hotel', `A su llegada le esperaremos en la <b>salida de vuelos nacionales</b> con una <b>pancarta con el logotipo del evento</b>, para trasladarle al <b>${e.sede}</b>.`));
+      if(lr) add(lr.f, 4.5, verde('🚐 Traslado hotel – aeropuerto', `Del <b>${e.sede}</b> al aeropuerto. El horario se dará a conocer <b>al concluir las sesiones del evento</b>.`)); }
+    add(x.ini, 2, blk('🏨', 'Hospedaje', kHosp(r, e, x).concat(kHsAmt(r) ? [['Habitación sencilla', `Opcional, ${kMx(kHsAmt(r))} por noche a cubrir por su parte (solo si la solicitó).`]] : [])));
     add(x.fin, 4, blk('🛎️', 'Check-out del ' + e.sede, [['Fecha', `<b>${x.co}</b>`]])); }
-  add(x.ini, 2.5, blk('🍽️', 'Durante el evento · ' + kFechas(e).replace(/ de 2027$/, ''), [['Incluye', '<b>Alimentos programados</b> de acuerdo con la agenda del evento.']]));
+  add(x.ini, 2.5, blk('🍽️', 'Durante el evento · ' + kFechas(e).replace(/ de 2027$/, ''), [['Incluye', '<b>Alimentos programados</b> de acuerdo con la agenda del evento.'], ['Código de vestimenta', `<b>${e.dc}</b>`]]));
   kNotas(r).forEach(n => add(x.ini, 2.8, blk('📍', 'Observación', [['', `<b>${esc2(n)}</b>`]])));
   E.sort((a, c) => a.f.localeCompare(c.f) || a.o - c.o); let fa = null;
   E.forEach(y => { if(y.f !== fa){ fa = y.f; b += dia(y.f); } b += y.h; });
@@ -3936,27 +3951,32 @@ const koConf = (r, e) => { const H = kHtml(), {T, p, h2, blk, verde, dia, key, c
   b += p(T(esc2(KBYE(r, e)).replace(e.n + ' 2027', `<b>${e.n} 2027</b>`))) + (CFG.firma ? p(T(esc2(CFG.firma), G, 'bold', 'font-style:italic'), 'padding-top:6px;padding-bottom:10px') : '');
   return H.wrap(b); };
 /* WhatsApp de INVITACIÓN (mismo formato que el .net) */
-const koInvWa = (r, e) => { const base = location.origin + location.pathname.replace(/[^\/]*$/, ''), SEP = '━━━━━━━━━━━━━━', L = [], x = KOX[e.k], t = kTipo(r);
+const koInvWa = (r, e, seg) => { const base = location.origin + location.pathname.replace(/[^\/]*$/, ''), SEP = '━━━━━━━━━━━━━━', L = [], x = KOX[e.k], t = kTipo(r);
   const sec = (ic, tt, R) => { L.push('', `${ic} *${tt.toUpperCase()}*`, ''); R.forEach(([k, v]) => L.push(k ? `• *${k}:* ${v}` : `• ${v}`)); };
   const fl = (lab, l) => [`${lab === 'IDA' ? '🛫' : '🛬'} *${lab} · ${l.v}*`, '', `• ${fmtDate(l.f)} · ${cityOf(l.o)} ${l.s} h → ${cityOf(l.d)} ${l.l} h`];
   const ev = `*Durante el evento · ${kFechas(e).replace(/ de 2027$/, '')}*`;
-  L.push(`👋 Estimado(a) *${r.n.toUpperCase()}*`, '', 'Esperando se encuentre bien, reciba un cordial saludo' + (CFG.yo ? `, mi nombre es *${CFG.yo}*.` : '.'), '',
+  if(seg) L.push(`Con gusto le comparto las fechas y la sede del evento: *${kFechas(e)}*, en el *${e.sede}* (${e.dir}).`);
+  else L.push(`👋 Estimado(a) *${r.n.toUpperCase()}*`, '', 'Esperando se encuentre bien, reciba un cordial saludo' + (CFG.yo ? `, mi nombre es *${CFG.yo}*.` : '.'), '',
     (CFG.ag ? `Le escribo de *${CFG.ag}* en representación de *MetLife*` : 'Le escribimos en representación de *MetLife*') + ` para dar seguimiento a su participación al evento *${e.n} 2027*, que se llevará a cabo el *${kFechas(e)}* en el *${e.sede}* (${e.dir}).`);
   if(t === 'loc'){
-    L.push('', SEP, '📋 *DETALLES DE SU PARTICIPACIÓN*', SEP, '', 'A continuación, le presentamos los detalles que *MetLife* estará cubriendo con base en su registro y alineado a la agenda del evento.');
-    sec('🅿️', 'MetLife estará cubriendo', [['Estacionamiento', r.est ? `*Los días del evento* · ${e.sede}` : '*No aplica*'], ['Hospedaje', '*No aplica* (participante local)']]);
+    if(seg) L.push('', 'Con base en su registro y alineado a la agenda del evento, *MetLife* estará cubriendo lo siguiente:');
+    else L.push('', SEP, '📋 *DETALLES DE SU PARTICIPACIÓN*', SEP, '', 'A continuación, le presentamos los detalles que *MetLife* estará cubriendo con base en su registro y alineado a la agenda del evento.');
+    sec('🅿️', seg ? 'Estacionamiento y hospedaje' : 'MetLife estará cubriendo', [['Estacionamiento', r.est ? `*Los días del evento* · ${e.sede}` : '*No aplica*'], ['Hospedaje', '*No aplica* (participante local)']]);
     sec('📅', 'Registro', [['', `*${x.reg}* · ${e.sede}.`]]);
-    sec('🍽️', 'Durante el evento · ' + kFechas(e).replace(/ de 2027$/, ''), [['Incluye', '*Alimentos programados* de acuerdo con la agenda del evento.']]);
+    sec('🍽️', 'Durante el evento · ' + kFechas(e).replace(/ de 2027$/, ''), [['Incluye', '*Alimentos programados* de acuerdo con la agenda del evento.'], ['Código de vestimenta', `*${e.dc}*`]]);
     L.push('', '*Le agradecería una confirmación de recepción de este mensaje.*');
   } else {
-    L.push('', SEP, '📋 *PARA SU PARTICIPACIÓN LE ESTAMOS CONSIDERANDO' + (t === 'vue' ? ' - PROPUESTA DE VUELOS' : '') + '*', SEP);
+    if(seg) L.push('', 'Con base en su registro y alineado a la agenda del evento, *MetLife* tiene considerados para usted los siguientes servicios:');
+    else L.push('', SEP, '📋 *PARA SU PARTICIPACIÓN LE ESTAMOS CONSIDERANDO' + (t === 'vue' ? ' - PROPUESTA DE VUELOS' : '') + '*', SEP);
     if(t === 'ter') sec('🚐', 'Traslado terrestre de llegada', [['Fecha', `*${x.ci}*`], ['Punto de salida y horario', 'Por confirmar. Se lo compartiremos *al cierre del registro* del evento.'], ['Hacia', `*${e.sede}*`]]);
     else { const lg = [r.c1, r.ida].filter(Boolean).map(l => fl('IDA', l)).concat([r.reg, r.c2].filter(Boolean).map(l => fl('REGRESO', l)));
-      L.push(''); if(lg.length) lg.forEach((y, j) => L.push(...(j ? [''] : []), ...y)); else L.push('Su vuelo se encuentra en proceso de emisión.');
-      sec('🧳', 'Su vuelo incluye', [['Boleto de avión', 'Clase *turista*'], ['Equipaje de mano', 'En cabina, máximo *15 kg*'], ['Equipaje documentado', 'Si requiere documentar equipaje adicional, podemos agregar una maleta documentada de hasta *25 kg*; confírmenos si desea incluir este servicio para gestionarlo con anticipación.']]); }
-    sec('🏨', 'Hospedaje', [[e.sede, `*Check in ${kCorto(x.ini)}* · *Check out ${kCorto(x.fin)}* · ${kNoches(x)}`]].concat(r.hs ? [['Habitación', r.hs.replace(/^Habitación\s*/i, '').replace(/^\w/, c => c.toUpperCase())]] : []));
-    sec('🍽️', 'Durante el evento · ' + kFechas(e).replace(/ de 2027$/, ''), [['Incluye', '*Alimentos programados* de acuerdo con la agenda del evento.']]);
-    if(t === 'ter') sec('🚐', 'Traslado terrestre de regreso', [['Fecha', `*${x.co}*`], ['Desde', `*${e.sede}*`], ['Horario', 'Se le compartirá *al cierre del registro*']]);
+      L.push(''); if(seg && lg.length) L.push('✈️ *PROPUESTA DE VUELOS*', ''); if(lg.length) lg.forEach((y, j) => L.push(...(j ? [''] : []), ...y)); else L.push('Su vuelo se encuentra en proceso de emisión.');
+      sec('🧳', 'Su vuelo incluye', [['Boleto de avión', 'Clase *turista*'], ['Equipaje de mano', 'En cabina, máximo *15 kg*'], ['Equipaje documentado', 'Si requiere documentar equipaje adicional, podemos agregar una maleta documentada de hasta *25 kg*; confírmenos si desea incluir este servicio para gestionarlo con anticipación.']]);
+      L.push('', '🚐 *TRASLADO AEROPUERTO – HOTEL INCLUIDO*', '', 'Le esperaremos en la *salida de vuelos nacionales* con una *pancarta con el logotipo del evento*. El horario del *traslado de regreso al aeropuerto* se dará a conocer *al concluir las sesiones del evento*.'); }
+    sec('🏨', 'Hospedaje', [[e.sede, `*Check in ${kCorto(x.ini)}* · *Check out ${kCorto(x.fin)}* · ${kNoches(x)}`]].concat(kHab(r, true) ? [['Habitación', kHab(r, true)]] : []));
+    if(kHsAmt(r)) sec('🛏️', 'Habitación sencilla (opcional)', [['', kHsTxt(r, x, true)]]);
+    sec('🍽️', 'Durante el evento · ' + kFechas(e).replace(/ de 2027$/, ''), [['Incluye', '*Alimentos programados* de acuerdo con la agenda del evento.'], ['Código de vestimenta', `*${e.dc}*`]]);
+    if(t === 'ter') sec('🚐', 'Traslado terrestre de regreso a su ciudad de origen', [['Fecha', `*${x.co}*`], ['Punto de salida', `*${e.sede}*`], ['Destino', 'Su ciudad de origen'], ['Horario', 'Se le confirmará *al cierre del registro* del evento.']]);
     kNotas(r).forEach(n => sec('📍', 'Observación', [['', `*${n}*`]]));
     if(t === 'vue') L.push('', SEP, '', '*Importante.-* Si desea realizar algún cambio de fecha u horario posterior a su confirmación, esto generará un *cargo por cambio* y posiblemente *diferencia de tarifa*, los cuales tendrán que ser cubiertos por su parte.', '',
       KMET(x).replace('MetLife', '*MetLife*'), '', 'Esperamos su validación respondiendo con la siguiente leyenda: *“Estoy de acuerdo con el itinerario de vuelo, proceder con la compra”*.');
@@ -3974,9 +3994,12 @@ const koConfTxt = (r, e) => { const L = [], x = KOX[e.k], t = kTipo(r), legs = [
   if(t === 'loc') add(x.ini, 1, ['📅 REGISTRO', `${x.reg} · ${e.sede}, ${e.dir}.`, `Estacionamiento: ${r.est ? 'los días del evento' : 'no aplica'} · Hospedaje: no aplica (participante local)`]);
   else { legs.forEach(([l, d]) => add(l.f, d === 'Ida' ? 1 : 5, [`✈️ Vuelo de ${d.toLowerCase()}: ${l.v} · ${l.o} ${l.s} > ${l.d} ${l.l} (hora local)`]));
     if(t === 'ter'){ add(x.ini, 1, ['🚐 TRASLADO TERRESTRE DE LLEGADA', `Desde su ciudad a ${e.sede}. El punto de salida y el horario se le compartirán al cierre del registro.`]); add(x.fin, 5, ['🚐 TRASLADO TERRESTRE DE REGRESO', `De ${e.sede} a su ciudad. El horario se le compartirá al cierre del registro.`]); }
-    add(x.ini, 2, ['🏨 HOSPEDAJE', `- ${e.sede}: Check in ${kCorto(x.ini)} · Check out ${kCorto(x.fin)} · ${kNoches(x)}`].concat(r.hs ? ['- ' + r.hs] : []));
+    if(t === 'vue' && legs.length){ const li = [r.ida, r.c1].find(Boolean), lr = [r.reg, r.c2].find(Boolean);
+      if(li) add(li.f, 1.5, ['🚐 TRASLADO AEROPUERTO – HOTEL', `A su llegada le esperaremos en la salida de vuelos nacionales con una pancarta con el logotipo del evento, para trasladarle al ${e.sede}.`]);
+      if(lr) add(lr.f, 4.5, ['🚐 TRASLADO HOTEL – AEROPUERTO', `Del ${e.sede} al aeropuerto. El horario se dará a conocer al concluir las sesiones del evento.`]); }
+    add(x.ini, 2, ['🏨 HOSPEDAJE', `- ${e.sede}: Check in ${kCorto(x.ini)} · Check out ${kCorto(x.fin)} · ${kNoches(x)}`].concat(kHab(r, true) ? ['- Habitación: ' + kHab(r, true).replace(/\*/g, '')] : []).concat(kHsAmt(r) ? [`- Habitación sencilla: opcional, ${kMx(kHsAmt(r))} por noche a cubrir por su parte (solo si la solicitó).`] : []));
     add(x.fin, 4, ['🛎️ CHECK-OUT DEL ' + e.sede.toUpperCase(), x.co]); }
-  add(x.ini, 2.5, ['🍽️ DURANTE EL EVENTO', '- Incluye: Alimentos programados de acuerdo con la agenda del evento.']);
+  add(x.ini, 2.5, ['🍽️ DURANTE EL EVENTO', '- Incluye: Alimentos programados de acuerdo con la agenda del evento.', `- Código de vestimenta: ${e.dc}`]);
   kNotas(r).forEach(n => add(x.ini, 2.8, ['📍 OBSERVACIÓN', n]));
   E.sort((a, c) => a.f.localeCompare(c.f) || a.o - c.o); let fa = null;
   E.forEach(y => { if(y.f !== fa){ fa = y.f; L.push('', '📅 ' + kDia(y.f).toUpperCase()); } else L.push(''); L.push(...y.ls); });
@@ -3999,6 +4022,21 @@ const kEvs = r => evsDe(r).length ? evsDe(r) : [EVK[0]];
 invHTML = r => icoHTML(kEvs(r).map(e => koInv(r, e)).join('<br><hr><br>'));
 mailHTML = r => icoHTML(kEvs(r).map(e => koConf(r, e)).join('<br><hr><br>'));
 invWa = r => waSobrio(kEvs(r).map(e => koInvWa(r, e)).join('\n\n— — —\n\n'));
+/* Versión para copiar (plantillas de WhatsApp con límite de 2,000 caracteres): mismo contenido, redacción compacta */
+const kCorta = t => t
+  .replace("Con gusto le comparto las fechas y la sede del evento: ", 'Con gusto le comparto fechas y sede: ')
+  .replace("Con base en su registro y alineado a la agenda del evento, *MetLife* tiene considerados para usted los siguientes servicios:", 'Con base en su registro, *MetLife* tiene considerado para usted:')
+  .replace("Con base en su registro y alineado a la agenda del evento, *MetLife* estará cubriendo lo siguiente:", 'Con base en su registro, *MetLife* cubrirá lo siguiente:')
+  .replace("Si requiere documentar equipaje adicional, podemos agregar una maleta documentada de hasta *25 kg*; confírmenos si desea incluir este servicio para gestionarlo con anticipación.", 'Opcional, maleta de hasta *25 kg*; confírmenos si desea agregarla.')
+  .replace("El horario del *traslado de regreso al aeropuerto* se dará a conocer *al concluir las sesiones del evento*.", 'El horario de regreso al aeropuerto se dará a conocer *al concluir las sesiones*.')
+  .replace(/, reservada a su nombre para su estancia durante el evento\./, '.')
+  .replace(/\*Esta invitación corresponde únicamente a (KO [A-Za-z]+ 2027) \([^)]*\)\. En caso de que usted califique para (KO [A-Za-z]+ 2027) \([^)]*\), nos pondremos en contacto con usted para ajustar su itinerario de vuelo de acuerdo con la agenda de dicho evento\.\*/, '*Esta invitación corresponde únicamente a $1. Si califica para $2, le contactaremos para ajustar su vuelo a esa agenda.*')
+  .replace(/\n\n━+\n/g, '\n')
+  .replace("*Importante.-* Si desea realizar algún cambio de fecha u horario posterior a su confirmación, esto generará un *cargo por cambio* y posiblemente *diferencia de tarifa*, los cuales tendrán que ser cubiertos por su parte.", '*Importante.-* Cambios posteriores a su confirmación generan *cargo por cambio* y posible *diferencia de tarifa*, a cubrir por su parte.')
+  .replace("Esperamos su validación respondiendo con la siguiente leyenda:", 'Para proceder, responda con la leyenda:')
+  .replace(/\n\n\S*\s*\*Agenda del evento:\*\n\S+/g, '')
+  .replace("Si necesita más información o tiene preguntas específicas, no dude en ponerse en contacto.\n\nContinúo a sus órdenes.\n\nSaludos cordiales,", 'Quedo a sus órdenes.');
+window.KO.waSeg = r => kCorta(waSobrio(kEvs(r).map(e => koInvWa(r, e, true)).join('\n\n— — —\n\n')));
 mailTxt = r => waSobrio(kEvs(r).map(e => koConfTxt(r, e)).join('\n\n— — —\n\n'));
 /* Textos fijos del sitio: sin ConoceMet en el .com */
 const quita = root => { const tw = document.createTreeWalker(root, NodeFilter.SHOW_TEXT); const L = []; while(tw.nextNode()) if(/ConoceMet/.test(tw.currentNode.nodeValue)) L.push(tw.currentNode);
