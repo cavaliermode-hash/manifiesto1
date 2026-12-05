@@ -930,6 +930,20 @@ body.kosel:not(.vctl) .controls, body.kosel:not(.vctl) main.wrap, body.kosel:not
 @media (max-width:760px){#kosel .koagd{grid-template-columns:1fr}#kosel .koag{padding:18px}#kosel .koagd li{grid-template-columns:104px 1fr;font-size:14px}}
 .rtag.ttag{background:#EEF4F0!important;color:#126B30!important;border-radius:999px!important;padding:1px 8px!important;margin-left:6px;font-size:11.5px!important;font-weight:600!important}.rtag.ttag-local{background:#F1F1EE!important;color:#4D534D!important}.rtag.ttag-terrestre{background:#FFF4E5!important;color:#8A4B00!important}
 .korev{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:4px 0 16px}.korev button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:2px;padding:10px 14px;border:1px solid rgba(23,26,23,.14);border-radius:12px;background:#fff}.korev button b{font:600 15px var(--body);color:#181B18}.korev button span{font-size:12.5px;color:#5F665F}.korev button[aria-selected=true]{border-color:#126B30;background:#E8F1EB;box-shadow:inset 0 0 0 1px #126B30!important}.korev button[aria-selected=true] b{color:#126B30}.rtag.kevt{background:#EEF2F8!important;color:#1F4E8C!important}@media (max-width:640px){.korev{grid-template-columns:1fr}}
+html.koc .ctab thead th:nth-child(2),html.koc .ctab #cbody tr:not(.cvfrow) > td:nth-child(2):not([colspan]){display:none}
+#kosel .koresp{margin-top:22px;background:#fff;border:1px solid var(--line);border-left:4px solid #126B30;border-radius:14px;padding:18px 20px}#kosel .koresp h3{margin:0 0 6px;font:600 18px var(--body);color:#126B30}#kosel .koresp .kors{margin:0 0 14px;color:#4D534D;line-height:1.55}
+#kosel .korb{display:flex;flex-wrap:wrap;gap:8px}#kosel .kro{all:unset;box-sizing:border-box;cursor:pointer;padding:11px 16px;border-radius:10px;border:1.5px solid rgba(23,26,23,.18);background:#fff;font:600 14.5px/1.3 var(--body);color:#181B18}#kosel .kro.pri{background:#126B30;border-color:#126B30;color:#fff}#kosel .kro.neg{color:#8A2B2B;border-color:rgba(138,43,43,.35)}#kosel .kro[aria-pressed=true]{box-shadow:0 0 0 3px rgba(18,107,48,.25)!important}#kosel .kro.neg[aria-pressed=true]{box-shadow:0 0 0 3px rgba(138,43,43,.2)!important}
+#kosel .korc{margin-top:14px}#kosel .korc label{display:block;font-weight:600;margin-bottom:6px}#kosel .korc label span{font-weight:400;color:#6F756F}#kosel .korc textarea{width:100%;box-sizing:border-box;border:1px solid rgba(23,26,23,.18);border-radius:10px;padding:10px 12px;font:15px/1.5 var(--body);resize:vertical}#kosel .kosend{all:unset;cursor:pointer;margin-top:10px;padding:11px 18px;border-radius:10px;background:#181B18;color:#fff;font:600 14.5px var(--body)}
+#kosel .korm{margin-top:4px;line-height:1.6;color:#2B302B}#kosel .korm p{margin:0 0 10px}#kosel .korya{background:#E8F1EB;color:#126B30;border-radius:8px;padding:8px 12px}#kosel .korcm{font-style:italic;color:#4D534D}#kosel .korerr{background:#FDECEC;color:#8A2B2B;border-radius:8px;padding:8px 12px}@media (max-width:640px){#kosel .kro{flex:1 1 100%;text-align:center}}
+.rchips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 12px}.rchips button{all:unset;cursor:pointer;padding:6px 12px;border-radius:999px;border:1px solid rgba(23,26,23,.15);background:#fff;font:600 13px var(--body)}.rchips button[aria-pressed=true]{background:#E8F1EB;border-color:#126B30;color:#126B30}.rchips .rref{margin-left:auto}.rtres td{vertical-align:top;padding:8px}.rtres .rcom{font-style:italic;color:#4D534D;max-width:320px;white-space:normal}.ratt{all:unset;cursor:pointer;padding:4px 10px;border:1px solid rgba(23,26,23,.2);border-radius:8px;font:600 12.5px var(--body);white-space:nowrap}.ratt.on{border-color:transparent;color:#126B30}.rdel{all:unset;cursor:pointer;padding:4px 8px;border-radius:8px;font:600 12.5px var(--body);color:#8A2B2B;white-space:nowrap}.rdel.sure{background:#FDECEC}.rhist{color:var(--muted);font-weight:400;font-size:12.5px}
+@media (max-width:640px){
+.rchips{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;gap:6px;margin:6px -16px 10px;padding:0 16px 4px;scrollbar-width:none}.rchips::-webkit-scrollbar{display:none}.rchips button{flex:none;padding:6px 10px;font-size:12.5px}.rchips .rref{margin-left:0}
+.ktable-wrap:has(.rtres){overflow:visible;border:0;background:none}
+.rtres,.rtres tbody{display:block;width:100%}.rtres thead{display:none}
+.rtres tr{display:grid;grid-template-columns:1fr auto;grid-template-areas:"n n" "e e" "r f" "c c" "s s";gap:4px 10px;background:#fff;border:1px solid rgba(23,26,23,.1);border-radius:12px;padding:10px 12px;margin-bottom:8px}
+.rtres td{display:block;padding:0!important;border:0!important;min-width:0}
+.rtres td.kn{grid-area:n;font-size:15px}.rtres td.rev{grid-area:e;font-size:12.5px;color:var(--muted)}.rtres td.rres{grid-area:r;font-size:14px}.rtres td.rfe{grid-area:f;font-size:12.5px;color:var(--muted);text-align:right}.rtres td.rcom{grid-area:c;max-width:none;font-size:13.5px}.rtres td.rcom:empty,.rtres td.rseg:empty,.rtres td.rfe:empty{display:none}.rtres td.rseg{grid-area:s;display:flex;gap:6px;justify-content:flex-end;margin-top:4px}
+.rtres td.cnone{grid-column:1/-1}}
 #kosel .kosrch{display:flex;gap:8px;margin-top:14px}
 #kosel .koin{position:relative;flex:1;min-width:0;display:flex}#kosel .koin input{padding-right:46px}#kosel .koin input::-webkit-search-cancel-button{display:none}
 #kosel .kosrch .kox{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:32px;height:32px;padding:0;border-radius:50%;background:#ECEDEA;color:#181B18;font:600 18px/32px var(--body);justify-content:center}#kosel .kosrch .kox[hidden]{display:none}
@@ -3296,7 +3310,7 @@ function repRender(){
     const th = (k2, lab, cls = '') => `<th class="${cls}"><button type="button" data-rso="${k2}">${lab}${RV.sort === k2 ? (RV.dir > 0 ? ' ▲' : ' ▼') : ''}</button></th>`;
     h += `${RV.st ? `<p class="cs">Filtro: <b>${esc(RV.st)}</b> · <button type="button" class="lnk" data-rst="${esc(RV.st)}" style="all:unset;cursor:pointer;color:var(--green);font-weight:700;text-decoration:underline">quitar filtro</button></p>` : ''}
       <div class="ktable-wrap"><table class="rtab rlist"><thead><tr>${th('n', 'Nombre')}${th('tarifa', 'Tarifa', 'hm')}${th('iva', 'IVA', 'hm')}${th('otros', 'Otros imp.', 'hm')}${th('total', 'Total')}</tr></thead>
-      <tbody>${L.map(x => { const [, bg, fg] = stc(x.st); return `<tr><td><b>${esc(tcase(x.n))}</b> <span class="rs" style="background:${bg};color:${fg}">${esc(x.st || 'SIN ESTATUS')}</span> <small style="color:var(--muted)">${esc(rolVer(x.rol))}</small>${tipoTag(x)}</td><td class="hm">${mxn(x.tarifa)}</td><td class="hm">${mxn(x.iva)}</td><td class="hm">${mxn(x.otros)}</td><td><b>${mxn(x.total)}</b></td></tr>`; }).join('')}</tbody>
+      <tbody>${L.map(x => { const [, bg, fg] = stc(x.st); return `<tr><td><b>${esc(tcase(x.n))}</b>${CAT[RV.v] ? '' : ` <span class="rs" style="background:${bg};color:${fg}">${esc(x.st || 'SIN ESTATUS')}</span>`} <small style="color:var(--muted)">${esc(rolVer(x.rol))}</small>${tipoTag(x)}</td><td class="hm">${mxn(x.tarifa)}</td><td class="hm">${mxn(x.iva)}</td><td class="hm">${mxn(x.otros)}</td><td><b>${mxn(x.total)}</b></td></tr>`; }).join('')}</tbody>
       <tfoot><tr><td>Total (${L.length})</td><td class="hm">${mxn(t.tarifa)}</td><td class="hm">${mxn(t.iva)}</td><td class="hm">${mxn(t.otros)}</td><td>${mxn(t.total)}</td></tr></tfoot></table></div>
       ${repNotaHTML()}`;
   }
@@ -3304,7 +3318,7 @@ function repRender(){
 }
 document.addEventListener('click', e => {
   const v = e.target.closest('.rmode [data-rv], #rep .tcat[data-rv]'); if(v){ RV.v = v.dataset.rv; repRender(); return; }
-  const st = e.target.closest('#rout [data-rst]'); if(st){ RV.st = RV.st === st.dataset.rst ? '' : st.dataset.rst; RV.v = 'nom'; repRender(); return; }
+  const st = e.target.closest('#rout [data-rst]'); if(st){ const off = RV.st === st.dataset.rst; RV.st = off ? '' : st.dataset.rst; RV.v = off ? 'tot' : 'nom'; repRender(); if(off){ const t = $('#rout'); if(t) t.scrollIntoView({block: 'start'}); } return; }
   const so = e.target.closest('#rout [data-rso]'); if(so){ if(RV.sort === so.dataset.rso) RV.dir *= -1; else { RV.sort = so.dataset.rso; RV.dir = so.dataset.rso === 'n' ? 1 : -1; } repRender(); return; }
   const cp = e.target.closest('#rcopy, #rxls'); if(!cp || !REP) return;
   let t;
@@ -3459,7 +3473,7 @@ $('#creset').addEventListener('click', async () => {
   window.addEventListener('resize', setH);
   if(window.ResizeObserver) new ResizeObserver(setH).observe(h); setH(); requestAnimationFrame(setH);
 })();
-const APP_V = 623;
+const APP_V = 638;
 const PIN_KEY = 'manifiesto-pin';
 const OPEN_PIN = 'abierto'; // acceso abierto: la página ya no pide PIN. Para volver a pedirlo, dejar vacío ('').
 try{ localStorage.removeItem(PIN_KEY); }catch(e){}
@@ -3746,9 +3760,47 @@ if(SEL) w.addEventListener('input', ev => { const f = ev.target.closest('.kosrch
 if(SEL) w.addEventListener('click', ev => { const x = ev.target.closest('.kox'); if(!x) return; const f = x.closest('.kosrch'), out = w.querySelector('.kores'), agS = w.querySelector('.koprog'), agI = w.querySelector('.koinfo');
   f.q.value = ''; x.hidden = true; KOQ = ''; KOR = null; out.innerHTML = ''; if(agS) agS.hidden = true; if(agI) agI.hidden = true; f.q.focus(); });
 if(SEL) w.addEventListener('keydown', ev => { if(ev.key === 'Enter' && ev.target.closest('.kosrch input')) KOENT = true; });
+/* Respuesta del invitado desde su reserva (se guarda en el servidor: respuestas.php). Se identifica con el mismo id cifrado del nombre; no se guarda el nombre. */
+const KRT = r => r.loc || r.tipo === 'local' ? 'loc' : (r.tipo === 'terrestre' || (!r.tipo && r.tc !== undefined && !r.vu)) ? 'ter' : 'vue';
+const KROP = {
+  vue: [['acepto', 'Acepto el itinerario, proceder con la compra', 'pri'], ['cambio', 'Solicitar un cambio en mi itinerario', ''], ['no', 'No podré asistir', 'neg']],
+  ter: [['acepto', 'Confirmo mi asistencia y mi traslado', 'pri'], ['cambio', 'Necesito ajustar mi traslado', ''], ['no', 'No podré asistir', 'neg']],
+  loc: [['acepto', 'Confirmo mi asistencia', 'pri'], ['coment', 'Agregar un comentario', ''], ['no', 'No podré asistir', 'neg']]};
+const KRLAB = {acepto: {vue: 'Aceptó itinerario · proceder con la compra', ter: 'Confirmó asistencia y traslado', loc: 'Confirmó asistencia'}, cambio: {vue: 'Solicita cambio de itinerario', ter: 'Solicita ajuste de traslado'}, coment: {loc: 'Dejó un comentario'}, no: {vue: 'No asistirá', ter: 'No asistirá', loc: 'No asistirá'}};
+const KRMSG = (t, op) => {
+  const fin = '<p>Quedo a sus órdenes para cualquier duda o información adicional.</p><p>Saludos cordiales.</p>';
+  if(op === 'acepto') return '<p><b>Agradecemos su pronta respuesta.</b></p>' + (
+    t === 'vue' ? '<p>Su asistencia queda confirmada, no debe hacer nada más por el momento. Sus boletos le serán compartidos <b>entre 5 y 3 días antes de la fecha del evento</b> con base en el itinerario propuesto. Le pedimos estar atento a su correo electrónico durante ese periodo para recibirlos oportunamente junto con más detalles.</p>'
+    : t === 'ter' ? '<p>Su asistencia queda confirmada, no debe hacer nada más por el momento. Le pedimos estar atento a su correo electrónico para recibir oportunamente los detalles de su traslado.</p>'
+    : '<p>Su asistencia queda confirmada, no debe hacer nada más por el momento. Este evento es de gran relevancia y su presencia será de gran enriquecimiento; con gusto esperamos poder darle la bienvenida.</p>') + fin;
+  if(op === 'no') return '<p><b>Agradecemos su respuesta.</b></p><p>Lamentamos que no pueda acompañarnos en esta ocasión; seguimos en contacto para futuros eventos.</p>' + fin;
+  return '<p><b>Agradecemos su respuesta.</b></p><p>Hemos recibido su ' + (op === 'coment' ? 'comentario' : 'solicitud') + '. Nuestro equipo la revisará y, de ser necesario, nos pondremos en contacto con usted.</p>' + fin; };
+const KRAPI = 'respuestas.php';
+const koResp = (r, e) => { const t = KRT(r);
+  return `<section class="koresp" data-t="${t}" data-kre="${e.k}"><h3>Su respuesta</h3><p class="kors">${t === 'vue' ? 'Revise su propuesta de vuelos y su hospedaje, y elija una opción. Su respuesta queda registrada y nuestro equipo le dará seguimiento.' : t === 'ter' ? 'Revise su traslado y su hospedaje, y elija una opción. Su respuesta queda registrada y nuestro equipo le dará seguimiento.' : 'Confírmenos su asistencia o déjenos un comentario. Su respuesta queda registrada y nuestro equipo le dará seguimiento.'}</p>
+    <div class="korb">${KROP[t].map(([k, l, c]) => `<button type="button" class="kro ${c}" data-kro="${k}">${l}</button>`).join('')}</div>
+    <div class="korc" hidden><label for="korcom">Comentarios <span>(opcional)</span></label><textarea id="korcom" maxlength="600" rows="3" placeholder="Escriba aquí su comentario o el cambio que necesita"></textarea><button type="button" class="kosend">Enviar respuesta</button></div>
+    <div class="korm" role="status" hidden></div></section>`; };
+const koRespShow = (sec, t, d) => { const m = sec.querySelector('.korm'); sec.querySelector('.korb').hidden = true; sec.querySelector('.korc').hidden = true; sec.querySelector('.kors').hidden = true;
+  const f = d.ts ? new Date(d.ts).toLocaleString('es-MX', {day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit'}) : '';
+  m.innerHTML = `<p class="korya">Respuesta registrada${f ? ' · ' + f : ''}: <b>${(KRLAB[d.op] || {})[t] || ''}</b></p>` + (d.c ? `<p class="korcm">“${esc2(d.c)}”</p>` : '') + KRMSG(t, d.op) + `<button type="button" class="kolink korcamb">Modificar mi respuesta</button>`; m.hidden = false; };
+const koRespLoad = async (r, e) => { const sec = w.querySelector('.koresp'); if(!sec) return; try{ const id = await Cifra.idDe(canonN(r.n)); sec.dataset.id = id;
+  const q = await fetch(KRAPI + '?id=' + encodeURIComponent(id) + '&ev=' + e.k, {cache: 'no-store'}); if(q.ok){ const d = await q.json(); if(d && d.op) koRespShow(sec, KRT(r), d); } }catch(x){} };
+if(SEL) w.addEventListener('click', async ev => { const sec = ev.target.closest('.koresp'); if(!sec) return; const t = sec.dataset.t;
+  const camb = ev.target.closest('.korcamb'); if(camb){ const sb = sec.querySelector('.kosend'); sb.disabled = false; sb.textContent = 'Enviar respuesta'; sec.querySelector('textarea').value = ''; delete sec.dataset.op; sec.querySelectorAll('[data-kro]').forEach(x => x.setAttribute('aria-pressed', 'false')); sec.querySelector('.korm').hidden = true; sec.querySelector('.korb').hidden = false; sec.querySelector('.kors').hidden = false; return; }
+  const b = ev.target.closest('[data-kro]');
+  if(b){ sec.querySelectorAll('[data-kro]').forEach(x => x.setAttribute('aria-pressed', x === b)); sec.dataset.op = b.dataset.kro; const c = sec.querySelector('.korc'); c.hidden = false;
+    c.querySelector('label').innerHTML = b.dataset.kro === 'acepto' || b.dataset.kro === 'no' ? 'Comentarios <span>(opcional)</span>' : 'Comentarios'; c.querySelector('textarea').focus(); return; }
+  const s = ev.target.closest('.kosend'); if(!s || !sec.dataset.op) return; const com = sec.querySelector('textarea').value.trim();
+  if((sec.dataset.op === 'cambio' || sec.dataset.op === 'coment') && !com){ sec.querySelector('textarea').focus(); sec.querySelector('textarea').placeholder = 'Por favor escriba su comentario'; return; }
+  s.disabled = true; s.textContent = 'Enviando…';
+  const d = {id: sec.dataset.id, ev: sec.dataset.kre, t, op: sec.dataset.op, c: com, ts: Date.now()};
+  const ac = new AbortController(), to = setTimeout(() => ac.abort(), 15000);
+  try{ let q; for(let i = 0; i < 2; i++){ try{ q = await fetch(KRAPI, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(d), signal: ac.signal, cache: 'no-store'}); if(q.ok) break; }catch(z){ if(ac.signal.aborted) throw z; } } clearTimeout(to); if(!q || !q.ok) throw 0; const j = await q.json().catch(() => ({})); if(j.ts) d.ts = j.ts; s.disabled = false; s.textContent = 'Enviar respuesta'; koRespShow(sec, t, d); }
+  catch(x){ clearTimeout(to); s.disabled = false; s.textContent = 'Enviar respuesta'; const m = sec.querySelector('.korm'); m.hidden = false; m.innerHTML = '<p class="korerr">No se pudo registrar su respuesta en este momento. Intente de nuevo en unos minutos o responda por WhatsApp o correo.</p>'; } });
 let KOR = null;
 if(SEL) w.addEventListener('click', ev => { const b = ev.target.closest('[data-kop]'); if(!b || !KOR) return; const e = EVK.find(x => x.k === b.dataset.kop), out = w.querySelector('.kores'), agS = w.querySelector('.koprog');
-  out.innerHTML = `<button type="button" class="kolink kovolver">‹ Volver a la búsqueda</button>` + koItin(KOR, e); if(agS) agS.hidden = false; out.scrollIntoView({behavior: 'smooth', block: 'start'}); });
+  out.innerHTML = `<button type="button" class="kolink kovolver">‹ Volver a la búsqueda</button>` + koItin(KOR, e) + koResp(KOR, e); koRespLoad(KOR, e); if(agS) agS.hidden = false; out.scrollIntoView({behavior: 'smooth', block: 'start'}); });
 if(SEL) w.addEventListener('click', ev => { if(!ev.target.closest('.kovolver')) return; const out = w.querySelector('.kores'), agS = w.querySelector('.koprog'), agI = w.querySelector('.koinfo'), inp = w.querySelector('.kosrch input');
   out.innerHTML = ''; if(agS) agS.hidden = true; if(agI) agI.hidden = true; KOR = null; if(inp){ inp.value = ''; inp.focus(); const kx = w.querySelector('.kox'); if(kx) kx.hidden = true; } KOQ = ''; });
 if(SEL) w.addEventListener('click', ev => { const ti = ev.target.closest('.kotinf'); if(ti){ const s2 = w.querySelector('.koinfo'); if(s2){ s2.hidden = !s2.hidden; if(!s2.hidden) s2.scrollIntoView({behavior:'smooth', block:'start'}); } return; } const b = ev.target.closest('[data-ev]'); if(b){ history.replaceState(null, '', '#' + b.dataset.ev); evento(b.dataset.ev); window.scrollTo({top:0}); return; }
@@ -3840,6 +3892,7 @@ const koMail = (r, e) => { const x = KOX[e.k], F = 'font-family:Calibri,Arial,sa
   return h; };
 /* Invitación y confirmación del .com con el MISMO diseño del .net (ConoceMet): Calibri 11, barras verdes, bloques amarillos,
    cuadros verdes, tarjetas de vuelo con logo y aviso amarillo; solo cambia el contenido al evento KO de cada invitado. */
+const KCIU = md => { const B = t => md ? `*${t}*` : `<b>${t}</b>`; return `Para coordinar su traslado terrestre, ${B('le agradeceremos confirmarnos su ciudad de origen')}. El ${B('punto de encuentro y el horario de pick up')} se le asignarán ${B('al cierre del registro')}.`; };
 const kTipo = r => r.loc || r.tipo === 'local' ? 'loc' : (r.tipo === 'terrestre' || (!r.tipo && r.tc !== undefined && !r.vu && ![r.c1, r.ida, r.reg, r.c2].some(Boolean))) ? 'ter' : 'vue';
 const kDia = f => { const d = new Date(f + 'T12:00:00'); return ['domingo','lunes','martes','miércoles','jueves','viernes','sábado'][d.getDay()] + ' ' + d.getDate() + ' de ' + ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'][d.getMonth()]; };
 const kCorto = f => { const d = new Date(f + 'T12:00:00'); return d.getDate() + ' ' + ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'][d.getMonth()]; };
@@ -3899,6 +3952,7 @@ const koInv = (r, e) => { const H = kHtml(), {T, p, h2, blk, verde, imp, card} =
   } else {
     b += h2(t === 'vue' ? 'Para su participación le estamos considerando - Propuesta de vuelos' : 'Para su participación le estamos considerando');
     if(t === 'ter') b += blk('🚐', 'Traslado terrestre de llegada', [['Fecha', `<b>${x.ci}</b>`], ['Punto de salida y horario', 'Por confirmar. Se lo compartiremos <b>al cierre del registro</b> del evento.'], ['Hacia', `<b>${e.sede}</b>`]]);
+    if(t === 'ter' && !r.cd) b += blk('📍', 'Ciudad de origen', [['', KCIU(false)]]);
     else { const L = [[r.c1, 'Ida'], [r.ida, 'Ida'], [r.reg, 'Regreso'], [r.c2, 'Regreso']].filter(y => y[0]);
       b += L.length ? L.map(([l, d]) => card(d, l)).join('') + p(T('Horarios en hora local de cada aeropuerto.', MUT), 'font-size:9pt;padding-bottom:4px') : p(T('Su vuelo se encuentra en proceso de emisión.'));
       b += blk('🧳', 'Su vuelo incluye', [['Boleto de avión', 'Clase <b>turista</b>'], ['Equipaje de mano', 'En cabina, máximo <b>15 kg</b>'], ['Equipaje documentado', 'Si requiere documentar equipaje adicional, podemos agregar una maleta documentada de hasta <b>25 kg</b>; confírmenos si desea incluir este servicio para gestionarlo con anticipación.']]);
@@ -3969,6 +4023,7 @@ const koInvWa = (r, e, seg) => { const base = location.origin + location.pathnam
     if(seg) L.push('', 'Con base en su registro y alineado a la agenda del evento, *MetLife* tiene considerados para usted los siguientes servicios:');
     else L.push('', SEP, '📋 *PARA SU PARTICIPACIÓN LE ESTAMOS CONSIDERANDO' + (t === 'vue' ? ' - PROPUESTA DE VUELOS' : '') + '*', SEP);
     if(t === 'ter') sec('🚐', 'Traslado terrestre de llegada', [['Fecha', `*${x.ci}*`], ['Punto de salida y horario', 'Por confirmar. Se lo compartiremos *al cierre del registro* del evento.'], ['Hacia', `*${e.sede}*`]]);
+    if(t === 'ter' && !r.cd) sec('📍', 'Ciudad de origen', [['', KCIU(true)]]);
     else { const lg = [r.c1, r.ida].filter(Boolean).map(l => fl('IDA', l)).concat([r.reg, r.c2].filter(Boolean).map(l => fl('REGRESO', l)));
       L.push(''); if(seg && lg.length) L.push('✈️ *PROPUESTA DE VUELOS*', ''); if(lg.length) lg.forEach((y, j) => L.push(...(j ? [''] : []), ...y)); else L.push('Su vuelo se encuentra en proceso de emisión.');
       sec('🧳', 'Su vuelo incluye', [['Boleto de avión', 'Clase *turista*'], ['Equipaje de mano', 'En cabina, máximo *15 kg*'], ['Equipaje documentado', 'Si requiere documentar equipaje adicional, podemos agregar una maleta documentada de hasta *25 kg*; confírmenos si desea incluir este servicio para gestionarlo con anticipación.']]);
@@ -4036,6 +4091,50 @@ const kCorta = t => t
   .replace("Esperamos su validación respondiendo con la siguiente leyenda:", 'Para proceder, responda con la leyenda:')
   .replace(/\n\n\S*\s*\*Agenda del evento:\*\n\S+/g, '')
   .replace("Si necesita más información o tiene preguntas específicas, no dude en ponerse en contacto.\n\nContinúo a sus órdenes.\n\nSaludos cordiales,", 'Quedo a sus órdenes.');
+document.documentElement.classList.add('koc');
+/* Staff › Respuestas: lo que cada invitado respondió desde su reserva (respuestas.php) */
+if(STAFF){ let RKEY = '', RIDS = null, RF = 'all', RDAT = {};
+  const st0 = stfTel; stfTel = async function(pw){ try{ const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('mdv-resp:' + pw)); RKEY = [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join(''); }catch(x){} return st0(pw); };
+  const nav = document.querySelector('.tabs.vsub'), sec = document.createElement('section');
+  sec.className = 'wrap ctl'; sec.id = 'res'; sec.hidden = true; ($('#pyt') || $('#cla')).after(sec);
+  if(nav){ const bt = document.createElement('button'); bt.setAttribute('role', 'tab'); bt.dataset.tab = 'res'; bt.setAttribute('aria-selected', 'false'); bt.dataset.sb = 1; bt.title = 'Respuestas de invitados';
+    bt.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="m8 10 2 2 4-4"/></svg><span>Respuestas</span>'; nav.appendChild(bt);
+    bt.addEventListener('click', () => ctlTab('res')); }
+  const ct0 = ctlTab;
+  ctlTab = function(t){ if(t !== 'res'){ sec.hidden = true; return ct0(t); }
+    ct0('cla'); $('#cla').hidden = true; sec.hidden = false; CTL.tab = 'res';
+    document.querySelectorAll('.tabs button[data-tab]').forEach(b => b.setAttribute('aria-selected', b.dataset.tab === 'res')); resRender(); };
+  const RGRP = {ok: ['acepto'], cam: ['cambio', 'coment'], no: ['no']};
+  const rLab = (t, op) => (KRLAB[op] || {})[t] || '';
+  const rCol = op => op === 'acepto' ? '#126B30' : op === 'no' ? '#8A2B2B' : '#9A6700';
+  const fF = ts => new Date(ts).toLocaleString('es-MX', {day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit'});
+  async function resLoad(){ if(!RKEY){ const pw = await askPw('Contraseña de Staff para ver las respuestas'); if(!pw) throw 403; const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('mdv-resp:' + pw)); RKEY = [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join(''); }
+    if(!RIDS){ RIDS = {}; for(const r of DATA){ if(r.staff) continue; RIDS[r.n] = await Cifra.idDe(canonN(r.n)); } }
+    const q = await fetch(KRAPI + '?all=1&_=' + Date.now(), {headers: {'X-Key': RKEY}, cache: 'no-store'}); if(q.status === 403) RKEY = ''; if(!q.ok) throw q.status; RDAT = (await q.json()).r || {}; }
+  async function resRender(quiet){ if(!quiet) sec.innerHTML = '<h2 class="ct">Respuestas de invitados</h2><p class="cs">Cargando respuestas…</p>';
+    try{ await resLoad(); }catch(x){ if(quiet) return; sec.innerHTML = '<h2 class="ct">Respuestas de invitados</h2><p class="cs">No se pudieron cargar las respuestas' + (x === 403 ? ' (vuelve a entrar a Staff con tu contraseña)' : '') + '. Intenta de nuevo en un momento.</p>'; return; }
+    RLAST = Date.now(); const F = []; DATA.filter(r => !r.staff).forEach(r => kEvs(r).forEach(e => { const k = RIDS[r.n] + '|' + e.k; F.push({r, e, k, d: RDAT[k] || null}); }));
+    const cnt = f => F.filter(f).length, has = x => !!x.d, grp = g => x => x.d && RGRP[g].includes(x.d.op);
+    const CH = [['all', 'Todas', () => true], ['ok', 'Aceptaron / confirmaron', grp('ok')], ['cam', 'Solicitan cambio o comentan', grp('cam')], ['no', 'No asistirán', grp('no')], ['pen', 'Por atender', x => x.d && !x.d.at], ['sin', 'Sin responder', x => !x.d]];
+    const fil = (CH.find(c => c[0] === RF) || CH[0])[2], L = F.filter(fil).sort((a, b) => ((b.d && b.d.ts) || 0) - ((a.d && a.d.ts) || 0) || a.r.n.localeCompare(b.r.n, 'es'));
+    const dosEv = F.some(x => x.e.k !== F[0].e.k);
+    sec.innerHTML = `<h2 class="ct">Respuestas de invitados</h2><p class="cs">Lo que cada invitado respondió desde su reserva (computadora o celular). ${cnt(has)} de ${F.length} han respondido · se actualiza sola al detectar una respuesta nueva (última: ${new Date().toLocaleTimeString('es-MX', {hour: '2-digit', minute: '2-digit'})}). Marca <b>Atendido</b> cuando le des seguimiento (emitir, ajustar o actualizar el Excel).</p>
+      <div class="rchips">${CH.map(([k, l, f]) => `<button type="button" data-rf="${k}" aria-pressed="${RF === k}">${l} <b>${cnt(f)}</b></button>`).join('')}<button type="button" class="rref" data-rf="${RF}">↻ Actualizar</button></div>
+      <div class="ktable-wrap"><table class="ktable rtres"><thead><tr><th><span class="th-plain">Invitado</span></th>${dosEv ? '<th><span class="th-plain">Evento</span></th>' : ''}<th><span class="th-plain">Respuesta</span></th><th><span class="th-plain">Comentario</span></th><th><span class="th-plain">Fecha</span></th><th><span class="th-plain">Seguimiento</span></th></tr></thead><tbody>
+      ${L.length ? L.map(x => { const t = KRT(x.r), d = x.d; return `<tr><td class="kn">${esc(tcase(x.r.n))}${rolTag(x.r.rol, x.r)}</td>${dosEv ? `<td class="rev">${esc(x.e.n)}</td>` : ''}<td class="rres" style="font-weight:600;color:${d ? rCol(d.op) : 'var(--muted)'}">${d ? esc(rLab(t, d.op)) : 'Sin responder'}</td><td class="rcom">${d && d.c ? '“' + esc(d.c) + '”' : ''}</td><td class="rfe" style="white-space:nowrap">${d ? fF(d.ts) : ''}</td><td class="rseg">${d ? (d.at ? `<button type="button" class="ratt on" data-rk="${x.k}" data-v="0">✓ Atendido</button>` : `<button type="button" class="ratt" data-rk="${x.k}" data-v="1">Marcar atendido</button>`) + ` <button type="button" class="rdel" data-rk="${x.k}" data-rn="${esc(tcase(x.r.n))}" title="Borrar esta respuesta">Borrar</button>` : ''}</td></tr>`; }).join('') : `<tr><td colspan="6" class="cnone">Sin registros en este filtro.</td></tr>`}
+      </tbody></table></div>`; }
+  let RVER = '', RLAST = 0;
+  const auto = async force => { if(sec.hidden || document.visibilityState !== 'visible' || !RKEY || sec.querySelector('.rdel.sure, button:disabled')) return;
+    try{ const q = await fetch(KRAPI + '?v=1&_=' + Date.now(), {cache: 'no-store'}); const v = (await q.json()).v;
+      if(force === true || v !== RVER || Date.now() - RLAST > 15 * 60000){ RVER = v; resRender(true); } }catch(x){} };
+  setInterval(auto, 15000); document.addEventListener('visibilitychange', () => auto(true));
+  sec.addEventListener('click', async ev => { const f = ev.target.closest('[data-rf]'); if(f){ RF = f.dataset.rf; resRender(); return; }
+    const dl = ev.target.closest('.rdel'); if(dl){ if(dl.dataset.ok !== '1'){ dl.dataset.ok = '1'; dl.textContent = '¿Borrar? Confirmar'; dl.classList.add('sure'); setTimeout(() => { if(dl.isConnected){ dl.dataset.ok = ''; dl.textContent = 'Borrar'; dl.classList.remove('sure'); } }, 4000); return; }
+      dl.disabled = true; try{ const q = await fetch(KRAPI, {method: 'POST', headers: {'Content-Type': 'application/json', 'X-Key': RKEY}, body: JSON.stringify({del: dl.dataset.rk})}); if(!q.ok) throw 0; resRender(); }catch(x){ dl.disabled = false; dl.textContent = 'Reintentar'; } return; }
+    const a = ev.target.closest('.ratt'); if(!a) return; a.disabled = true;
+    try{ const q = await fetch(KRAPI, {method: 'POST', headers: {'Content-Type': 'application/json', 'X-Key': RKEY}, body: JSON.stringify({att: +a.dataset.v, k: a.dataset.rk})}); if(!q.ok) throw 0; resRender(); }catch(x){ a.disabled = false; a.textContent = 'Reintentar'; } });
+}
+
 window.KO.waSeg = r => kCorta(waSobrio(kEvs(r).map(e => koInvWa(r, e, true)).join('\n\n— — —\n\n')));
 mailTxt = r => waSobrio(kEvs(r).map(e => koConfTxt(r, e)).join('\n\n— — —\n\n'));
 /* Textos fijos del sitio: sin ConoceMet en el .com */
