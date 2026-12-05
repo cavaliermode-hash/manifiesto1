@@ -867,10 +867,10 @@ body.kosel:not(.vctl) #kosel{display:block}
 body.kosel:not(.vctl) .controls, body.kosel:not(.vctl) main.wrap, body.kosel:not(.vctl) .qhint-w, body.kosel:not(.vctl) #qhint{display:none!important}
 #kosel .kw{max-width:1180px;margin:0 auto;padding:24px 24px 56px}
 #kosel .ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
-#kosel .hero{position:relative;border-radius:22px;overflow:hidden;height:460px;background:#071628;isolation:isolate}
-#kosel .hero .bg{position:absolute;inset:-4%;background:url(ko-fondo.jpg) right 22%/cover no-repeat;animation:kokb 24s ease-in-out infinite alternate;will-change:transform}
+#kosel .hero{position:relative;border-radius:22px;overflow:hidden;height:460px;background:#0B3A1E;isolation:isolate}
+#kosel .hero .bg{position:absolute;inset:-4%;background:radial-gradient(900px 420px at 85% 20%,rgba(46,160,90,.35),transparent 60%),radial-gradient(700px 380px at 70% 110%,rgba(18,107,48,.45),transparent 60%),linear-gradient(135deg,#0B3A1E 0%,#126B30 55%,#0E5426 100%)}
 @keyframes kokb{from{transform:scale(1)}to{transform:scale(1.08) translate(-1.5%,-2%)}}
-#kosel .hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(7,22,40,.94) 0%,rgba(7,22,40,.80) 34%,rgba(7,22,40,.15) 64%,rgba(7,22,40,0) 100%)}
+#kosel .hero::before{content:none}
 #kosel .stars{position:absolute;inset:0;z-index:1;pointer-events:none}
 #kosel .stars i{position:absolute;width:2px;height:2px;border-radius:1px;background:#cfe6ff;opacity:0;animation:kotw 4s ease-in-out infinite}
 @keyframes kotw{0%,100%{opacity:0}50%{opacity:.9}}
@@ -907,10 +907,10 @@ body.kosel:not(.vctl) .controls, body.kosel:not(.vctl) main.wrap, body.kosel:not
 #kosel .prox h3{font:600 26px/1.1 var(--display);margin:0 0 6px}#kosel .prox p{margin:0;color:#4D534D}
 @media (max-width:760px){
   #kosel .kw{padding:16px 16px 40px}
-  #kosel .hero{height:auto;min-height:430px}
-  #kosel .hero .bg{background-position:62% 20%}
-  #kosel .hero::before{background:linear-gradient(180deg,rgba(7,22,40,.05) 0%,rgba(7,22,40,.35) 40%,rgba(7,22,40,.92) 100%)}
-  #kosel .hero .tx{justify-content:flex-end;padding:200px 20px 84px}
+  #kosel .hero{height:auto;min-height:300px}
+  #kosel .hero .bg{background-position:center}
+  #kosel .hero::before{content:none}
+  #kosel .hero .tx{justify-content:flex-end;padding:48px 20px 84px}
   #kosel .hero h2{font-size:38px}#kosel .hero p{font-size:15px}
   #kosel .kosteps{gap:6px}#kosel .kostep{font-size:12.5px;padding:4px 10px 4px 4px}#kosel .kostep b{width:20px;height:20px;font-size:12px}
   #kosel .evs{grid-template-columns:1fr;margin:-56px 10px 0}#kosel .prox{margin:-56px 10px 0}
@@ -944,6 +944,8 @@ html.koc .ctab thead th:nth-child(2),html.koc .ctab #cbody tr:not(.cvfrow) > td:
 .rtres td{display:block;padding:0!important;border:0!important;min-width:0}
 .rtres td.kn{grid-area:n;font-size:15px}.rtres td.rev{grid-area:e;font-size:12.5px;color:var(--muted)}.rtres td.rres{grid-area:r;font-size:14px}.rtres td.rfe{grid-area:f;font-size:12.5px;color:var(--muted);text-align:right}.rtres td.rcom{grid-area:c;max-width:none;font-size:13.5px}.rtres td.rcom:empty,.rtres td.rseg:empty,.rtres td.rfe:empty{display:none}.rtres td.rseg{grid-area:s;display:flex;gap:6px;justify-content:flex-end;margin-top:4px}
 .rtres td.cnone{grid-column:1/-1}}
+#kosel .koext{margin:12px 32px 0;font-size:13px;color:#6F756F}#kosel .koext.koext2{margin:10px 0 0}@media (max-width:760px){#kosel .koext{margin:10px 10px 0;font-size:12.5px}#kosel .koext.koext2{margin:8px 0 0}}
+html.koc header .eyebrow,html.koc .eyebrow{font-size:22px!important;line-height:1.2!important}html.koc .disc{font-size:11.5px!important;color:#7A807A!important;margin-top:4px!important}@media (max-width:760px){html.koc header .eyebrow,html.koc .eyebrow{font-size:19px!important}html.koc .disc{font-size:11px!important}}
 #kosel .kosrch{display:flex;gap:8px;margin-top:14px}
 #kosel .koin{position:relative;flex:1;min-width:0;display:flex}#kosel .koin input{padding-right:46px}#kosel .koin input::-webkit-search-cancel-button{display:none}
 #kosel .kosrch .kox{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:32px;height:32px;padding:0;border-radius:50%;background:#ECEDEA;color:#181B18;font:600 18px/32px var(--body);justify-content:center}#kosel .kosrch .kox[hidden]{display:none}
@@ -978,6 +980,36 @@ html.koc .ctab thead th:nth-child(2),html.koc .ctab #cbody tr:not(.cvfrow) > td:
 #kosel .koagd2{padding:16px 18px 4px}
 #kosel .kosub{margin:0;padding:0 18px 14px;font-size:13px;color:#6F756F}
 #kosel .koinfo{margin-top:16px}#kosel .kofaq{margin-top:20px}#kosel .kofoot{margin-top:18px}
+#kosel .hero{height:250px}
+#kosel .hero h2{font-size:32px!important;margin:4px 0 6px!important}#kosel .hero p{font-size:14px!important;line-height:19px!important}#kosel .hero .ey{font-size:10.5px!important}#kosel .kosteps{margin-top:12px!important}#kosel .kostep{font-size:12px;padding:3px 11px 3px 3px}#kosel .kostep b{width:20px;height:20px;font-size:11px}
+#kosel .evs{margin-top:-46px}#kosel .ev{padding:16px 18px 12px;gap:4px}#kosel .ev b{font-size:24px}#kosel .ev .dt{font-size:13.5px}#kosel .ev .go{font-size:13px;margin-top:8px;padding-top:9px}
+#kosel .hero .tx{max-width:none;align-items:center;text-align:center;padding:0 40px 46px}
+#kosel .hero .ey{justify-content:center}#kosel .hero .ey::after{content:"";width:22px;height:2px;background:#9fd3b0;border-radius:2px}
+#kosel .hero h2{margin:8px 0 10px}
+#kosel .hero p{white-space:nowrap}
+#kosel .kosteps{justify-content:center;flex-wrap:nowrap;margin-top:18px}
+@media (max-width:760px){#kosel .ev{padding:16px 16px 12px;gap:4px}#kosel .ev b{font-size:24px}#kosel .ev .dt{font-size:13.5px}#kosel .ev .go{font-size:13px;margin-top:8px;padding-top:9px}#kosel .evs{gap:10px}#kosel .hero{height:auto;min-height:0}#kosel .hero .tx{padding:26px 14px 72px}#kosel .hero p{white-space:normal;font-size:13.5px!important;line-height:19px!important}#kosel .hero h2{font-size:30px!important;margin:6px 0 8px}#kosel .hero .ey{font-size:10.5px!important}#kosel .kosteps{flex-wrap:wrap;margin-top:12px}#kosel .kostep{font-size:11.5px;padding:3px 10px 3px 3px}#kosel .kostep b{width:19px;height:19px;font-size:11px}}
+/* Portada .com: fondo de la ciudad según la hora de CDMX (mañana / tarde / noche) */
+body.kosel,#kosel{background:#fff}
+#kosel .hero{border-radius:0!important;height:440px!important;margin:0 -24px;background:#22303A!important}
+#kosel .hero .bg{inset:0!important;animation:none!important;background:var(--kobg) var(--kopos,center bottom)/cover no-repeat!important;transition:opacity .6s}
+#kosel .hero::before{content:""!important;position:absolute;inset:0;z-index:1;background:var(--kov)!important}
+#kosel.tod-m{--kobg:url(cdmx-dia.jpg);--kopos:center 62%;--kov:linear-gradient(180deg,rgba(10,30,20,.40),rgba(10,30,20,.58))}
+#kosel.tod-t{--kobg:url(cdmx-dia.jpg);--kopos:center 62%;--kov:linear-gradient(180deg,rgba(70,30,5,.40),rgba(30,15,10,.60))}
+#kosel.tod-n{--kobg:url(cdmx-noche.svg);--kov:linear-gradient(180deg,rgba(5,10,25,.25),rgba(5,10,25,.45))}
+#kosel:not(.tod-n) .hero canvas,#kosel:not(.tod-n) .hero .stars{display:none}
+#kosel .hero .tx{padding:0 40px 100px!important}#kosel .hero h2{font-size:42px!important;color:#fff!important}#kosel .hero h2 span{color:#86E09A!important}#kosel .hero p{color:#fff!important;font-size:16px!important;line-height:22px!important}
+#kosel .hero .ey{color:#CFF2D6!important;font-size:11px!important}#kosel .hero .ey::before,#kosel .hero .ey::after{background:#CFF2D6!important}
+#kosel .kostep:not(.on){background:rgba(255,255,255,.16)!important;border-color:rgba(255,255,255,.3)!important}#kosel .kostep.on{background:#2EAA4F!important;border-color:#2EAA4F!important;color:#fff!important}#kosel .kostep.on b{background:#fff!important;color:#2EAA4F!important}
+#kosel .evs{margin-top:-64px!important}#kosel .ev{border-radius:10px!important;border-top:4px solid #2EAA4F!important}
+#kosel .ttl2{text-align:center;font-size:20px!important;font-weight:600;color:#1F2A22;margin-top:30px!important}
+#kosel .inc{gap:0!important}#kosel .inc>div{background:transparent!important;border:0!important;border-right:1px solid #E6ECE7!important;border-radius:0!important;box-shadow:none!important;flex-direction:column;align-items:flex-start;padding:14px 22px!important}#kosel .inc>div:last-child{border-right:0!important}
+#kosel .inc svg{box-sizing:content-box;padding:11px;border-radius:50%;background:#E3F5E7;color:#2EAA4F!important;stroke:#2EAA4F!important;width:22px!important;height:22px!important;margin-bottom:6px}#kosel .inc b{color:#1F8A3C!important}
+@media (max-width:760px){#kosel .hero{height:auto!important;margin:0 -16px}#kosel .hero .tx{padding:44px 18px 92px!important}#kosel .hero h2{font-size:30px!important}#kosel .hero p{font-size:14px!important;line-height:20px!important;white-space:normal!important}#kosel .inc>div{border-right:0!important;border-bottom:1px solid #E6ECE7!important}}
+html.koc .kban{margin:4px 0 12px}
+html.koc .kban .kbey{display:flex;align-items:center;gap:8px;font:600 11px var(--body);letter-spacing:.12em;text-transform:uppercase;color:#2EAA4F}
+html.koc .kban .kbey::before{content:"";width:22px;height:2px;background:#2EAA4F;border-radius:2px}
+html.koc .kban h2.ct{margin:6px 0 4px!important}
 @media (prefers-reduced-motion:reduce){#kosel .hero .bg,#kosel .stars i{animation:none}#kosel .fade{animation:none;opacity:1;transform:none}}
 /* ===== Unslop (vista web; no aplica a correos, PDF ni WhatsApp) ===== */
 :root{--bg:#F7F7F5;--line:rgba(23,26,23,.10);--muted:#5F665F;--green-soft:#F1F3F0;--green-line:rgba(23,26,23,.12);--chip:#F1F1EE}
@@ -3473,7 +3505,7 @@ $('#creset').addEventListener('click', async () => {
   window.addEventListener('resize', setH);
   if(window.ResizeObserver) new ResizeObserver(setH).observe(h); setH(); requestAnimationFrame(setH);
 })();
-const APP_V = 638;
+const APP_V = 657;
 const PIN_KEY = 'manifiesto-pin';
 const OPEN_PIN = 'abierto'; // acceso abierto: la página ya no pide PIN. Para volver a pedirlo, dejar vacío ('').
 try{ localStorage.removeItem(PIN_KEY); }catch(e){}
@@ -3671,14 +3703,14 @@ const SV = p => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${p}</sv
 const C = SV('<rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/>');
 const AR = SV('<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>');
 const INC = [['<path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/>','Vuelos','Horarios, clave de reserva y boleto'],
-  ['<path d="M8 6v6"/><path d="M15 6v6"/><path d="M2 12h19.6"/><path d="M18 18h3s.5-1.7.8-2.8c.1-.4.2-.8.2-1.2 0-.4-.1-.8-.2-1.2l-1.4-5C20.1 6.8 19.1 6 18 6H4a2 2 0 0 0-2 2v10h3"/><circle cx="7" cy="18" r="2"/><path d="M9 18h5"/><circle cx="16" cy="18" r="2"/>','Traslados','Punto de encuentro y horario'],
+  ['<path d="M8 6v6"/><path d="M15 6v6"/><path d="M2 12h19.6"/><path d="M18 18h3s.5-1.7.8-2.8c.1-.4.2-.8.2-1.2 0-.4-.1-.8-.2-1.2l-1.4-5C20.1 6.8 19.1 6 18 6H4a2 2 0 0 0-2 2v10h3"/><circle cx="7" cy="18" r="2"/><path d="M9 18h5"/><circle cx="16" cy="18" r="2"/>','Traslados','Aeropuerto, hotel y terrestres'],
   ['<path d="M2 4v16"/><path d="M2 8h18a2 2 0 0 1 2 2v10"/><path d="M2 17h20"/><path d="M6 8v9"/>','Hospedaje','Hotel, check-in y check-out'],
   ['<rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/>','Agenda','Actividades y dress code']];
 const w = document.getElementById('koselw');
 const hero = (ey, t, p, paso) => `<section class="hero"><div class="bg" aria-hidden="true"></div><div class="stars" aria-hidden="true">${Array.from({length:40}, () => `<i style="left:${(Math.random()*60).toFixed(1)}%;top:${(Math.random()*90).toFixed(1)}%;animation-delay:${(Math.random()*4).toFixed(2)}s;animation-duration:${(3+Math.random()*3).toFixed(2)}s"></i>`).join('')}</div>
   <div class="tx"><span class="ey fade" style="animation-delay:.05s">${ey}</span><h2 class="fade" style="animation-delay:.15s">${t}</h2><p class="fade" style="animation-delay:.25s">${p}</p>
   <div class="kosteps fade" style="animation-delay:.35s">${['Elige tu evento','Escribe tu nombre','Consulta tu itinerario'].map((x, i) => `<span class="kostep${i < paso ? ' on' : ''}"><b>${i + 1}</b>${x}</span>`).join('')}</div></div></section>`;
-const inc = () => `<p class="ttl2 fade" style="animation-delay:.65s">En tu itinerario encontrarás</p><div class="inc fade" style="animation-delay:.7s">${INC.map(([ic, t, d]) => `<div>${SV(ic)}<p><b>${t}</b><span>${d}</span></p></div>`).join('')}</div>`;
+const inc = () => `<p class="ttl2 fade" style="animation-delay:.65s">En tu itinerario encontrarás</p><div class="inc fade" style="animation-delay:.7s">${INC.map(([ic, t, d]) => `<div>${SV(ic)}<p><b>${t}</b>${d ? `<span>${d}</span>` : ''}</p></div>`).join('')}</div>`;
 const elegir = () => { w.innerHTML = hero('Kick Off 2027', 'Tu viaje <span>despega</span> aquí', 'Elige tu evento y consulta tus vuelos, traslados y hospedaje con tu nombre.', 1)
   + `<div class="evs">${EVK.map((e, i) => `<button type="button" class="ev fade" data-ev="${e.k}" style="--c:${e.c};animation-delay:${.45 + i * .1}s"><b>${e.n}</b><span class="dt">${C}${e.d}</span>${e.sede ? `<span class="dt">${SV('<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>')}${e.sede}</span>` : ''}<span class="go">Consultar mi itinerario ${AR}</span></button>`).join('')}</div>` + inc()
     + `<p class="foot kofoot fade" style="animation-delay:.75s">Sitio informativo operado por la agencia de viajes que coordina el evento Kick Off 2027 (KO Promotores y KO Agentes) para que sus invitados consulten su itinerario. No es un sitio oficial de MetLife ni de ninguna aerolínea, y no solicita contraseñas de otros servicios ni datos de pago. · <a href="privacidad.html" style="color:inherit">Aviso de privacidad</a></p>`;
@@ -3715,7 +3747,7 @@ const KOX = {promotores:{ini:'2027-01-18', fin:'2027-01-20', ci:'Lunes 18 de ene
 const evento = k => { const e = EVK.find(x => x.k === k); if(!e) return elegir();
   w.innerHTML = hero('Kick Off 2027', e.n, e.d, 2) + `<div class="prox fade" style="animation-delay:.4s"><span class="chip">${e.n} <button type="button" data-cambiar="1">Cambiar evento</button></span>
     <h3>Consulta tu itinerario</h3><p>Escribe tu nombre completo (nombre y apellidos), con o sin acentos.</p>
-    <form class="kosrch" data-kev="${e.k}" autocomplete="off"><span class="koin"><input type="search" name="q" placeholder="Nombre y apellidos" aria-label="Nombre completo" required><button type="button" class="kox" aria-label="Borrar" hidden>×</button></span><button type="submit">Buscar</button></form><div class="kores" aria-live="polite"></div></div>` + agHTML(e); };
+    <form class="kosrch" data-kev="${e.k}" autocomplete="off"><span class="koin"><input type="search" name="q" placeholder="Nombre y apellidos" aria-label="Nombre completo" required><button type="button" class="kox" aria-label="Borrar" hidden>×</button></span><button type="submit">Buscar</button></form>${e.k === 'promotores' ? '<p class="koext koext2">*En caso de calificar, a quienes realizarán extensión a KO Agentes se les compartirá la información correspondiente más adelante.</p>' : ''}<div class="kores" aria-live="polite"></div></div>` + agHTML(e); };
 const esc2 = t => String(t == null ? '' : t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const fK = iso => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || ''); if(!m) return iso || ''; const d = new Date(Date.UTC(+m[1], m[2] - 1, +m[3])); const t = ['domingo','lunes','martes','miércoles','jueves','viernes','sábado'][d.getUTCDay()] + ' ' + (+m[3]) + ' de ' + ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'][m[2] - 1]; return t.charAt(0).toUpperCase() + t.slice(1); };
 const ciudad = k => { try{ const t = String(AERO_N[k] || k); const i = t.indexOf(', ('); return i < 0 ? t : t.slice(0, i); }catch(x){ return k; } };
@@ -3775,6 +3807,8 @@ const KRMSG = (t, op) => {
     : '<p>Su asistencia queda confirmada, no debe hacer nada más por el momento. Este evento es de gran relevancia y su presencia será de gran enriquecimiento; con gusto esperamos poder darle la bienvenida.</p>') + fin;
   if(op === 'no') return '<p><b>Agradecemos su respuesta.</b></p><p>Lamentamos que no pueda acompañarnos en esta ocasión; seguimos en contacto para futuros eventos.</p>' + fin;
   return '<p><b>Agradecemos su respuesta.</b></p><p>Hemos recibido su ' + (op === 'coment' ? 'comentario' : 'solicitud') + '. Nuestro equipo la revisará y, de ser necesario, nos pondremos en contacto con usted.</p>' + fin; };
+/* Respuestas de invitados: en espera para este evento. Para activarlas en otro evento, cambiar a true (panel del invitado + Staff › Respuestas). */
+const RESP_ON = false;
 const KRAPI = 'respuestas.php';
 const koResp = (r, e) => { const t = KRT(r);
   return `<section class="koresp" data-t="${t}" data-kre="${e.k}"><h3>Su respuesta</h3><p class="kors">${t === 'vue' ? 'Revise su propuesta de vuelos y su hospedaje, y elija una opción. Su respuesta queda registrada y nuestro equipo le dará seguimiento.' : t === 'ter' ? 'Revise su traslado y su hospedaje, y elija una opción. Su respuesta queda registrada y nuestro equipo le dará seguimiento.' : 'Confírmenos su asistencia o déjenos un comentario. Su respuesta queda registrada y nuestro equipo le dará seguimiento.'}</p>
@@ -3800,7 +3834,7 @@ if(SEL) w.addEventListener('click', async ev => { const sec = ev.target.closest(
   catch(x){ clearTimeout(to); s.disabled = false; s.textContent = 'Enviar respuesta'; const m = sec.querySelector('.korm'); m.hidden = false; m.innerHTML = '<p class="korerr">No se pudo registrar su respuesta en este momento. Intente de nuevo en unos minutos o responda por WhatsApp o correo.</p>'; } });
 let KOR = null;
 if(SEL) w.addEventListener('click', ev => { const b = ev.target.closest('[data-kop]'); if(!b || !KOR) return; const e = EVK.find(x => x.k === b.dataset.kop), out = w.querySelector('.kores'), agS = w.querySelector('.koprog');
-  out.innerHTML = `<button type="button" class="kolink kovolver">‹ Volver a la búsqueda</button>` + koItin(KOR, e) + koResp(KOR, e); koRespLoad(KOR, e); if(agS) agS.hidden = false; out.scrollIntoView({behavior: 'smooth', block: 'start'}); });
+  out.innerHTML = `<button type="button" class="kolink kovolver">‹ Volver a la búsqueda</button>` + koItin(KOR, e) + (RESP_ON ? koResp(KOR, e) : ''); if(RESP_ON) koRespLoad(KOR, e); if(agS) agS.hidden = false; out.scrollIntoView({behavior: 'smooth', block: 'start'}); });
 if(SEL) w.addEventListener('click', ev => { if(!ev.target.closest('.kovolver')) return; const out = w.querySelector('.kores'), agS = w.querySelector('.koprog'), agI = w.querySelector('.koinfo'), inp = w.querySelector('.kosrch input');
   out.innerHTML = ''; if(agS) agS.hidden = true; if(agI) agI.hidden = true; KOR = null; if(inp){ inp.value = ''; inp.focus(); const kx = w.querySelector('.kox'); if(kx) kx.hidden = true; } KOQ = ''; });
 if(SEL) w.addEventListener('click', ev => { const ti = ev.target.closest('.kotinf'); if(ti){ const s2 = w.querySelector('.koinfo'); if(s2){ s2.hidden = !s2.hidden; if(!s2.hidden) s2.scrollIntoView({behavior:'smooth', block:'start'}); } return; } const b = ev.target.closest('[data-ev]'); if(b){ history.replaceState(null, '', '#' + b.dataset.ev); evento(b.dataset.ev); window.scrollTo({top:0}); return; }
@@ -4015,7 +4049,8 @@ const koInvWa = (r, e, seg) => { const base = location.origin + location.pathnam
   if(t === 'loc'){
     if(seg) L.push('', 'Con base en su registro y alineado a la agenda del evento, *MetLife* estará cubriendo lo siguiente:');
     else L.push('', SEP, '📋 *DETALLES DE SU PARTICIPACIÓN*', SEP, '', 'A continuación, le presentamos los detalles que *MetLife* estará cubriendo con base en su registro y alineado a la agenda del evento.');
-    sec('🅿️', seg ? 'Estacionamiento y hospedaje' : 'MetLife estará cubriendo', [['Estacionamiento', r.est ? `*Los días del evento* · ${e.sede}` : '*No aplica*'], ['Hospedaje', '*No aplica* (participante local)']]);
+    if(seg) L.push('', `🅿️ *ESTACIONAMIENTO:* ${r.est ? `incluido los días del evento en el *${e.sede}*.` : 'no aplica.'}`, '🏨 *HOSPEDAJE:* no aplica (participante local).');
+    else sec('🅿️', 'MetLife estará cubriendo', [['Estacionamiento', r.est ? `*Los días del evento* · ${e.sede}` : '*No aplica*'], ['Hospedaje', '*No aplica* (participante local)']]);
     sec('📅', 'Registro', [['', `*${x.reg}* · ${e.sede}.`]]);
     sec('🍽️', 'Durante el evento · ' + kFechas(e).replace(/ de 2027$/, ''), [['Incluye', '*Alimentos programados* de acuerdo con la agenda del evento.'], ['Código de vestimenta', `*${e.dc}*`]]);
     L.push('', '*Le agradecería una confirmación de recepción de este mensaje.*');
@@ -4092,8 +4127,18 @@ const kCorta = t => t
   .replace(/\n\n\S*\s*\*Agenda del evento:\*\n\S+/g, '')
   .replace("Si necesita más información o tiene preguntas específicas, no dude en ponerse en contacto.\n\nContinúo a sus órdenes.\n\nSaludos cordiales,", 'Quedo a sus órdenes.');
 document.documentElement.classList.add('koc');
+{ const tod = () => { const h = +new Intl.DateTimeFormat('en-US', {hour: 'numeric', hourCycle: 'h23', timeZone: 'America/Mexico_City'}).format(new Date()); const k = h >= 6 && h < 12 ? 'tod-m' : h >= 12 && h < 19 ? 'tod-t' : 'tod-n';
+    for(const el of [document.getElementById('kosel'), document.documentElement]) if(el && !el.classList.contains(k)){ el.classList.remove('tod-m', 'tod-t', 'tod-n'); el.classList.add(k); } };
+  tod(); setInterval(tod, 60000); new MutationObserver(tod).observe(document.body, {childList: true});
+  /* Staff y Reporte: mismo encabezado con la foto de la ciudad en cada sección */
+  const ban = () => { const ey = /reporte/i.test(location.pathname) ? 'Reporte' : 'Staff';
+    document.querySelectorAll('section.ctl > h2.ct').forEach(h => { if(h.parentElement.querySelector(':scope > .kban')) return;
+      const b = document.createElement('div'); b.className = 'kban'; b.innerHTML = `<span class="kbey">Kick Off 2027 · ${ey}</span>`;
+      const p = h.nextElementSibling; h.before(b); b.append(h); if(p && p.matches('p.cs')) b.append(p); }); };
+  ban(); new MutationObserver(ban).observe(document.body, {childList: true, subtree: true}); }
+
 /* Staff › Respuestas: lo que cada invitado respondió desde su reserva (respuestas.php) */
-if(STAFF){ let RKEY = '', RIDS = null, RF = 'all', RDAT = {};
+if(STAFF && RESP_ON){ let RKEY = '', RIDS = null, RF = 'all', RDAT = {};
   const st0 = stfTel; stfTel = async function(pw){ try{ const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('mdv-resp:' + pw)); RKEY = [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join(''); }catch(x){} return st0(pw); };
   const nav = document.querySelector('.tabs.vsub'), sec = document.createElement('section');
   sec.className = 'wrap ctl'; sec.id = 'res'; sec.hidden = true; ($('#pyt') || $('#cla')).after(sec);
