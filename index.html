@@ -874,6 +874,147 @@ body.vctl nav.vsub [data-tab][aria-selected=true]::before, body.vctl #rep .rmode
   body.vctl #rep .rmode [data-rv][aria-pressed=true]::after{background:#126B30!important;color:#fff!important}
 }
 
+/* Staff en computadora: mismo menú que el Reporte (pestañas arriba del contenido, con iconos) */
+@media (min-width:761px){
+  body.vctl:has(nav.vsub:not([hidden])){padding-left:0}
+  body.vctl nav.vsub:not([hidden]){position:static!important;top:auto;bottom:auto;left:auto;width:auto;height:auto;flex-direction:row;flex-wrap:nowrap;gap:2px;padding:0 24px!important;margin:14px auto 6px!important;background:transparent;border:0!important;border-bottom:1px solid rgba(23,26,23,.12)!important;overflow-x:auto;box-shadow:none}
+  body.vctl nav.vsub [data-tab]{flex:0 0 auto;width:auto!important;flex-direction:row;gap:8px;padding:12px 16px 10px;border-radius:0;font:500 15px/20px var(--body,system-ui),sans-serif;white-space:nowrap;border-bottom:3px solid transparent!important}
+  body.vctl nav.vsub [data-tab] svg{width:18px;height:18px}
+  body.vctl nav.vsub [data-tab]:hover{background:transparent;color:#181B18;border-bottom-color:rgba(23,26,23,.18)!important}
+  body.vctl nav.vsub [data-tab][aria-selected=true]{background:transparent!important;color:#126B30!important;font-weight:600;border-bottom:3px solid #126B30!important}
+  body.vctl nav.vsub [data-tab][aria-selected=true]::before{display:none}
+}
+
+/* Totales en computadora: Cómo llegan · Por zona · Estatus en una sola fila, compacto */
+@media (min-width:761px){
+  #rep .ux-g2.ux-g3{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+  #rep .ux-g3 .ux-card{padding:16px 18px}
+  #rep .ux-g3 .ux-lbl{margin-bottom:10px;font-size:13px}
+  #rep .ux-g3 .ux-stack{height:8px;margin-bottom:6px}
+  #rep .ux-g3 .ux-list button{height:30px;grid-template-columns:16px 1fr auto 44px 12px;gap:8px;font-size:13px}
+  #rep .ux-g3 .ux-list b{font-size:14px}#rep .ux-g3 .ux-list small{font-size:12px}
+  #rep .ux-g3 .ux-list svg.ux-i{width:15px;height:15px}
+  #rep .ux-g3 .ux-rank li{height:30px;grid-template-columns:118px 1fr 24px;gap:10px;font-size:13px}
+  #rep .ux-g3 .ux-rank b{font-size:14px}
+}
+#rep .ux-stl .ux-dot{width:10px;height:10px;border-radius:50%;justify-self:center;filter:saturate(2.6) brightness(.72)}
+#rep .ux-stl span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* Totales: 1) Estatus · Cómo llegan · Inversión aérea (más ancha)  2) Hospedaje · Traslados · Declinaron; sin Confirmación ni Por zona */
+#rep .ux{display:grid;grid-template-columns:1fr 1fr 1.35fr;gap:14px;align-items:stretch}
+#rep .ux > .ux-g1,#rep .ux > .ux-g2,#rep .ux > .ux-stats{display:contents}
+#rep .ux-g1 > .ux-card:nth-child(1),#rep .ux-g2 > .ux-card:nth-child(2){display:none}
+#rep .ux-g2 > .ux-card:nth-child(3){order:1}#rep .ux-g2 > .ux-card:nth-child(1){order:2}#rep .ux-g1 > .ux-card:nth-child(2){order:3;min-width:0}
+#rep .ux-stats > .ux-card{display:none}
+#rep .ux > :not(.ux-g1):not(.ux-g2):not(.ux-stats){order:7;grid-column:1/-1}
+#rep .ux-ticket .fig{white-space:nowrap;font-size:clamp(30px,3.2vw,44px)!important}
+#rep .ux-ticket dl{grid-template-columns:repeat(4,minmax(0,auto))!important;gap:4px 18px}
+@media (max-width:1100px){#rep .ux-ticket dl{grid-template-columns:repeat(2,minmax(0,auto))!important}}
+@media (max-width:760px){#rep .ux{grid-template-columns:1fr}}
+
+/* Reporte en computadora: versión web amplia y compacta (más información por pantalla, letra profesional) */
+@media (min-width:1200px){
+  #rep.wrap{max-width:1400px;padding-inline:32px}
+  body:has(#rep:not([hidden])) header.board .wrap{max-width:1400px;padding-inline:32px}
+  #rep .ct{font-size:28px!important;margin-bottom:2px}
+  #rep .cs{font-size:14px;margin:2px 0 6px}
+  #rep .rmode{margin:6px 0 12px!important}
+  #rep .rmode [data-rv]{font-size:15px!important;padding:10px 16px 8px!important}
+  #rep .korev{margin:0 0 12px}#rep .korev button{padding:8px 14px}#rep .korev b{font-size:15px}#rep .korev span{font-size:13px}
+  #rep .ux-card,#rep .ux-g3 .ux-card,#rep .ux-stats .ux-card{padding:14px 18px!important}
+  #rep .ux-lbl,#rep .ux-g3 .ux-lbl{font-size:14px!important;margin-bottom:8px!important}
+  #rep .ux-g3 .ux-list button{height:30px;font-size:14px;grid-template-columns:16px 1fr auto 48px 12px}
+  #rep .ux-g3 .ux-list b{font-size:15px}#rep .ux-g3 .ux-list small{font-size:13px}
+  #rep .ux-g3 .ux-rank li{height:30px;font-size:14px;grid-template-columns:130px 1fr 26px}
+  #rep .ux-g3 .ux-rank b{font-size:15px}
+  #rep .ux-stats .ux-lbl{margin-bottom:4px!important}
+  #rep .ux-stats b{font-size:30px}#rep .ux-stats small{font-size:13px;margin-top:4px}
+  #rep .ux-g2.ux-g3,#rep .ux-stats,#rep .ux-g1{gap:14px!important;margin-bottom:14px!important}
+  #rep .ux-gauge{grid-template-columns:140px 1fr;gap:20px}#rep .ux-gauge svg{width:140px}
+  #rep .ux-split{gap:8px}#rep .ux-split div{padding-bottom:8px}#rep .ux-split b{font-size:24px}
+  #rep .ux-ticket .top{padding:14px 18px 10px}#rep .ux-ticket .fig{font-size:38px;margin:2px 0 4px}
+  #rep .ux-ticket .perf{margin:0 18px}#rep .ux-ticket dl{padding:10px 18px 14px}
+  #rep .rh{font-size:15px!important;margin:12px 0 6px!important}
+  #rep .rtab th,#rep .rtab td{font-size:14px!important;padding:6px 12px!important;line-height:1.3}
+  #rep .rtab th{font-size:13px!important}
+  #rep .rlist .rnm{font-size:14px}
+}
+
+/* .com: secciones bajo el itinerario (PDF, paso a paso, app, pase) con la misma letra y compactas que la línea de tiempo */
+.koextra .mailbox,.koextra .steps,.koextra .wpass-w,.koextra .appbox{padding:10px 14px!important;margin-top:10px!important;border-radius:12px}
+.koextra .mailbox h3,.koextra .steps h3,.koextra .wpass-w h3,.koextra .appbox h3{font:700 13px/1.25 var(--body)!important;letter-spacing:.06em!important;text-transform:uppercase;color:#136c34!important;margin:0 0 6px!important}
+.koextra .mailbox p,.koextra .wpass-w>p,.koextra .appbox p,.koextra .appd,.koextra .apptip{font-size:13px!important;line-height:1.45;margin:0 0 8px!important;max-width:none}
+.koextra .guide{gap:10px;margin-top:10px}
+.koextra .steps li{font-size:13px;padding-bottom:8px;gap:8px;grid-template-columns:16px 1fr}
+.koextra .steps li b{font-weight:600}
+.koextra .steps .dot{width:12px;height:12px;margin-top:3px}
+.koextra .steps li:not(:last-child)::before{left:5px;top:15px}
+.koextra .sd{font-size:12px}
+.koextra .pill-now{font-size:10.5px;padding:1px 7px}
+.koextra .abtn,.koextra .abtn2{font-size:13px!important;padding:7px 12px!important}
+.koextra .appbox li{font-size:13px;padding:1px 0}.koextra .appbox ul{margin:0 0 6px}@media (min-width:761px){.koextra .appbox li{font-size:14px}}
+@media (min-width:761px){.koextra .mailbox p,.koextra .wpass-w>p,.koextra .appbox p,.koextra .steps li{font-size:14px!important}.koextra .sd{font-size:12.5px}.koextra .mailbox h3,.koextra .steps h3,.koextra .wpass-w h3,.koextra .appbox h3{font-size:13.5px!important}}
+
+/* .com: pase de viaje más pequeño */
+.koextra .wpasses{gap:10px;padding:2px}
+@media (min-width:900px){.koextra .wpasses{grid-template-columns:repeat(auto-fit,minmax(250px,280px))}}
+.koextra .wpass{width:min(280px,100%);border-radius:12px;box-shadow:0 6px 16px rgba(0,0,0,.18)}
+.koextra .wpass small{font-size:8.5px}
+.koextra .wpass span{font-size:12.5px}
+.koextra .wtop{padding:10px 12px 2px}.koextra .wtop b{font-size:12.5px}.koextra .wtop span{font-size:13.5px}
+.koextra .wrt{padding:4px 12px 0}.koextra .wrt strong{font-size:30px}.koextra .wrt i{font-size:15px;padding-bottom:4px}
+.koextra .wrow{gap:4px;padding:6px 12px 0}
+.koextra .wcut{height:10px;margin-top:8px}
+.koextra .wfoot{padding:0 10px 9px;font-size:9.5px;color:rgba(255,255,255,.78)!important}
+.koextra .wbtns{margin-top:10px;gap:6px}.koextra .wbtns button,.koextra .wbtns a{font-size:12.5px!important;padding:6px 10px!important}
+
+/* Pase de viaje: nombre en una sola línea; se reduce si es largo */
+.wpass .wpax{grid-template-columns:1fr}
+.wpass .wpn{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:clamp(10.5px, calc(15px * 26 / max(var(--l), 26)), 15px)}
+.koextra .wpass .wpn{font-size:clamp(9.5px, calc(12.5px * 30 / max(var(--l), 30)), 12.5px)}
+
+/* .com: Mi viaje paso a paso (pase + pasos por trayecto) */
+.koextra .kcomb{margin-top:10px;padding:10px 14px;border:1px solid var(--line);border-left:5px solid var(--green);border-radius:12px;background:var(--surface)}
+.koextra .kcomb>h3{font:700 13.5px/1.25 var(--body)!important;letter-spacing:.06em!important;text-transform:uppercase;color:#136c34!important;margin:0 0 4px!important}
+.koextra .kcomb>p{font-size:13px;margin:0 0 8px;color:var(--muted)}
+.koextra .krow{display:grid;grid-template-columns:280px 1fr;gap:18px;align-items:start;padding:10px 0;border-top:1px solid var(--line)}
+.koextra .kcomb>p + .krow{border-top:0;padding-top:2px}
+.koextra .krow .wpass{margin:0}
+.koextra .krow .steps{border:0!important;padding:0!important;margin:0!important;background:none!important}
+.koextra .kcomb .wbtns{margin-top:10px}
+@media (min-width:761px){.koextra .kcomb>p{font-size:14px}.koextra .kcomb>h3{font-size:13.5px}}
+@media (max-width:760px){.koextra .krow{grid-template-columns:1fr;gap:10px}.koextra .krow .wpass{margin:0 auto}}
+
+/* .com: dentro de la reserva del invitado no se muestran Servicios ni Preguntas frecuentes */
+#kosel:has(.kores .kovolver) .kosvc,#kosel:has(.kores .kovolver) .kofaq{display:none!important}
+/* .com: página principal más compacta (en computadora) */
+@media (min-width:761px){
+  html #kosel .hero{height:300px!important}html #kosel .hero .tx{padding:0 40px 70px!important}
+  html #kosel .evs{margin-top:-58px!important;gap:14px}
+  html #kosel .ev{padding:12px 18px 10px!important;gap:3px!important}
+  html #kosel .ev b{font-size:22px!important}html #kosel .ev .dt{font-size:13px!important}
+  html #kosel .ev .go{margin-top:6px!important;padding-top:7px!important;font-size:13px!important}
+  html #kosel .ttl2{margin:18px 0 8px!important;font-size:17px!important}
+  html #kosel .inc>div{flex-direction:row!important;align-items:center!important;gap:10px!important;padding:6px 16px!important}
+  html #kosel .inc svg{padding:8px!important;width:18px!important;height:18px!important;margin:0!important;flex:0 0 auto}
+  html #kosel .inc b{font-size:14px!important}html #kosel .inc span{font-size:12.5px!important;line-height:16px!important}
+}
+
+.kpend{display:flex;gap:12px;align-items:flex-start;margin:12px 0 4px;padding:12px 16px;border:1px solid #F0D58C;border-left:5px solid #E0A100;border-radius:12px;background:#FFF9E8;font-size:14px;line-height:1.5;color:#3A3220}.kpend svg{flex:0 0 22px;margin-top:2px;color:#B07D00}.kpend p{margin:0}.kpend p b{font-weight:600;color:#2A2416}@media(max-width:760px){.kpend{font-size:13px;padding:10px 12px}}
+.kpendw{margin:12px 0 4px;padding:16px 18px;background:#fff;border:1px solid var(--line);border-radius:14px}.kpendn{margin:0;font-size:16px}.kpende{margin:2px 0 6px;font-size:13.5px;color:var(--muted)}.kpendw .kpend{margin:8px 0 0}
+/* Listados del Reporte en computadora: renglones compactos y estatus corto con punto de color */
+@media (min-width:761px){
+  #rep .rlist td{padding:4px 12px!important;font-size:13.5px!important;line-height:1.3}
+  #rep .rlist th{padding:6px 12px!important}
+  #rep .rlist .rnm{font-size:13.5px!important}
+  #rep .rlist .rmeta{display:inline-flex;align-items:center;gap:8px;margin-left:8px;font-size:12px}
+  #rep .rlist .rmeta small{font-size:12px}
+  #rep .rlist .rs{background:none!important;color:#3B423B!important;padding:0!important;font-size:12px!important;font-weight:600;display:inline-flex;align-items:center;gap:5px;border:0!important}
+  #rep .rlist .rs i{display:inline-block;width:8px;height:8px;border-radius:50%;flex:0 0 8px;filter:saturate(2.6) brightness(.72)}
+  #rep .rlist .rs em{display:none}#rep .rlist .rs u{display:inline;text-decoration:none}
+  #rep .rlist .rmeta [class*="tag"]{font-size:11px;padding:0 6px}
+}
+
 /* ===== Selector de eventos (solo .com): banner con movimiento, pasos y tarjetas ===== */
 #kosel{display:none}
 body.kosel:not(.vctl) #kosel{display:block}
@@ -1079,6 +1220,8 @@ html.koc .kban h2.ct{margin:6px 0 4px!important}
  .rlist .rmeta .ktag,.rlist .rmeta [class*="tag"]{font-size:10.5px;padding:1px 7px}
  .rlist .rmeta > *:not(:first-child)::before{content:""}
 }
+.ksev{padding-top:4px;padding-bottom:0}.ksev .korev{grid-template-columns:repeat(2,minmax(0,1fr));margin:6px 0 4px}
+@media (min-width:761px){body.vctl .ksev{padding-left:0}}
 @media (prefers-reduced-motion:reduce){#kosel .hero .bg,#kosel .stars i{animation:none}#kosel .fade{animation:none;opacity:1;transform:none}}
 /* ===== Unslop (vista web; no aplica a correos, PDF ni WhatsApp) ===== */
 :root{--bg:#F7F7F5;--line:rgba(23,26,23,.10);--muted:#5F665F;--green-soft:#F1F3F0;--green-line:rgba(23,26,23,.12);--chip:#F1F1EE}
@@ -1167,7 +1310,7 @@ h2,.cday{font-weight:600!important}
 <section class="wrap ctl" id="rep" hidden>
   <h2 class="ct">Reporte de telemarketing y presupuesto</h2>
   <p class="cs">Datos del Excel de telemarketing (todas las filas: invitados, staff y lugares de relleno del bloqueo). Toca un estatus para filtrar la tabla por nombre.</p>
-  <div class="rmode" role="group" aria-label="Vista"><button type="button" data-rv="tot" aria-pressed="true">TOTALES</button><button type="button" data-rv="vuelo" aria-pressed="false">VUELOS</button><button type="button" data-rv="terrestre" aria-pressed="false">TERRESTRES</button><button type="button" data-rv="local" aria-pressed="false">LOCALES</button><button type="button" data-rv="cuenta" aria-pressed="false">POR SU CUENTA</button><button type="button" data-rv="nom" aria-pressed="false">NOMBRES</button></div>
+  <div class="rmode" role="group" aria-label="Vista"><button type="button" data-rv="tot" aria-pressed="true">TOTALES</button><button type="button" data-rv="nom" aria-pressed="false">NOMBRES</button><button type="button" data-rv="vuelo" aria-pressed="false">VUELOS</button><button type="button" data-rv="terrestre" aria-pressed="false">TERRESTRES</button><button type="button" data-rv="local" aria-pressed="false">LOCALES</button><button type="button" data-rv="cuenta" aria-pressed="false">POR SU CUENTA</button></div>
   <div id="rout"></div>
   <p id="rmsg" class="kmsg" role="status"></p>
 </section>
@@ -1620,7 +1763,7 @@ function passBox(r){
       ${L.map((l, k) => { const pern = k > 0 && L[k - 1].f !== l.f;
         return `${pern ? '<div class="wpe">🏨 Pernocta en ${esc(HOTEL.n)}</div>' : k > 0 ? '<div class="wpe">🔁 Conexión</div>' : ''}
         <div class="wrow"><div><small>Vuelo</small><span>${esc(vCorto(l.v))}</span></div><div><small>Fecha</small><span>${esc(fCorta(l.f))}</span></div><div><small>Sale ${esc(l.o)}</small><span>${esc(l.s || '—')}</span></div><div><small>Llega ${esc(l.d)}</small><span>${esc(l.l || '—')}</span></div></div>`; }).join('')}
-      <div class="wrow w2"><div><small>Pasajero</small><span>${esc(tcase(r.n))}</span></div></div>
+      <div class="wrow w2 wpax"><div><small>Pasajero</small><span class="wpn" style="--l:${String(r.n || '').length}">${esc(tcase(r.n))}</span></div></div>
       <div class="wcut"></div><p class="wfoot">No es pase de abordar. Haz tu check-in en la app de la aerolínea.</p></div>`; };
   return `<section class="wpass-w" aria-labelledby="wp-t"><h3 id="wp-t">🎫 Mi pase de viaje</h3>
     <p>Guárdalo en tu celular para tenerlo a la mano sin internet, y agrega tus vuelos a tu calendario con aviso 24 horas antes para tu check-in.</p>
@@ -1924,7 +2067,7 @@ function invHTML(r, vImg){
     b += p(T('A continuación, le presentamos los detalles que <b>MetLife</b> estará cubriendo con base en su registro y alineado a la agenda el cual le adjuntamos.'), 'padding-bottom:4px');
     b += blk('🅿️', 'MetLife estará cubriendo', [['Estacionamiento', r.est ? '<b>Los días del evento</b> · Torre Manacar' : '<b>No aplica</b>'], ['Hospedaje', '<b>No aplica</b>']]);
     b += verde('📅 Cita', 'Jueves 3 de diciembre a las <b>12:00 h</b> · MetLife Torre Manacar, piso 7.');
-    b += blk('🍽️', 'Durante el evento · jueves 3 de diciembre', [['Incluye', '<b>Alimentos programados</b> de acuerdo con la agenda del evento.'], ['Código de vestimenta', `<b>${e.dc}</b>`]]);
+    b += blk('🍽️', 'Durante el evento · jueves 3 de diciembre', [['Incluye', '<b>Alimentos programados</b> de acuerdo con la agenda del evento.']]);
     b += imp(T('Le agradecería una confirmación de recepción de este mensaje.', INK, 'bold'));
     b += p(T('Si necesita más información o tiene preguntas específicas, no dude en ponerse en contacto.'), 'padding-top:8px');
     b += p(T('Continúo a sus órdenes.'), 'padding-top:8px') + p(T('Saludos cordiales,'), 'padding-top:8px');
@@ -1962,7 +2105,7 @@ function invHTML(r, vImg){
   }
   if(hotel && !r.pe2 && !tc && !cta) b += blk('🧳', 'Resguardo de equipaje', [['A su llegada', `Su equipaje será <b>resguardado en el ${esc(HOTEL.n)}</b>, donde se hospedará, para su mayor comodidad en el desplazamiento a la sede del evento; <b>se le entregará a su regreso al hotel</b>.`]]);
   if(hotel && !r.pe2) b += blk('🏨', 'Hospedaje', [['NH T2 Aeropuerto', '<b>Check in 3 dic</b> · <b>Check out 4 dic</b> · 1 noche']]);
-  b += blk('🍽️', 'Durante el evento · jueves 3 de diciembre', [['Incluye', '<b>Alimentos programados</b> de acuerdo con la agenda del evento.'], ['Código de vestimenta', `<b>${e.dc}</b>`]]);
+  b += blk('🍽️', 'Durante el evento · jueves 3 de diciembre', [['Incluye', '<b>Alimentos programados</b> de acuerdo con la agenda del evento.']]);
   if(hotel) b += verde('🚐 Traslado al hotel', 'Al terminar la cena, a las <b>23:00 h</b>, traslado al <b>Hotel NH T2 Aeropuerto</b>.');
   if(cta) b += blk('🚙', 'Regreso por su cuenta', [['Fecha', hotel ? '<b>Viernes 4 de diciembre</b>' : '<b>Jueves 3 de diciembre</b>, al terminar el evento'], ['Desde', '<b>' + (hotel ? esc(HOTEL.n) : 'Sede del evento') + '</b>'], ['Regreso', 'Por su cuenta. <b>No aplica traslado terrestre.</b>']]);
   else if(tc) b += blk('🚐', 'Traslado terrestre de regreso', [['Fecha', hotel ? '<b>Viernes 4 de diciembre</b>' : '<b>Jueves 3 de diciembre</b>'], ['Desde', '<b>' + (hotel ? esc(HOTEL.n) : 'Sede del evento') + '</b>'], ['Hacia', r.pk ? 'La misma dirección de recogida (<b>' + tc + '</b>)' : '<b>' + tc + '</b>'], ['Horario', r.pk && r.pk.rh ? 'Salida' + (hotel ? ' del hotel' : '') + ' a las <b>' + esc(r.pk.rh) + ' h</b>' : 'Se le compartirá <b>al finalizar el evento</b>']]);
@@ -1994,7 +2137,7 @@ function invWa(r){
     L.push('', SEP, '📋 *DETALLES DE SU PARTICIPACIÓN*', SEP, '', 'A continuación, le presentamos los detalles que *MetLife* estará cubriendo con base en su registro y alineado a la agenda el cual le adjuntamos.');
     sec('🅿️', 'MetLife estará cubriendo', [['Estacionamiento', r.est ? '*Los días del evento* · Torre Manacar' : '*No aplica*'], ['Hospedaje', '*No aplica*']]);
     sec('📅', 'Cita', [['', 'Jueves 3 de diciembre a las *12:00 h* · MetLife Torre Manacar, piso 7.']]);
-    sec('🍽️', 'Durante el evento · jueves 3 de diciembre', [['Incluye', '*Alimentos programados* de acuerdo con la agenda del evento.'], ['Código de vestimenta', `*${e.dc}*`]]);
+    sec('🍽️', 'Durante el evento · jueves 3 de diciembre', [['Incluye', '*Alimentos programados* de acuerdo con la agenda del evento.']]);
     L.push('', '*Le agradecería una confirmación de recepción de este mensaje.*');
   } else {
     L.push('', SEP, '📋 *PARA SU PARTICIPACIÓN LE ESTAMOS CONSIDERANDO' + (vuelo ? ' - PROPUESTA DE VUELOS' : '') + '*', SEP);
@@ -2011,7 +2154,7 @@ function invWa(r){
     }
     if(hotel && !r.pe2){ if(!tc && !cta) sec('🧳', 'Resguardo de equipaje', [['A su llegada', `Su equipaje será *resguardado en el ${HOTEL.n}*, donde se hospedará, para su mayor comodidad en el desplazamiento a la sede del evento; *se le entregará a su regreso al hotel*.`]]);
       sec('🏨', 'Hospedaje', [['NH T2 Aeropuerto', '*Check in 3 dic* · *Check out 4 dic* · 1 noche']]); }
-    sec('🍽️', 'Durante el evento · jueves 3 de diciembre', [['Incluye', '*Alimentos programados* de acuerdo con la agenda del evento.'], ['Código de vestimenta', `*${e.dc}*`]]);
+    sec('🍽️', 'Durante el evento · jueves 3 de diciembre', [['Incluye', '*Alimentos programados* de acuerdo con la agenda del evento.']]);
     if(hotel) sec('🚐', 'Traslado al hotel', [['', 'Al terminar la cena, a las *23:00 h*, traslado al *Hotel NH T2 Aeropuerto*.']]);
     if(cta) sec('🚙', 'Regreso por su cuenta', [['Fecha', hotel ? '*Viernes 4 de diciembre*' : '*Jueves 3 de diciembre*, al terminar el evento'], ['Desde', `*${hotel ? HOTEL.n : 'Sede del evento'}*`], ['Regreso', 'Por su cuenta. *No aplica traslado terrestre.*']]);
     else if(tc) sec('🚐', 'Traslado terrestre de regreso', [['Fecha', hotel ? '*Viernes 4 de diciembre*' : '*Jueves 3 de diciembre*'], ['Desde', `*${hotel ? HOTEL.n : 'Sede del evento'}*`], ['Hacia', r.pk ? `La misma dirección de recogida (*${tc}*)` : `*${tc}*`], ['Horario', r.pk && r.pk.rh ? `Salida${hotel ? ' del hotel' : ''} a las *${r.pk.rh} h*` : 'Se le compartirá *al finalizar el evento*']]);
@@ -3241,6 +3384,7 @@ $('#kreset').addEventListener('click', async () => {
   if(await sha256(pw.trim().toLowerCase()) !== RESET_H){ $('#kmsg').textContent = 'Contraseña incorrecta. No se borró nada.'; return; }
   CTL.marks[KON.m] = {}; ctlSave(); konRender(); syncPush({op:'clear', t:KON.m}); $('#kmsg').textContent = 'Marcas borradas.'; });
 function ctlTab(t){
+  { const nv = document.querySelector('nav.tabs.vsub'), c0 = document.getElementById('con'); if(nv && c0 && !nv.dataset.mv){ nv.dataset.mv = 1; nv.classList.add('wrap'); c0.parentNode.insertBefore(nv, c0); } }
   CTL.tab = t; CTL.filter = 'all';
   document.querySelectorAll('.tabs button[data-tab]').forEach(b => b.setAttribute('aria-selected', b.dataset.tab === t));
   const vb = document.querySelector('.tabs [data-stf]'); if(vb) vb.setAttribute('aria-selected', t !== 'man' && t !== 'rep');
@@ -3369,14 +3513,17 @@ function tableroHTML(F, sinNota){
       <section class="ux-card ux-ticket"><div class="top"><p class="ux-lbl" style="margin:0">Inversión aérea total <span>${conV.length} pasajeros</span></p>
         <div class="fig">${mxn(tot.total)}</div><p class="ux-meta">Incluye asientos y equipaje · sin telemarketing ni emisión</p></div>
         <div class="perf" aria-hidden="true"></div>
-        <dl><div><dt>Tarifa</dt><dd>${mxn(tot.tarifa)}</dd></div><div><dt>IVA</dt><dd>${mxn(tot.iva)}</dd></div><div><dt>Otros</dt><dd>${mxn(tot.otros)}</dd></div><div><dt>Promedio por pasajero</dt><dd class="acc">${mxn(conV.length ? tot.total / conV.length : 0)}</dd></div></dl></section>
+        <dl><div><dt>Tarifa</dt><dd>${mxn(tot.tarifa)}</dd></div><div><dt>IVA</dt><dd>${mxn(tot.iva)}</dd></div><div><dt>Otros + TUA</dt><dd>${mxn(tot.otros)}</dd></div><div><dt>Promedio por pasajero</dt><dd class="acc">${mxn(conV.length ? tot.total / conV.length : 0)}</dd></div></dl></section>
     </div>
-    <div class="ux-g2">
-      <section class="ux-card"><p class="ux-lbl">Cómo llegan los ${A.length} asistentes <span>toca para ver la lista</span></p>
+    <div class="ux-g2 ux-g3">
+      <section class="ux-card"><p class="ux-lbl">Cómo llegan los ${A.length} asistentes</p>
         <div class="ux-stack" aria-hidden="true">${CATS.filter(c => c.v).map(c => `<i style="flex:${c.v};background:${c.c}"></i>`).join('')}</div>
         <ul class="ux-list">${CATS.map(c => `<li><button type="button" class="tcat" data-rv="${c.k}">${ic(c.k)}<span>${c.l}</span><b>${c.v}</b><small>${pct(c.v, A.length)}%</small>${ic('')}</button></li>`).join('')}</ul></section>
       <section class="ux-card"><p class="ux-lbl">Por zona</p>
         <ul class="ux-rank">${porZn.map(([z, v], i) => `<li><span>${esc(z)}</span><span class="bar"><i style="width:${v * 100 / mxZ}%${i ? '' : ';background:var(--green)'}"></i></span><b>${v}</b></li>`).join('')}</ul></section>
+      <section class="ux-card"><p class="ux-lbl">Estatus de telemarketing <span>${n} invitados</span></p>
+        <ul class="ux-list ux-stl">${(() => { const ST = REP_ST.map(([l, bg]) => [l, bg, F.filter(x => stKey(x.st) === stKey(l)).length]); const ot = F.filter(x => !REP_ST.some(([l]) => stKey(l) === stKey(x.st))).length; if(ot) ST.push(['Otro / sin estatus', '#CFCFCF', ot]);
+          return ST.map(([l, bg, c]) => `<li><button type="button" data-rst="${esc(l)}" title="${esc(l)}"><i class="ux-dot" style="background:${bg}"></i><span>${esc(l === 'Otro / sin estatus' ? l : stCorto(l))}</span><b>${c}</b><small>${n ? (c * 100 / n).toFixed(1) : 0}%</small>${ic('')}</button></li>`).join(''); })()}</ul></section>
     </div>
     <div class="ux-stats">
       <section class="ux-card"><p class="ux-lbl">Hospedaje</p><b>${nPern}</b><small>${window.KO ? 'Se hospedan en el hotel sede del evento' : 'Pernoctan en Hotel NH T2'}</small></section>
@@ -3401,11 +3548,11 @@ function repRender(){
   let h = RV.v !== 'tot' ? '' : `<h3 class="rh">Estatus de telemarketing</h3><div class="rstw"><table class="rstat"><tbody>${REP_ST.map(stRow).join('')}${otros.length ? `<tr><td>Otro / sin estatus</td><td class="n">${otros.length}</td><td class="p">${(otros.length * 100 / n).toFixed(1)}%</td></tr>` : ''}<tr class="tt"><td>TOTAL DE INVITADOS</td><td class="n">${n}</td><td class="p">100%</td></tr></tbody></table></div>`;
   if(RV.v === 'tab') RV.v = 'tot';
   if(RV.v === 'tot'){
-    h = tableroHTML(F, true) + h.replace('<h3 class="rh">Estatus de telemarketing</h3>', '<h3 class="rh ux-sep">Estatus de telemarketing</h3>');
+    h = tableroHTML(F, true);
     const G = ['Invitados', 'Staff', 'Relleno (bloqueo)'].map(g => [g, F.filter(x => grupoRol(x) === g)]).filter(([, L]) => L.length);
     const ep = F.filter(x => /OK/.test(x.ep)).length, inv = F.filter(x => grupoRol(x) === 'Invitados');
-    const tabla = (tit, rows) => `<h3 class="rh">${tit}</h3><div class="ktable-wrap"><table class="rtab"><thead><tr><th></th><th>Personas</th><th class="hm">Tarifa</th><th class="hm">IVA</th><th class="hm">Otros imp.</th><th>Total</th><th>Promedio</th></tr></thead><tbody>${rows.map(([l, L]) => { const t = sumR(L), con = L.filter(x => x.total > 0).length; return `<tr><td>${esc(l)}</td><td>${L.length}</td><td class="hm">${mxn(t.tarifa)}</td><td class="hm">${mxn(t.iva)}</td><td class="hm">${mxn(t.otros)}</td><td>${mxn(t.total)}</td><td>${con ? mxn(t.total / con) : '—'}</td></tr>`; }).join('')}</tbody><tfoot><tr><td>Total</td><td>${n}</td><td class="hm">${mxn(tot.tarifa)}</td><td class="hm">${mxn(tot.iva)}</td><td class="hm">${mxn(tot.otros)}</td><td>${mxn(tot.total)}</td><td>${F.filter(x => x.total > 0).length ? mxn(tot.total / F.filter(x => x.total > 0).length) : '—'}</td></tr></tfoot></table></div>`;
-    h += tabla('Por estatus', REP_ST.map(([l]) => [l, F.filter(x => stKey(x.st) === stKey(l))]).filter(([, L]) => L.length));
+    const tabla = (tit, rows, FT, sinPie) => { const FF = FT || F, tt = sumR(FF), nn = FF.length, cc = FF.filter(x => x.total > 0).length; return `<h3 class="rh">${tit}</h3><div class="ktable-wrap"><table class="rtab"><thead><tr><th></th><th>Personas</th><th class="hm">Tarifa</th><th class="hm">IVA</th><th class="hm">Otros imp. + TUA</th><th>Total</th><th>Promedio</th></tr></thead><tbody>${rows.map(([l, L]) => { const t = sumR(L), con = L.filter(x => x.total > 0).length; const m = v => con ? mxn(v) : '—'; return `<tr><td>${esc(l)}</td><td>${L.length}</td><td class="hm">${m(t.tarifa)}</td><td class="hm">${m(t.iva)}</td><td class="hm">${m(t.otros)}</td><td>${m(t.total)}</td><td>${con ? mxn(t.total / con) : '—'}</td></tr>`; }).join('')}</tbody>${sinPie ? '' : `<tfoot><tr><td>Total</td><td>${nn}</td><td class="hm">${mxn(tt.tarifa)}</td><td class="hm">${mxn(tt.iva)}</td><td class="hm">${mxn(tt.otros)}</td><td>${mxn(tt.total)}</td><td>${cc ? mxn(tt.total / cc) : '—'}</td></tr></tfoot>`}</table></div>`; };
+    { const em = F.filter(x => /EMITID/i.test(x.st || '') && !/CANCEL/i.test(x.st || '')), gr = em.filter(x => /GRUP/i.test(x.st || '')); h += tabla('Emisiones grupales e individuales', [['Boletos emitidos', em]], em, true); }
     if(REP.totXls && Math.abs(REP.totXls.total - tot.total) > 0.5) h += `<p class="cs">⚠️ El total del Excel (${mxn(REP.totXls.total)}) no coincide con la suma por nombre (${mxn(tot.total)}).</p>`;
     h += repNotaHTML() + `<div class="ctools"><button type="button" class="rdl">⬇️ Descargar reporte en Excel</button></div>`;
   } else {
@@ -3414,13 +3561,13 @@ function repRender(){
     let L = F.filter(x => (!RV.st || stKey(x.st) === stKey(RV.st)) && (!q || norm(x.n + ' ' + x.rol).includes(q)) && (!CAT[RV.v] || x.cat === RV.v));
     if(CAT[RV.v]) h += `<p class="cs"><b>${CAT[RV.v]}</b> · ${L.length} ${L.length === 1 ? 'persona activa' : 'personas activas'} (no incluye a quienes declinan la invitación).</p>`;
     const k = RV.sort; L = L.slice().sort((a, b) => (typeof a[k] === 'number' ? a[k] - b[k] : String(a[k]).localeCompare(String(b[k]), 'es')) * RV.dir);
-    const t = sumR(L), stc = st => (REP_ST.find(([l]) => stKey(l) === stKey(st)) || ['', '#eee', '#333']);
+    const t = sumR(L), CC = L.some(x => x.total > 0), mx = x => x.total > 0 ? mxn : () => '—', stc = st => (REP_ST.find(([l]) => stKey(l) === stKey(st)) || ['', '#eee', '#333']);
     const th = (k2, lab, cls = '') => `<th class="${cls}"><button type="button" data-rso="${k2}">${lab}${RV.sort === k2 ? (RV.dir > 0 ? ' ▲' : ' ▼') : ''}</button></th>`;
     h += `${RV.st ? `<p class="cs">Filtro: <b>${esc(RV.st)}</b> · <button type="button" class="lnk" data-rst="${esc(RV.st)}" style="all:unset;cursor:pointer;color:var(--green);font-weight:700;text-decoration:underline">quitar filtro</button></p>` : ''}
-      <div class="ktable-wrap"><table class="rtab rlist"><thead><tr>${th('n', 'Nombre')}${th('tarifa', 'Tarifa', 'hm')}${th('iva', 'IVA', 'hm')}${th('otros', 'Otros imp.', 'hm')}${th('total', 'Total')}</tr></thead>
-      <tbody>${L.map(x => { const [, bg, fg] = stc(x.st); return `<tr><td><b class="rnm">${esc(tcase(x.n))}</b><span class="rmeta">${CAT[RV.v] ? '' : ` <span class="rs" style="background:${bg};color:${fg}" data-c="${bg}"><i style="background:${bg}"></i><em>${esc(x.st || 'SIN ESTATUS')}</em><u>${esc(stCorto(x.st))}</u></span>`} <small style="color:var(--muted)">${esc(rolVer(x.rol))}</small>${tipoTag(x)}</span></td><td class="hm">${mxn(x.tarifa)}</td><td class="hm">${mxn(x.iva)}</td><td class="hm">${mxn(x.otros)}</td><td><b>${mxn(x.total)}</b></td></tr>`; }).join('')}</tbody>
-      <tfoot><tr><td>Total (${L.length})</td><td class="hm">${mxn(t.tarifa)}</td><td class="hm">${mxn(t.iva)}</td><td class="hm">${mxn(t.otros)}</td><td>${mxn(t.total)}</td></tr></tfoot></table></div>
-      ${repNotaHTML()}`;
+      <div class="ktable-wrap"><table class="rtab rlist"><thead><tr>${th('n', 'Nombre')}${CC ? th('tarifa', 'Tarifa', 'hm') + th('iva', 'IVA', 'hm') + th('otros', 'Otros imp. + TUA', 'hm') + th('total', 'Total') : ''}</tr></thead>
+      <tbody>${L.map(x => { const [, bg, fg] = stc(x.st); return `<tr><td><b class="rnm">${esc(tcase(x.n))}</b><span class="rmeta">${CAT[RV.v] ? '' : ` <span class="rs" style="background:${bg};color:${fg}" data-c="${bg}"><i style="background:${bg}"></i><em>${esc(x.st || 'SIN ESTATUS')}</em><u>${esc(stCorto(x.st))}</u></span>`} <small style="color:var(--muted)">${esc(rolVer(x.rol))}</small>${tipoTag(x)}</span></td>${CC ? `<td class="hm">${mx(x)(x.tarifa)}</td><td class="hm">${mx(x)(x.iva)}</td><td class="hm">${mx(x)(x.otros)}</td><td><b>${mx(x)(x.total)}</b></td>` : ''}</tr>`; }).join('')}</tbody>
+      <tfoot><tr><td>Total (${L.length})</td>${CC ? `<td class="hm">${mxn(t.tarifa)}</td><td class="hm">${mxn(t.iva)}</td><td class="hm">${mxn(t.otros)}</td><td>${mxn(t.total)}</td>` : ''}</tr></tfoot></table></div>
+      `;
   }
   el.innerHTML = h; paginar(el.querySelector('.rlist tbody'), 'rep');
 }
@@ -3431,23 +3578,24 @@ document.addEventListener('click', e => {
   const cp = e.target.closest('#rcopy, #rxls'); if(!cp || !REP) return;
   let t;
   if(cp.id === 'rxls'){ const q = norm(RV.q).trim(); const L = REP.filas.filter(x => (!RV.st || stKey(x.st) === stKey(RV.st)) && (!q || norm(x.n + ' ' + x.rol).includes(q)) && (!['vuelo','terrestre','local','cuenta'].includes(RV.v) || x.cat === RV.v));
-    t = ['Nombre\tRol\tEstatus\tTarifa\tIVA\tOtros impuestos\tTotal'].concat(L.map(x => [tcase(x.n), x.rol, x.st, x.tarifa, x.iva, x.otros, x.total].join('\t'))).join('\n'); }
+    t = ['Nombre\tRol\tEstatus\tTarifa\tIVA\tOtros impuestos + TUA\tTotal'].concat(L.map(x => [tcase(x.n), x.rol, x.st, x.tarifa, x.iva, x.otros, x.total].join('\t'))).join('\n'); }
   else { const F = REP.filas, tot = sumR(F);
-    t = ['*Reporte de telemarketing · ConoceMet by MetLife*', ''].concat(REP_ST.map(([l]) => `${l}: ${F.filter(x => stKey(x.st) === stKey(l)).length}`), [`*TOTAL DE INVITADOS: ${F.length}*`, '', '*Presupuesto aéreo*', `Tarifa: ${mxn(tot.tarifa)}`, `IVA: ${mxn(tot.iva)}`, `Otros impuestos: ${mxn(tot.otros)}`, `*Total: ${mxn(tot.total)}*`]).join('\n'); }
+    t = ['*Reporte de telemarketing · ConoceMet by MetLife*', ''].concat(REP_ST.map(([l]) => `${l}: ${F.filter(x => stKey(x.st) === stKey(l)).length}`), [`*TOTAL DE INVITADOS: ${F.length}*`, '', '*Presupuesto aéreo*', `Tarifa: ${mxn(tot.tarifa)}`, `IVA: ${mxn(tot.iva)}`, `Otros impuestos + TUA: ${mxn(tot.otros)}`, `*Total: ${mxn(tot.total)}*`]).join('\n'); }
   const ok = () => { $('#rmsg').textContent = cp.id === 'rxls' ? 'Tabla copiada: pégala en Excel.' : 'Resumen copiado: pégalo en WhatsApp o correo.'; };
   Promise.resolve().then(() => navigator.clipboard.writeText(t)).then(ok).catch(() => { const a = document.createElement('textarea'); a.value = t; document.body.appendChild(a); a.select(); document.execCommand('copy'); a.remove(); ok(); });
 });
 /* ---------- Reporte en Excel (.xlsx) con formato profesional ---------- */
 let xlP = null; const loadXL = () => window.ExcelJS ? Promise.resolve(window.ExcelJS) : (xlP = xlP || new Promise((ok, ko) => { const sc = document.createElement('script'); sc.src = 'exceljs.min.js?v=' + APP_V; sc.onload = () => ok(window.ExcelJS); sc.onerror = ko; document.head.appendChild(sc); }));
 async function repExcel(btn){
-  if(!REP) return; const t0 = btn.textContent; btn.disabled = true; btn.textContent = 'Generando Excel…'; DLG = true;
+  if(!REP) return; const KE = window.KO && window.KO.revEv ? window.KO.revEv() : null;
+  const EVTXT = KE ? `${KE.n} 2027 · ${KE.sede} · ${KE.d}` : 'ConoceMet by MetLife · Torre Manacar, Ciudad de México · 3 de diciembre de 2026'; const t0 = btn.textContent; btn.disabled = true; btn.textContent = 'Generando Excel…'; DLG = true;
   try{
     const XL = await loadXL(), wb = new XL.Workbook(); wb.creator = 'Manifiesto de vuelos'; wb.created = new Date();
     const F = REP.filas, tot = sumR(F), n = F.length, G = 'FF136C34', G2 = 'FFEAF5EE', BRD = {style:'thin', color:{argb:'FFCFD8D3'}};
     const borde = c => { c.border = {top:BRD, left:BRD, bottom:BRD, right:BRD}; }, MON = '"$"#,##0.00', hoy = new Date().toLocaleDateString('es-MX', {day:'2-digit', month:'long', year:'numeric'});
     const hx = h => 'FF' + h.replace('#', '').toUpperCase();
     const encab = (ws, cols, tit) => { ws.mergeCells(1, 1, 1, cols); const a = ws.getCell(1, 1); a.value = tit; a.font = {bold:true, size:16, color:{argb:'FFFFFFFF'}}; a.fill = {type:'pattern', pattern:'solid', fgColor:{argb:G}}; a.alignment = {vertical:'middle', horizontal:'left', indent:1}; ws.getRow(1).height = 30;
-      ws.mergeCells(2, 1, 2, cols); const b = ws.getCell(2, 1); b.value = `ConoceMet by MetLife · Torre Manacar, Ciudad de México · 3 de diciembre de 2026`; b.font = {italic:true, size:10, color:{argb:'FF5C6B80'}}; b.alignment = {indent:1}; };
+      ws.mergeCells(2, 1, 2, cols); const b = ws.getCell(2, 1); b.value = EVTXT; b.font = {italic:true, size:10, color:{argb:'FF5C6B80'}}; b.alignment = {indent:1}; };
     const head = (row, vals) => { vals.forEach((v, j) => { const c = row.getCell(j + 1); c.value = v; c.font = {bold:true, color:{argb:'FFFFFFFF'}}; c.fill = {type:'pattern', pattern:'solid', fgColor:{argb:G}}; c.alignment = {horizontal: j ? 'center' : 'left', vertical:'middle', wrapText:true}; borde(c); }); row.height = 22; };
     // ===== Hoja 1: Resumen =====
     const ws = wb.addWorksheet('Resumen', {views:[{showGridLines:false}], pageSetup:{orientation:'landscape', fitToPage:true, fitToWidth:1, fitToHeight:0, paperSize:1}});
@@ -3461,24 +3609,24 @@ async function repExcel(btn){
     { const row = ws.getRow(r++); row.values = ['TOTAL DE INVITADOS', n, 1]; [1, 2, 3].forEach(j => { const x = row.getCell(j); x.font = {bold:true}; x.fill = {type:'pattern', pattern:'solid', fgColor:{argb:'FFD9D9D9'}}; borde(x); }); row.getCell(2).alignment = {horizontal:'center'}; row.getCell(3).numFmt = '0%'; row.getCell(3).alignment = {horizontal:'center'}; }
     r++; ws.getCell(r, 1).value = 'INDICADORES'; ws.getCell(r, 1).font = {bold:true, size:12, color:{argb:G}}; r++;
     head(ws.getRow(r), ['Concepto', 'Personas']); r++;
-    [['Invitados', F.filter(x => grupoRol(x) === 'Invitados').length], ['Staff', F.filter(x => grupoRol(x) === 'Staff').length], ['Lugares de relleno (bloqueo)', F.filter(x => grupoRol(x) === 'Relleno (bloqueo)').length], ['Con pernocta en Hotel NH', F.filter(x => x.pern).length], ['Con traslado terrestre', F.filter(x => x.tras).length]]
+    (KE ? [['Invitados', n], ['Con vuelo', F.filter(x => x.cat === 'vuelo').length], ['Con traslado terrestre', F.filter(x => x.cat === 'terrestre').length], ['Locales', F.filter(x => x.cat === 'local').length], ['Por su cuenta', F.filter(x => x.cat === 'cuenta').length], ['Boletos emitidos', F.filter(x => /EMITID/i.test(x.st || '')).length]] : [['Invitados', F.filter(x => grupoRol(x) === 'Invitados').length], ['Staff', F.filter(x => grupoRol(x) === 'Staff').length], ['Lugares de relleno (bloqueo)', F.filter(x => grupoRol(x) === 'Relleno (bloqueo)').length], ['Con pernocta en Hotel NH', F.filter(x => x.pern).length], ['Con traslado terrestre', F.filter(x => x.tras).length]])
       .forEach(([l, v]) => { const row = ws.getRow(r++); row.values = [l, v]; [1, 2].forEach(j => { borde(row.getCell(j)); }); row.getCell(2).alignment = {horizontal:'center'}; row.getCell(2).font = {bold:true}; });
     r++; ws.getCell(r, 1).value = 'PRESUPUESTO AÉREO POR ESTATUS'; ws.getCell(r, 1).font = {bold:true, size:12, color:{argb:G}}; r++;
-    head(ws.getRow(r), ['Estatus', 'Personas', 'Con boleto', 'Tarifa', 'IVA', 'Otros impuestos', 'Total', 'Promedio por boleto']); ws.getRow(r).height = 32; const r1 = r + 1; r++;
+    head(ws.getRow(r), ['Estatus', 'Personas', 'Con boleto', 'Tarifa', 'IVA', 'Otros impuestos + TUA', 'Total', 'Promedio por boleto']); ws.getRow(r).height = 32; const r1 = r + 1; r++;
     REP_ST.map(([l]) => [l, F.filter(x => stKey(x.st) === stKey(l))]).filter(([, L]) => L.length).forEach(([l, L]) => { const t = sumR(L), cb = L.filter(x => x.total > 0).length, row = ws.getRow(r);
       row.values = [l, L.length, cb, t.tarifa, t.iva, t.otros, t.total, cb ? {formula:`G${r}/C${r}`, result: t.total / cb} : '—']; for(let j = 1; j <= 8; j++){ borde(row.getCell(j)); if(j >= 4) row.getCell(j).numFmt = MON; } [2, 3].forEach(j => row.getCell(j).alignment = {horizontal:'center'}); r++; });
     { const row = ws.getRow(r), cb = F.filter(x => x.total > 0).length; row.values = ['TOTAL', {formula:`SUM(B${r1}:B${r - 1})`, result:n}, {formula:`SUM(C${r1}:C${r - 1})`, result:cb}, {formula:`SUM(D${r1}:D${r - 1})`, result:tot.tarifa}, {formula:`SUM(E${r1}:E${r - 1})`, result:tot.iva}, {formula:`SUM(F${r1}:F${r - 1})`, result:tot.otros}, {formula:`SUM(G${r1}:G${r - 1})`, result:tot.total}, {formula:`G${r}/C${r}`, result: cb ? tot.total / cb : 0}];
       for(let j = 1; j <= 8; j++){ const x = row.getCell(j); x.font = {bold:true}; x.fill = {type:'pattern', pattern:'solid', fgColor:{argb:G2}}; x.border = {top:{style:'medium', color:{argb:G}}, bottom:{style:'medium', color:{argb:G}}, left:BRD, right:BRD}; if(j >= 4) x.numFmt = MON; } [2, 3].forEach(j => row.getCell(j).alignment = {horizontal:'center'}); r++; }
     r++; ws.getCell(r, 1).value = 'PRESUPUESTO AÉREO · TOTALES'; ws.getCell(r, 1).font = {bold:true, size:12, color:{argb:G}}; r++;
     head(ws.getRow(r), ['Concepto', 'Importe']); r++;
-    [['Tarifa', tot.tarifa], ['IVA', tot.iva], ['Otros impuestos', tot.otros]].forEach(([l, v]) => { const row = ws.getRow(r++); row.values = [l, v]; borde(row.getCell(1)); borde(row.getCell(2)); row.getCell(2).numFmt = MON; });
+    [['Tarifa', tot.tarifa], ['IVA', tot.iva], ['Otros impuestos + TUA', tot.otros]].forEach(([l, v]) => { const row = ws.getRow(r++); row.values = [l, v]; borde(row.getCell(1)); borde(row.getCell(2)); row.getCell(2).numFmt = MON; });
     { const row = ws.getRow(r++); row.values = ['TOTAL', tot.total]; [1, 2].forEach(j => { const x = row.getCell(j); x.font = {bold:true, size:12, color:{argb:'FFFFFFFF'}}; x.fill = {type:'pattern', pattern:'solid', fgColor:{argb:G}}; borde(x); }); row.getCell(2).numFmt = MON; }
     { ws.mergeCells(r, 1, r, 8); const c = ws.getCell(r, 1); c.value = REP_NOTA; c.font = {italic:true, bold:true, size:11, color:{argb:'FF6B4A00'}}; c.fill = {type:'pattern', pattern:'solid', fgColor:{argb:'FFFFF7E6'}}; c.alignment = {wrapText:true, vertical:'middle', indent:1}; ws.getRow(r).height = 24; r++; }
     // ===== Hoja 2: Detalle por nombre =====
     const wd = wb.addWorksheet('Por nombre', {views:[{state:'frozen', ySplit:4, showGridLines:false}], pageSetup:{orientation:'landscape', fitToPage:true, fitToWidth:1, fitToHeight:0, paperSize:1}});
     wd.columns = [{width:6}, {width:40}, {width:22}, {width:38}, {width:15}, {width:14}, {width:17}, {width:16}];
     encab(wd, 8, 'PRESUPUESTO AÉREO POR NOMBRE');
-    head(wd.getRow(4), ['No.', 'Nombre', 'Rol', 'Estatus', 'Tarifa', 'IVA', 'Otros impuestos', 'Total']);
+    head(wd.getRow(4), ['No.', 'Nombre', 'Rol', 'Estatus', 'Tarifa', 'IVA', 'Otros impuestos + TUA', 'Total']);
     const L = F.slice().sort((a, b) => a.n.localeCompare(b.n, 'es')); let k = 5;
     L.forEach((x, i) => { const row = wd.getRow(k), [, bg, fg] = REP_ST.find(([l]) => stKey(l) === stKey(x.st)) || ['', '#FFFFFF', '#16301F'];
       row.values = [i + 1, tcase(x.n), rolVer(x.rol), x.st, x.tarifa, x.iva, x.otros, x.total];
@@ -3490,7 +3638,7 @@ async function repExcel(btn){
     { const rn = k + 2; wd.mergeCells(rn, 1, rn, 8); const c = wd.getCell(rn, 1); c.value = REP_NOTA; c.font = {italic:true, bold:true, size:11, color:{argb:'FF6B4A00'}}; c.fill = {type:'pattern', pattern:'solid', fgColor:{argb:'FFFFF7E6'}}; c.alignment = {wrapText:true, vertical:'middle', indent:1}; wd.getRow(rn).height = 24; }
     const buf = await wb.xlsx.writeBuffer(), blob = new Blob([buf], {type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
     const a = document.createElement('a'), f = new Date(), p2 = x => String(x).padStart(2, '0'); a.href = URL.createObjectURL(blob);
-    a.download = `Reporte Telemarketing ConoceMet ${f.getFullYear()}-${p2(f.getMonth() + 1)}-${p2(f.getDate())}.xlsx`; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+    a.download = `Reporte Telemarketing ${KE ? KE.n + ' 2027' : 'ConoceMet'} ${f.getFullYear()}-${p2(f.getMonth() + 1)}-${p2(f.getDate())}.xlsx`; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
     $('#rmsg').textContent = '✓ Reporte descargado en Excel.';
   }catch(e){ $('#rmsg').textContent = 'No se pudo generar el Excel. Revisa tu conexión e inténtalo de nuevo.'; }
   finally{ btn.disabled = false; btn.textContent = t0; setTimeout(() => { DLG = false; awaySince = 0; }, 1500); }
@@ -3581,7 +3729,7 @@ $('#creset').addEventListener('click', async () => {
   window.addEventListener('resize', setH);
   if(window.ResizeObserver) new ResizeObserver(setH).observe(h); setH(); requestAnimationFrame(setH);
 })();
-const APP_V = 669;
+const APP_V = 692;
 const PIN_KEY = 'manifiesto-pin';
 const OPEN_PIN = 'abierto'; // acceso abierto: la página ya no pide PIN. Para volver a pedirlo, dejar vacío ('').
 try{ localStorage.removeItem(PIN_KEY); }catch(e){}
@@ -3747,7 +3895,7 @@ const I = {
   cla:'<path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2"/><path d="M13 17v2"/><path d="M13 11v2"/>',
   lle:'<path d="M2 22h20"/><path d="M3.77 10.77 2 9l2-4.5 1.1.55c.55.28.9.84.9 1.45s.35 1.17.9 1.45L8 8.5l3-6 1.05.53a2 2 0 0 1 1.09 1.52l.72 5.4a2 2 0 0 0 1.09 1.52l4.4 2.2c.42.22.78.55 1.01.96l.6 1.03c.49.88-.06 1.98-1.06 2.1l-1.18.15c-.47.06-.95-.02-1.37-.24L4.29 11.15a2 2 0 0 1-.52-.38Z"/>',
   sal:'<path d="M2 22h20"/><path d="M6.36 17.4 4 17l-2-4 1.1-.55a2 2 0 0 1 1.8 0l.17.1a2 2 0 0 0 1.8 0L8 12 5 6l.9-.45a2 2 0 0 1 2.09.2l4.02 3a2 2 0 0 0 2.1.2l4.19-2.06a2.41 2.41 0 0 1 1.73-.17L21 7a1.4 1.4 0 0 1 .87 1.99l-.38.76c-.23.46-.6.84-1.07 1.08L7.58 17.2a2 2 0 0 1-1.22.18Z"/>',
-  pyt:'<path d="M2 4v16"/><path d="M2 8h18a2 2 0 0 1 2 2v10"/><path d="M2 17h20"/><path d="M6 8v9"/>',
+  pyt:'<path d="M1.5 17.5V11a2 2 0 0 1 2-2h6.5l3 3.2v5.3"/><path d="M1.5 13h11"/><path d="M6.5 9v4"/><circle cx="4.8" cy="18" r="1.5"/><circle cx="10" cy="18" r="1.5"/><path d="M15.5 20V4.5h6V20"/><path d="M14.5 20h8"/><path d="M17.7 8h1.6M17.7 11.2h1.6M17.7 14.4h1.6"/>',
   con:'<rect width="8" height="4" x="8" y="2" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/>',
   nom:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
   vuelo:'<path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/>',
@@ -3913,12 +4061,32 @@ if(SEL) w.addEventListener('click', async ev => { const sec = ev.target.closest(
 const koConfirmado = r => /EMITIDO|CONFIRMADO/i.test(r.st || '') && !/CANCEL/i.test(r.st || '');
 const KOM = 'b'; // itinerario de confirmados en línea de tiempo (celular y computadora)
 const koVista = (r, e) => koConfirmado(r) ? `<section class="itinweb koitw${KOM ? ' kod' : ''}" aria-label="Su itinerario día por día">${icoHTML(koConf(r, e, true))}</section>` + (KOM ? `<section class="koitm kom-${KOM}" aria-label="Su itinerario día por día">${icoHTML(koConf(r, e, 'm'))}</section>` : '') : koItin(r, e);
+/* Aviso para invitados que aún no confirman (Pendiente por mandar la información / Pendiente confirmar) */
+const koPend = r => { const t = String(r.st || '').toUpperCase(); if(!/PENDIENTE/.test(t) || /CANCEL/.test(t)) return '';
+  const m = /POR MANDAR/.test(t)
+    ? '<b>Su invitación está en preparación.</b> Nuestro equipo está integrando los <b>detalles de su participación</b> y lo que <b>MetLife</b> tiene considerado para usted. En breve el <b>personal de la agencia de viajes</b> se pondrá en contacto con usted <b>por el medio que indicó en su registro</b> para compartirle su <b>invitación</b> e indicaciones para <b>confirmar su asistencia</b>.'
+    : '<b>Su participación está pendiente de confirmar.</b> Nuestro equipo se ha puesto en contacto con usted <b>por el medio que indicó en su registro</b> para compartirle los <b>detalles de su invitación</b> y lo que <b>MetLife</b> tiene considerado para usted. Le agradeceremos <b>dar seguimiento</b> a dichas indicaciones con el <b>personal de la agencia de viajes</b> para <b>confirmar su asistencia</b>.';
+  return `<div class="kpend" role="status"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 7v5l3 2"/></svg><p>${m}</p></div>`; };
+/* Invitado público pendiente: solo el aviso con su nombre y evento; el itinerario se muestra hasta que esté confirmado o emitido */
+const koPendSolo = (r, e) => `<div class="kpendw"><p class="kpendn">Estimado(a) <b>${esc2(tcase(r.n))}</b></p><p class="kpende">${esc2(e.n)} 2027 · ${esc2(e.d)} · ${esc2(e.sede)}</p>${koPend(r)}</div>`;
 function koExtra(r){ const vue = [r.c1, r.ida, r.reg, r.c2].some(Boolean) && !!(r.ci || r.cr) && !/CANCEL/i.test(r.st || '');
-  return vue ? `<div class="koextra">${tripSteps(r)}${appBoxWeb(r)}${passBox(r)}</div>` : ''; }
+  if(!vue) return '';
+  /* Pase de viaje y paso a paso en un solo apartado: por trayecto, pase a la izquierda y sus pasos a la derecha */
+  const t = document.createElement('template'); t.innerHTML = tripSteps(r) + passBox(r);
+  const g = t.content.querySelector('.guide'), pw = t.content.querySelector('.wpass-w'), ps = pw ? [...pw.querySelectorAll('.wpass')] : [], st = g ? [...g.querySelectorAll('.steps')] : [];
+  if(ps.length && st.length){
+    const c = document.createElement('section'); c.className = 'kcomb'; c.setAttribute('aria-label', 'Mi viaje paso a paso');
+    c.innerHTML = '<h3>🎫 Mi viaje paso a paso</h3><p>Tu pase de viaje y lo que sigue en cada trayecto. Guárdalo en tu celular y agrega tus vuelos a tu calendario con aviso 24 horas antes para tu check-in.</p>';
+    ps.forEach((x, k) => { const rw = document.createElement('div'); rw.className = 'krow'; rw.append(x); if(st[k]) rw.append(st[k]); c.append(rw); });
+    st.slice(ps.length).forEach(x => c.append(x));
+    pw.querySelectorAll('.wbtns, .wmsg').forEach(x => c.append(x));
+    g.replaceWith(c); pw.remove(); }
+  const d = document.createElement('div'); d.append(t.content.cloneNode(true));
+  return `<div class="koextra">${d.innerHTML}${appBoxWeb(r)}</div>`; }
 let KOR = null;
 if(SEL) w.addEventListener('click', ev => { const b = ev.target.closest('[data-kop]'); if(!b || !KOR) return; const e = EVK.find(x => x.k === b.dataset.kop), out = w.querySelector('.kores'), agS = w.querySelector('.koprog');
   if(!DATA.includes(KOR)) DATA.push(KOR);
-  out.innerHTML = `<button type="button" class="kolink kovolver">‹ Volver a la búsqueda</button>` + koVista(KOR, e) + koExtra(KOR) + (RESP_ON ? koResp(KOR, e) : ''); if(RESP_ON) koRespLoad(KOR, e); if(agS) agS.hidden = false; out.scrollIntoView({behavior: 'smooth', block: 'start'}); });
+  out.innerHTML = `<button type="button" class="kolink kovolver">‹ Volver a la búsqueda</button>` + (koPend(KOR) ? koPendSolo(KOR, e) : koVista(KOR, e) + koExtra(KOR)) + (RESP_ON ? koResp(KOR, e) : ''); if(RESP_ON) koRespLoad(KOR, e); if(agS) agS.hidden = false; out.scrollIntoView({behavior: 'smooth', block: 'start'}); });
 if(SEL) w.addEventListener('click', ev => { if(!ev.target.closest('.kovolver')) return; const out = w.querySelector('.kores'), agS = w.querySelector('.koprog'), agI = w.querySelector('.koinfo'), inp = w.querySelector('.kosrch input');
   out.innerHTML = ''; if(agS) agS.hidden = true; if(agI) agI.hidden = true; KOR = null; if(inp){ inp.value = ''; inp.focus(); const kx = w.querySelector('.kox'); if(kx) kx.hidden = true; } KOQ = ''; });
 if(SEL) w.addEventListener('click', ev => { const ti = ev.target.closest('.kotinf'); if(ti){ const s2 = w.querySelector('.koinfo'); if(s2){ s2.hidden = !s2.hidden; if(!s2.hidden) s2.scrollIntoView({behavior:'smooth', block:'start'}); } return; } const b = ev.target.closest('[data-ev]'); if(b){ history.replaceState(null, '', '#' + b.dataset.ev); evento(b.dataset.ev); window.scrollTo({top:0}); return; }
@@ -3976,7 +4144,7 @@ const evsDe = r => EVK.filter(e => (r.ev || []).includes(e.k));
 const nomTit = t => String(t || '').toLowerCase().replace(/(^|\s)\S/g, c => c.toUpperCase()).replace(/ (De|Del|La|Las|Los|Y) /g, m => m.toLowerCase());
 window.KO = {EVK, KOX, evDe, evsDe, koItin, agHTML};
 /* Igual que el .net: tras el itinerario, para quien ya tiene boleto emitido (clave) se agregan PDF de vuelos, viaje paso a paso con check-in, app de la aerolínea y pase de viaje con calendario */
-detailView = r => `<div class="detail"><button class="back" id="back"><span aria-hidden="true">‹</span> Volver a la búsqueda</button>${evsDe(r).map(e => `<div class="koev"><p class="koevt">${e.n} · ${e.d}</p>${koVista(r, e)}</div>`).join('') || koVista(r, EVK[0])}${koExtra(r)}</div>`;
+detailView = r => `<div class="detail"><button class="back" id="back"><span aria-hidden="true">‹</span> Volver a la búsqueda</button>${koPend(r)}${evsDe(r).map(e => `<div class="koev"><p class="koevt">${e.n} · ${e.d}</p>${koVista(r, e)}</div>`).join('') || koVista(r, EVK[0])}${koExtra(r)}</div>`;
 /* Texto plano del itinerario KO (WhatsApp y correo en texto) */
 const koTxt = (r, e, md) => { const x = KOX[e.k], b = t => md ? `*${t}*` : t, L = [];
   L.push(`Estimado(a) ${b(nomTit(r.n))}`, '', `Le escribo de ${b((CFG && CFG.ag) || 'la agencia de viajes')} en representación de ${b('MetLife')} para compartirle los detalles de su itinerario y asistencia a ${b(e.n + ' 2027')}, ${e.d.charAt(0).toLowerCase() + e.d.slice(1)}, con sede en el ${b(e.sede)} (${e.dir}).`);
@@ -4215,6 +4383,22 @@ const koConfTxt = (r, e) => { const L = [], x = KOX[e.k], t = kTipo(r), legs = [
     el.insertAdjacentHTML('afterbegin', `<div class="korev" role="tablist" aria-label="Evento">${opts.map(([k, n, c, d]) => `<button type="button" role="tab" data-rev="${k}" aria-selected="${REV === k}"><b>${n}</b><span>${c} ${c === 1 ? 'invitado' : 'invitados'} · ${d}</span></button>`).join('')}</div>`);
     if(!REV) el.querySelectorAll('.rlist tbody tr').forEach(tr => { const b = tr.querySelector('td b'); if(!b) return; const x = all.find(y => tcase(y.n) === b.textContent); if(x) b.insertAdjacentHTML('afterend', evOf(x).map(k => ` <span class="rtag ttag kevt">${(EVK.find(e => e.k === k) || {}).n || k}</span>`).join('')); }); };
   document.addEventListener('click', ev => { const b = ev.target.closest('#rout [data-rev]'); if(!b) return; REV = b.dataset.rev; repRender(); });
+  window.KO.rev = () => REV; window.KO.revEv = () => EVK.find(e => e.k === REV);
+}
+/* Staff y /telemarketing del .com separados por evento: cada sección muestra solo los invitados del evento elegido */
+{ let SEV = EVK[0].k, ALL = null; const evOf = x => (x.ev && x.ev.length ? x.ev : ['promotores']);
+  const ct0 = ctlTab;
+  ctlTab = function(t){
+    if(!DATA._sev) ALL = DATA;
+    const stf = t !== 'man' && t !== 'rep';
+    if(ALL){ DATA = stf ? ALL.filter(x => evOf(x).includes(SEV)) : ALL; DATA._sev = true; }
+    ct0(t);
+    let bar = document.getElementById('ksev');
+    if(!bar){ bar = document.createElement('div'); bar.id = 'ksev'; bar.className = 'wrap ksev'; const s0 = document.getElementById('con'); s0.parentNode.insertBefore(bar, s0);
+      bar.addEventListener('click', ev => { const b = ev.target.closest('[data-sev]'); if(!b) return; SEV = b.dataset.sev; ctlTab(CTL.tab); }); }
+    bar.hidden = !stf || !ALL;
+    if(ALL) bar.innerHTML = `<div class="korev" role="tablist" aria-label="Evento">${EVK.map(e => { const c = ALL.filter(x => evOf(x).includes(e.k)).length; return `<button type="button" role="tab" data-sev="${e.k}" aria-selected="${SEV === e.k}"><b>${e.n} 2027</b><span>${c} ${c === 1 ? 'invitado' : 'invitados'} · ${e.d}</span></button>`; }).join('')}</div>`;
+  };
 }
 const kEvs = r => evsDe(r).length ? evsDe(r) : [EVK[0]];
 invHTML = r => icoHTML(kEvs(r).map(e => koInv(r, e)).join('<br><hr><br>'));
