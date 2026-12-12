@@ -15,14 +15,19 @@ RewriteCond %{QUERY_STRING} !^(v|utm_)
 RewriteRule ^$ /KickOff2027 [R=302,L]
 RewriteCond %{HTTP_HOST} (^|\.)manifiestodevuelos\.com$ [NC]
 RewriteRule ^$ plataforma.html [L]
-# Reporte del cliente por evento: /KickOff2027reporte (el /reporte anterior manda ahí)
+# Reporte del cliente por evento: /KickOff2027reporte. El /reporte genérico ya no abre ningún evento: regresa a la portada.
 RewriteCond %{HTTP_HOST} (^|\.)manifiestodevuelos\.com$ [NC]
 RewriteCond %{THE_REQUEST} \s/reporte(\.html)?/?[\s?] [NC]
-RewriteRule ^reporte(\.html)?/?$ /KickOff2027reporte [R=301,NC,L]
+RewriteRule ^reporte(\.html)?/?$ / [R=302,NC,L]
 RewriteCond %{HTTP_HOST} (^|\.)manifiestodevuelos\.com$ [NC]
 RewriteRule ^kickoff2027reporte/+$ /KickOff2027reporte [R=301,NC,L]
 RewriteCond %{HTTP_HOST} (^|\.)manifiestodevuelos\.com$ [NC]
 RewriteRule ^kickoff2027reporte$ reporte.html [NC,L]
+# Telemarketing por evento: /KickOff2027telemarketing (pide contraseña de Staff si no hay sesión)
+RewriteCond %{HTTP_HOST} (^|\.)manifiestodevuelos\.com$ [NC]
+RewriteRule ^kickoff2027telemarketing/+$ /KickOff2027telemarketing [R=301,NC,L]
+RewriteCond %{HTTP_HOST} (^|\.)manifiestodevuelos\.com$ [NC]
+RewriteRule ^kickoff2027telemarketing$ staff.html [NC,L]
 RewriteCond %{HTTP_HOST} (^|\.)manifiestodevuelos\.com$ [NC]
 RewriteRule ^kickoff2027/+$ /KickOff2027 [R=301,NC,L]
 RewriteCond %{HTTP_HOST} (^|\.)manifiestodevuelos\.com$ [NC]
