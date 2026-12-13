@@ -13,11 +13,14 @@ const LOCAL_NOTE = {k:'tr', t:'Participante local: solo invitación al evento; n
 const TER_NOTE = {k:'tr', t:'Traslado terrestre: el punto de salida y el horario se le proporcionarán más adelante, al cierre del registro.'};
 /* Tipo según el Excel cuando NO trae aeropuerto de salida (no se toma como vuelo): revisa estatus, comentarios, región y ciudad.
    Devuelve 'local', 'terrestre', 'cuenta' o '' (no se puede saber: queda como está y se avisa). */
-const tipoSinAer = e => { const T = N([e.st, e.tras, e.com, e.seg].join(' ')), rg = N(e.rg || ''), cd = N(e.cdr || '').replace(/^(NA|N\/A|-)$/, '');
+const tipoSinAer = e => { const T = N([e.st, e.tras, e.com, e.seg].join(' ')), rg = N(e.rg || ''), cd = N(e.cdr || '').replace(/^(NA|N\/A|-)$/, ''), trt = N(e.trt || '');
+  /* columna "Traslado terrestre metro conurbado y Sur": SÍ REQUIERO = traslado terrestre (manda sobre los comentarios) */
+  if(/^S[IÍ]\b/.test(trt) || /S[IÍ] REQUIERE TRASLADO/.test(N(e.tras || ''))) return 'terrestre';
+  if(/^NO\b/.test(trt) && /CONURBADO|^SUR/.test(rg) && !/^LOCAL/.test(N(e.tras || ''))) return 'cuenta'; /* conurbado/sur que NO requiere traslado: llega por su cuenta */
   if(/(LLEGA|LLEGARA|LLEGAN) POR SU CUENTA|NO REQUIERE TRASLADO/.test(T)) return 'cuenta';
   if(/TERRESTRE/.test(T)) return 'terrestre';
   if(/\bVUELO\b/.test(N(e.com || ''))) return '';
-  if(/^LOCAL/.test(N(e.tras || '')) || /^LOCAL/.test(N(e.st || '')) || /CD ORIGEN CDMX/.test(T) || /METRO CDMX/.test(rg)) return 'local';
+  if(/^LOCAL/.test(N(e.tras || '')) || /^LOCAL/.test(N(e.st || '')) || /^LOCAL SOLO/.test(N(e.seg || '')) || /CD ORIGEN CDMX/.test(T) || /METRO CDMX/.test(rg)) return 'local';
   if(/CONURBADO|^SUR/.test(rg) && cd) return 'terrestre';
   return ''; };
 
@@ -83,17 +86,31 @@ async function hojas(buf){
   }
   return out;
 }
+/* Formato de invitados de la plataforma (plantilla_invitados.xlsx): NOMBRE (S) · APELLIDO PATERNO · APELLIDO MATERNO · … · SERVICIO · PERFIL · ESTACIONAMIENTO · COMENTARIOS */
+function plantilla(hs){
+  for(const w of hs) for(let r = 1; r <= Math.min(w.maxR, 15); r++){ const row = w.rows[r] || [], H = row.map(v => N(txt(v)));
+    const c = re => H.findIndex(h => re.test(h || '')); const cn = c(/^NOMBRE/), cap = c(/^APELLIDO PATERNO/);
+    if(cn < 0 || cap < 0) continue;
+    const cam = c(/^APELLIDO MATERNO/), cm = c(/^CORREO/), ct = c(/^CELULAR|^TELEFONO/), cs = c(/^SERVICIO/), cp = c(/^PERFIL/), ce = c(/^ESTACIONAMIENTO/), cc = c(/^COMENTARIOS/), ctt = c(/^TIPO DE TRASLADO/), cz = c(/^ZONA/);
+    const filas = [];
+    for(let i = r + 1; i <= w.maxR; i++){ const x = w.rows[i] || [], g = k => k >= 0 ? txt(x[k]) : '';
+      const n = [g(cn), g(cap), g(cam)].filter(Boolean).join(' ').replace(/\s+/g, ' ').trim(); if(!n) continue;
+      const sv = N(g(cs) + ' ' + g(ctt)), loc = /LOCAL/.test(sv), ter = /TERRESTRE/.test(sv);
+      filas.push({n: n.toUpperCase(), nk: N(n), st: 'PENDIENTE POR MANDAR LA INFORMACIÓN', rol: g(cp), tel: g(ct), mail: g(cm).toLowerCase(), hab: '', est: g(ce), com: g(cc), tras: loc ? 'LOCAL' : '', hs: '', pern: '', ext: '', seg: '', amb: '',
+        aer: loc || ter ? '' : 'POR DEFINIR', trt: ter ? 'SI REQUIERO' : '', rg: g(cz), cdr: '', eq: '', legs: {}, fixes: [], cl: '', ci: '', cr: '', tarifa: 0, iva: 0, otros: 0, total: 0}); }
+    if(filas.length) return filas; throw new Error('El Excel de invitados no tiene nombres debajo del encabezado.'); }
+  return null; }
 async function leerExcel(buf){
   const hs = (await hojas(buf)).sort((a, b) => (/concentrado/i.test(b.name) ? 1 : 0) - (/concentrado/i.test(a.name) ? 1 : 0));
   let ws = null, H = -1;
   for(const w of hs){ for(let r = 1; r <= Math.min(w.maxR, 40); r++){ const row = w.rows[r] || []; if(N(txt(row[1])) === 'NO.' && row.some(v => N(txt(v)) === 'ESTATUS')){ ws = w; H = r; break; } } if(ws) break; }
-  if(!ws) throw new Error('No encontré la tabla del concentrado (encabezado "No." y "ESTATUS").');
+  if(!ws){ const P = plantilla(hs); if(P) return P; throw new Error('No encontré la tabla del concentrado (encabezado "No." y "ESTATUS") ni el formato de invitados (NOMBRE (S), APELLIDO PATERNO…).'); }
   const cell = (r, c) => (ws.rows[r] || [])[c], nc = Math.max(...[H, H - 1].map(r => (ws.rows[r] || []).length));
   const head = [], lab = [];
   for(let c = 1; c <= nc; c++){ head[c] = N(txt(cell(H, c))); lab[c] = N(txt(cell(H - 1, c))); }
   const col = (re, from) => { for(let c = from || 1; c <= nc; c++) if(re.test(head[c])) return c; return 0; };
   const C = {st: col(/^ESTATUS$/), rol: col(/^ROL$/), n: col(/^NOMBRE$/), tel: col(/^TELEFONO/), mail: col(/^CORREO/),
-    hab: col(/^COMPARTIR HABITACION/), est: col(/^ESTACIONAMIENTO$/), com: col(/^COMENTARIOS ADICIONALES/), tras: col(/^TRASLADO DE SU CIUDAD/), aer: col(/^AEROPUERTO SALIDA/), rg: col(/^REGION/), cdr: col(/^CIUDAD DONDE RADICAS/),
+    hab: col(/^COMPARTIR HABITACION/), est: col(/^ESTACIONAMIENTO$/), com: col(/^COMENTARIOS ADICIONALES/), tras: col(/^TRASLADO DE SU CIUDAD/), aer: col(/^AEROPUERTO SALIDA/), trt: col(/^TRASLADO TERRESTRE/), rg: col(/^REGION/), cdr: col(/^CIUDAD DONDE RADICAS/),
     hs: col(/^HABITACION SENCILLA/), amb: col(/^ASISTE (A )?KO /), pern: col(/^PERNOCTA/), ext: col(/^EXTENSION/), seg: col(/^SEGUIMIENTO/),
     pnr: col(/^PNR$/), cli: col(/^CLAVE DE AEROLINEA LLEGADA/), clr: col(/^CLAVE DE AEROLINEA REGRESO/),
     tar: col(/^TARIFA$/), iva: col(/^IVA$/), otr: col(/^OTROS/), tot: col(/^TOTAL$/)};
@@ -112,7 +129,7 @@ async function leerExcel(buf){
       const f = fecha(g(c)); if(f && f.fix) fixes.push(k);
       legs[k] = {v: v.toUpperCase().replace(/\s+/g, ' '), f: f ? f.f : '', o: txt(g(c + 2)).toUpperCase(), d: txt(g(c + 3)).toUpperCase(), s: hora(g(c + 4)), l: hora(g(c + 5))}; }
     filas.push({n, nk: N(n), st: txt(g(C.st)).toUpperCase(), rol: txt(g(C.rol)), tel: txt(g(C.tel)), mail: txt(g(C.mail)).toLowerCase(),
-      hab: txt(g(C.hab)), est: txt(g(C.est)), com: txt(g(C.com)), tras: txt(g(C.tras)), hs: txt(g(C.hs)), pern: txt(g(C.pern)), ext: txt(g(C.ext)), seg: txt(g(C.seg)), amb: txt(g(C.amb)), aer: C.aer ? txt(g(C.aer)) : null, rg: txt(g(C.rg)), cdr: txt(g(C.cdr)),
+      hab: txt(g(C.hab)), est: txt(g(C.est)), com: txt(g(C.com)), tras: txt(g(C.tras)), hs: txt(g(C.hs)), pern: txt(g(C.pern)), ext: txt(g(C.ext)), seg: txt(g(C.seg)), amb: txt(g(C.amb)), aer: C.aer ? txt(g(C.aer)) : null, trt: txt(g(C.trt)), rg: txt(g(C.rg)), cdr: txt(g(C.cdr)),
       eq: C.eq.map(c => txt(g(c))).find(Boolean) || '', legs, fixes,
       cl: txt(g(C.pnr)).toUpperCase(), ci: txt(g(C.cli)).toUpperCase(), cr: txt(g(C.clr)).toUpperCase(),
       tarifa: num(g(C.tar)), iva: num(g(C.iva)), otros: num(g(C.otr)), total: num(g(C.tot))});
@@ -138,29 +155,29 @@ function comparar(xl, tel, rep, kox, evForzado){
   const byN = new Map(T.filas.map(x => [N(x.n), x])), repN = new Map(R.rep.filas.map(x => [N(x.n), x]));
   /* evento: el de la mayoría de los invitados del Excel que ya existen */
   const cuenta = {}; xl.forEach(e => { const x = byN.get(e.nk); if(x) (x.ev || []).forEach(k => cuenta[k] = (cuenta[k] || 0) + 1); });
-  const ev = evForzado || Object.keys(cuenta).sort((a, b) => cuenta[b] - cuenta[a])[0];
+  const ev = evForzado || Object.keys(cuenta).sort((a, b) => cuenta[b] - cuenta[a])[0] || (typeof root.KOSEV === 'function' && !Object.keys(cuenta).length ? root.KOSEV() : '');
+  /* Excel de un grupo nuevo (nadie existe todavía): se carga en la pestaña de evento que está abierta en Telemarketing */
   if(!ev || !kox[ev]) throw new Error('No reconozco a los invitados de este Excel en ningún evento publicado.');
   const E = kox[ev], cambios = [], avisos = [], nuevos = [], coms = []; let fix26 = 0;
   for(const e of xl){
     let x = byN.get(e.nk), y = repN.get(e.nk); const ch = [], nombre = tcase(e.n);
     /* columna "Asiste a KO Agentes" / "Asiste KO Promotores-Agentes": SÍ = va a los dos eventos (una sola carta con los dos hoteles) */
-    const amb = /^S[IÍ]\b/.test(N(e.amb || '')), otro = Object.keys(kox).find(k => k !== ev);
-    if(amb && x && !(x.ev || []).includes(ev)){ x.ev = (x.ev || []).concat(ev); if(y) y.ev = (y.ev || []).concat(ev); ch.push(`Asiste también a ${ev === 'agentes' ? 'KO Agentes' : 'KO Promotores'}`); }
+    const amb = /^S[IÍ]\b/.test(N(e.amb || '')), otro = ['promotores', 'agentes'].find(k => k !== ev && kox[k]); /* la columna "Asiste a ambos" es entre Promotores y Agentes */
+    if(amb && x && !(x.ev || []).includes(ev)){ x.ev = (x.ev || []).concat(ev); if(y) y.ev = (y.ev || []).concat(ev); ch.push(`Asiste también a ${EVN[ev] || ev}`); }
     /* Sin aeropuerto de salida en el Excel = no es vuelo: local (CDMX), traslado terrestre o por su cuenta, según estatus, comentarios y región.
        Solo cambia a quien está publicado "con vuelo" y todavía no tiene vuelos. */
+    /* quien ya está como "llega por su cuenta" o local no recibe vuelos desde el Excel (se avisa para corregir el Excel) */
+    if(x && (x.tipo === 'cuenta' || x.loc) && Object.keys(e.legs).length){ avisos.push(`${nombre}: está como ${x.loc ? 'local' : '"llega por su cuenta"'} pero el Excel trae vuelos. No se cargaron; si sí viaja en avión, cambia su tipo en el editor.`); e.legs = {}; }
     const sinAer = e.aer !== null && !/[A-Z]{3}/.test(N(e.aer || '').replace(/^(NA|N\/A)$/, '')) && !Object.keys(e.legs).length;
     const tSA = sinAer ? tipoSinAer(e) : '', cdT = tcase(String(e.cdr || '').replace(/^(NA|N\/A|-)$/i, ''));
-    if(x && (x.ev || []).includes(ev) && x.tipo === 'vuelo' && !x.loc && ![x.c1, x.ida, x.reg, x.c2].some(Boolean) && (sinAer || /^LOCAL/.test(N(e.tras || '')))){
-      const t2 = tSA || (/^LOCAL/.test(N(e.tras || '')) ? 'local' : '');
-      if(t2 === 'local'){ ch.push('Tipo: con vuelo → local'); x.tipo = 'local'; x.loc = 1; delete x.vu; delete x.pe; x.hab = ''; x.notas = (x.notas || []).filter(n => n.k !== 'tr').concat(LOCAL_NOTE); if(y){ y.tipo = 'local'; y.cat = 'local'; y.pern = false; y.tras = false; } }
-      else if(t2 === 'terrestre'){ ch.push('Tipo: con vuelo → traslado terrestre' + (cdT ? ` desde ${cdT}` : '')); x.tipo = 'terrestre'; delete x.vu; x.pe = 1; x.tc = ''; if(cdT) x.cd = cdT; x.notas = (x.notas || []).filter(n => n.k !== 'tr').concat(TER_NOTE); if(y){ y.tipo = 'terrestre'; y.cat = 'terrestre'; y.pern = false; y.tras = true; } }
-      else if(t2 === 'cuenta'){ ch.push('Tipo: con vuelo → llega por su cuenta'); x.tipo = 'cuenta'; delete x.vu; x.pe = 1; if(y){ y.tipo = 'cuenta'; y.cat = 'cuenta'; y.pern = false; } }
-      else if(sinAer) avisos.push(`${nombre}: el Excel no trae aeropuerto de salida ni datos para saber si es local o traslado terrestre (región ${e.rg || '—'}${cdT ? ', ' + cdT : ''}). Sigue "con vuelo"; revisa su tipo.`); }
-    if(x && (x.ev || []).includes(ev) && (x.tipo === 'terrestre' || (x.tipo === 'vuelo' && ![x.c1, x.ida, x.reg, x.c2].some(Boolean))) && !Object.keys(e.legs).length
-       && /(LLEGA|LLEGARA|LLEGAN) POR SU CUENTA|NO REQUIERE TRASLADO/.test(N([e.st, e.tras, e.com, e.seg].join(' ')))){
-      ch.push(`Tipo: ${x.tipo === 'terrestre' ? 'traslado terrestre' : 'con vuelo'} → llega por su cuenta (hospedaje y estacionamiento)`); x.tipo = 'cuenta'; delete x.vu; delete x.tc; x.pe = 1; x.notas = (x.notas || []).filter(n => n.k !== 'tr');
-      if(/APLICA ESTACIONAMIENTO|ESTACIONAMIENTO PARA EL EVENTO/.test(N([e.seg, e.com].join(' '))) || (/ESTACIONAMIENTO/.test(N([e.tras, e.com, e.seg].join(' '))) && !/NO REQUIERE ESTACIONAMIENTO|SIN ESTACIONAMIENTO/.test(N([e.tras, e.com, e.seg].join(' '))))) x.est = 1; /* el seguimiento (más reciente) manda */
-      if(y){ y.tipo = 'cuenta'; y.cat = 'cuenta'; y.tras = false; y.pern = false; } }
+    const sinVu = x && ![x.c1, x.ida, x.reg, x.c2].some(Boolean) && !Object.keys(e.legs).length;
+    if(x && (x.ev || []).includes(ev) && !x.loc && sinVu && (x.tipo === 'vuelo' ? (sinAer || /^LOCAL/.test(N(e.tras || '')) || /^LOCAL SOLO/.test(N(e.seg || ''))) : ['terrestre', 'cuenta'].includes(x.tipo))){
+      const t2 = (sinAer || x.tipo !== 'vuelo') ? tipoSinAer(e) : (/^LOCAL/.test(N(e.tras || '')) || /^LOCAL SOLO/.test(N(e.seg || '')) ? 'local' : ''), antes = {vuelo: 'con vuelo', terrestre: 'traslado terrestre', cuenta: 'llega por su cuenta'}[x.tipo] || x.tipo;
+      if(t2 === 'local'){ ch.push(`Tipo: ${antes} → local`); x.tipo = 'local'; x.loc = 1; delete x.vu; delete x.pe; x.hab = ''; x.notas = (x.notas || []).filter(n => n.k !== 'tr').concat(LOCAL_NOTE); if(y){ y.tipo = 'local'; y.cat = 'local'; y.pern = false; y.tras = false; } }
+      else if(t2 === 'terrestre' && x.tipo !== 'terrestre'){ ch.push(`Tipo: ${antes} → traslado terrestre` + (cdT ? ` desde ${cdT}` : '')); x.tipo = 'terrestre'; delete x.vu; x.pe = 1; x.tc = ''; if(cdT) x.cd = cdT; x.notas = (x.notas || []).filter(n => n.k !== 'tr').concat(TER_NOTE); if(y){ y.tipo = 'terrestre'; y.cat = 'terrestre'; y.pern = false; y.tras = true; } }
+      else if(t2 === 'cuenta' && x.tipo !== 'cuenta'){ ch.push(`Tipo: ${antes} → llega por su cuenta (hospedaje y estacionamiento)`); x.tipo = 'cuenta'; delete x.vu; delete x.tc; x.pe = 1; x.notas = (x.notas || []).filter(n => n.k !== 'tr');
+        if(/APLICA ESTACIONAMIENTO|ESTACIONAMIENTO PARA EL EVENTO/.test(N([e.seg, e.com].join(' ')))) x.est = 1; if(y){ y.tipo = 'cuenta'; y.cat = 'cuenta'; y.tras = false; y.pern = false; } }
+      else if(!t2 && x.tipo === 'vuelo' && sinAer) avisos.push(`${nombre}: el Excel no trae aeropuerto de salida ni datos para saber si es local o traslado terrestre (región ${e.rg || '—'}${cdT ? ', ' + cdT : ''}). Sigue "con vuelo"; revisa su tipo.`); }
     if(x && !(x.ev || []).includes(ev)){ avisos.push(`${nombre}: aparece en este Excel pero está publicado en otro evento (${(x.ev || []).join(', ')}). No se modificó.`); continue; }
     if(!x){
       const vue = Object.keys(e.legs).length > 0, loc = !vue && (/LOCAL/.test(N(e.st)) || /^LOCAL/.test(N(e.tras || '')) || tSA === 'local'), ter = !vue && !loc && (/TERRESTRE/.test(N(e.st)) || tSA === 'terrestre');
@@ -173,7 +190,7 @@ function comparar(xl, tel, rep, kox, evForzado){
       nuevos.push(nombre); avisos.push(`${nombre}: invitado nuevo, se publicó como "${x.tipo === 'local' ? 'local' : x.tipo === 'terrestre' ? 'traslado terrestre' : 'con vuelo'}". Revisa su tipo y su invitación.`);
     }
     if(!y){ y = {n: x.n, st: x.st, rol: x.rol, zn: x.zn || '', tr: '', ep: '', pern: x.tipo === 'vuelo', tras: false, tarifa: 0, iva: 0, otros: 0, total: 0, ev: (x.ev || [ev]).slice(), tipo: x.tipo}; R.rep.filas.push(y); repN.set(e.nk, y); }
-    if(amb && otro && !(x.ev || []).includes(otro)){ x.ev = (x.ev || []).concat(otro); y.ev = (y.ev || []).concat(otro).filter((v, i, a) => a.indexOf(v) === i); ch.push(`Asiste también a ${otro === 'agentes' ? 'KO Agentes' : 'KO Promotores'}`); }
+    if(amb && otro && !(x.ev || []).includes(otro)){ x.ev = (x.ev || []).concat(otro); y.ev = (y.ev || []).concat(otro).filter((v, i, a) => a.indexOf(v) === i); ch.push(`Asiste también a ${EVN[otro] || otro}`); }
     /* estatus */
     if(e.st && N(e.st) !== N(x.st)){ ch.push(`Estatus: ${x.st || '—'} → ${e.st}`); x.st = e.st; }
     if(e.st) y.st = x.st;
@@ -213,7 +230,7 @@ function comparar(xl, tel, rep, kox, evForzado){
       if(pv && !pr && !pr2) avisos.push(`${nombre}: tiene pernocta en el Excel, pero sus vuelos están dentro de las fechas del evento.`); }
     /* coherencia de estatus y tipo */
     if(/^LOCAL/.test(N(x.st)) && x.tipo !== 'local') avisos.push(`${nombre}: su estatus es "${x.st}" pero está publicado como "${x.tipo}". Revisa si es local.`);
-    if(/^TERRESTRE/.test(N(x.st)) && x.tipo !== 'terrestre') avisos.push(`${nombre}: su estatus es "${x.st}" pero está publicado como "${x.tipo}".`);
+    if(/^TERRESTRE/.test(N(x.st)) && x.tipo !== 'terrestre' && !(x.tipo === 'cuenta' && /POR SU CUENTA|NO REQUIERE TRASLADO/.test(N([e.seg, e.com, e.tras].join(' '))))) avisos.push(`${nombre}: su estatus es "${x.st}" pero está publicado como "${x.tipo}".`);
     y.tipo = x.tipo;
     if(e.com || e.seg) coms.push({n: nombre, t: [e.com, e.seg].filter(Boolean).join(' · ')});
     if(ch.length) cambios.push({n: nombre, ch});
@@ -450,7 +467,8 @@ function edForm(nombre, keep){
   <fieldset><legend>Comentarios</legend><div class="g g2"><label class="f">Observación para el invitado (aparece en su invitación)<textarea id="e_obs" placeholder="Ej. Las noches fuera de las fechas del evento corren por su cuenta.">${esc(notas)}</textarea></label>
     <label class="f">Comentario interno (solo Staff)<textarea id="e_com">${esc(x.com || '')}</textarea></label></div></fieldset>
   <div id="e_err"></div>
-  <div class="kxr"><button type="button" class="kxp1" id="e_prev">Vista previa</button></div>`);
+  <div class="kxr"><button type="button" class="kxp1" id="e_pub">Guardar cambios</button><button type="button" class="kxp2" id="e_prev">Vista previa</button></div>
+  <p class="kxm2" id="kxm" style="margin-top:8px">Guarda directo (por ejemplo, un cambio de estatus) o revisa antes la vista previa de su invitación.</p>`);
   const $ = id => document.getElementById(id), box = $('e_segs');
   const showT = () => { const t = (document.querySelector('#kxl [name=tipo]:checked') || {}).value; document.querySelectorAll('#kxl fieldset[data-show]').forEach(f => f.style.display = f.dataset.show.split(' ').includes(t) ? '' : 'none'); document.querySelectorAll('#kxl .vtn').forEach(z => z.style.display = t === 'vueter' ? '' : 'none'); };
   document.querySelectorAll('#kxl [name=tipo]').forEach(r => r.onchange = showT); showT();
@@ -515,6 +533,11 @@ function edForm(nombre, keep){
       box.innerHTML = G.map((g, i) => segHTML(g, i)).join(''); wire(); $('e_gdsp').hidden = true; $('e_gds').setAttribute('aria-expanded', 'false');
       box.insertAdjacentHTML('beforebegin', `<div class="kxo" id="e_gdsmsg" style="margin:8px 0">Se cargaron ${G.length} segmento${G.length === 1 ? '' : 's'} desde el GDS. Revísalos y toca Vista previa.</div>`); setTimeout(() => { const z = $('e_gdsmsg'); if(z) z.remove(); }, 6000); }; }
   $('e_prev').onclick = () => { try{ const nx = edLeer(); edPreview(nx); }catch(err){ $('e_err').innerHTML = `<div class="kxe">${esc(err.message)}</div>`; } };
+  /* Guardar directo sin pasar por la vista previa ni por el Excel (p. ej. "Pendiente por mandar" → "Local confirmado") */
+  $('e_pub').onclick = () => { $('e_err').innerHTML = ''; try{ const {x, y} = edLeer(), ch = edCambios(ED.orig, x, ED.origR, y);
+      if(!ch.length){ $('kxm').innerHTML = '<span style="color:#B3261E">No hay cambios por guardar.</span>'; return; }
+      $('kxm').innerHTML = `Cambios: ${ch.map(esc).join(' · ')}`; edPublicar(x, y, ch.length);
+    }catch(err){ $('e_err').innerHTML = `<div class="kxe">${esc(err.message)}</div>`; } };
 }
 function edLeer(){
   const x = JSON.parse(JSON.stringify(ED.x)), y = JSON.parse(JSON.stringify(ED.y)), $ = id => document.getElementById(id), q = s => document.querySelector('#kxl ' + s);
