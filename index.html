@@ -1245,6 +1245,11 @@ h2,.cday{font-weight:600!important}
 #cbody .cpdf button,#cbody .cpdf .cwa{background:#fff!important;border:1px solid rgba(23,26,23,.14)!important;color:#4D534D!important}
 #ctl .cfl{background:#fff!important;border-color:rgba(23,26,23,.10)!important;border-left:3px solid var(--green)!important}
 #ctl .cfh{background:#fff!important}
+.tmbar{display:flex!important;align-items:center;justify-content:space-between;width:100%;gap:10px}
+.tmsalir{display:inline-flex;align-items:center;gap:6px;color:#126B30!important;text-decoration:none;font:600 14px var(--body,system-ui);border:1.5px solid #126B30;border-radius:999px;padding:5px 12px;background:#fff;letter-spacing:0;text-transform:none}
+.tmsalir svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}.tmsalir:hover{background:#E8F1EB}
+.tmback,.tmsalir{display:inline-flex!important;align-items:center;gap:7px;font:600 15px var(--body,system-ui)!important;padding:8px 16px!important;border-radius:999px!important;border:2px solid #126B30!important;background:#126B30!important;color:#fff!important;text-decoration:none!important;white-space:nowrap;letter-spacing:0!important;text-transform:none!important;line-height:1.2}.tmback:hover,.tmsalir:hover{background:#0C4F23!important;border-color:#0C4F23!important}.tmback svg,.tmsalir svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:600px){.tmback,.tmsalir{font-size:13.5px!important;padding:7px 12px!important}.tmsalir span{display:none}}
 </style>
 </head>
 <body>
@@ -1450,7 +1455,7 @@ if(STAFF && !KOTM && /(^|\.)manifiestodevuelos\.com$/i.test(location.hostname) &
 (function(){ const nav = document.querySelector('.tabs[role="tablist"]');
   if(!STAFF && !REPORTE){ if(nav) nav.hidden = true; return; }
   const KOCOM = /(^|\.)manifiestodevuelos\.com$/i.test(location.hostname) || /[?&]ko=1/.test(location.search);
-  const volver = (u = '/#panel') => { const ey = document.querySelector('header.board .eyebrow'); if(ey) ey.innerHTML = '<a ' + (u === '/#panel' ? '' : 'onclick="try{sessionStorage.removeItem(\'stf\')}catch(e){}" ') + 'href="' + u + '" class="tmback" style="color:inherit;text-decoration:none" title="Cerrar este apartado y volver al menú de eventos">← Salir y regresar a eventos</a>'; };
+  const volver = (u = '/#panel') => { const ey = document.querySelector('header.board .eyebrow'); if(ey) ey.innerHTML = '<a ' + (u === '/#panel' ? '' : 'onclick="try{sessionStorage.removeItem(\'stf\')}catch(e){}" ') + 'href="' + u + '" class="tmback" style="color:inherit;text-decoration:none" title="Regresar al menú de eventos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg><span>Regresar a eventos</span></a>' + (KOCOM ? '<a href="/" class="tmsalir" onclick="try{sessionStorage.removeItem(\'stf\')}catch(e){}" title="Salir de la plataforma" aria-label="Salir de la plataforma"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg><span>Salir</span></a>' : ''); if(ey && KOCOM) ey.classList.add('tmbar'); };
   if(REPORTE){ document.title = 'Reporte · ConoceMet'; document.body.classList.add('solorep', 'vctl'); if(nav) nav.hidden = true;
     if(KOCOM){ document.title = 'Reporte del cliente · Kick Off 2027'; volver('/#panel'); /* el Reporte regresa al menú de eventos (Todos) si hay sesión de Staff; si no, a la página principal */
     const cs = document.querySelector('#rep .cs, .cs'); const t = document.querySelectorAll('h2.ct'); t.forEach(h => { if(/Reporte de telemarketing/.test(h.textContent)){ const p = h.nextElementSibling; if(p && p.classList.contains('cs')) p.textContent = 'Avance del registro, confirmaciones y presupuesto del evento, actualizado al momento. Toca un estatus para ver el detalle por invitado.'; } }); } }
@@ -1473,7 +1478,7 @@ if(STAFF && !KOTM && /(^|\.)manifiestodevuelos\.com$/i.test(location.hostname) &
   m.querySelector('#pwm-i').type = 'pass' + 'word'; })();
 </script>
 <script src="parse.js?v=347"></script>
-<script src="cifra.js?v=347"></script>
+<script src="cifra.js?v=348"></script>
 <script>
 let DATA = [];
 const $ = s => document.querySelector(s);
@@ -3124,7 +3129,7 @@ function accBtns(i, vuelos){ const n = DATA[i].n; return `<td class="cpdf"><div 
 function rolBar(){ const el = document.getElementById('rolbar'); if(!el) return;
   const A0 = DATA.filter(r => !esDec(r)), nD = DATA.length - A0.length, A = A0.filter(enFase);
   { let f = document.getElementById('clafase'); if(window.KO){ if(!f){ el.insertAdjacentHTML('beforebegin', '<div class="clafase" id="clafase" role="tablist" aria-label="Apartado"></div>'); f = document.getElementById('clafase'); }
-      if(STF_COM && !document.getElementById('kxlb')) f.insertAdjacentHTML('beforebegin', '<div class="kxlbar"><button type="button" id="kxlb">⬆️ Actualizar desde Excel</button><button type="button" data-kxl="1">⬆️ Subir Excel de invitados</button><a class="kxfmt" href="/plantilla_invitados.xlsx" download>⬇️ Descargar formato de Excel</a><span>Sube el Excel del evento, o toca el nombre de un invitado para editarlo; antes de guardar verás la vista previa.</span></div>');
+      if(STF_COM && !document.getElementById('kxlb')) f.insertAdjacentHTML('beforebegin', '<div class="kxlbar"><button type="button" id="kxlb">⬆️ Actualizar desde Excel</button><button type="button" data-kxl="1">⬆️ Subir Excel de invitados</button><a class="kxfmt" href="/plantilla_invitados.xlsx" download>⬇️ Descargar formato de Excel</a><button type="button" data-knew="1">＋ Agregar invitado</button><span>Sube el Excel del evento, agrega invitados uno por uno o toca el nombre de un invitado para editarlo; antes de guardar verás la vista previa.</span></div>');
       const nP = A0.filter(r => !claOk(r)).length, nO = A0.length - nP, t = (k, ic, h, sub, n) => `<button type="button" role="tab" data-fase="${k}" class="${!CLA.dec && CLA.fase === k ? 'on' : ''}" aria-selected="${!CLA.dec && CLA.fase === k}"><span>${ic}</span><span>${h}<small>${sub}</small></span><b>${n}</b></button>`;
       f.innerHTML = t('pen', '🕒', 'Por trabajar', 'Pendientes de confirmar o de mandar invitación', nP) + t('ok', '✅', 'Confirmados', 'Boleto emitido, local o terrestre confirmado', nO) + t('all', '📋', 'Todos', 'Lista completa', A0.length); } }
   const c = {}; A.forEach(r => { const k = (r.rol || 'SIN ROL').toUpperCase(); c[k] = (c[k] || 0) + 1; });
@@ -3135,7 +3140,7 @@ function rolBar(){ const el = document.getElementById('rolbar'); if(!el) return;
   el.innerHTML = chip('', 'Todos', A.length) + orden.filter(k => !/^STAFF/.test(k)).map(k => chip(k, k, c[k])).join('') + (nSt ? chip('STAFF*', 'STAFF', nSt) : '')
     + `<button type="button" data-cvue="1" class="cvchip${CLA.vue ? ' on' : ''}" aria-pressed="${!!CLA.vue}" title="Mostrar solo quienes tienen vuelo o clave de reserva">✈️ CON VUELO O CLAVE <b>${nV}</b></button>`
     + (nD ? `<button type="button" data-cdec="1" class="cvchip cdec${CLA.dec ? ' on' : ''}" aria-pressed="${!!CLA.dec}" title="Invitados que declinaron la invitación (cancelados / no asisten)">❌ DECLINARON <b>${nD}</b></button>` : ''); }
-document.addEventListener('click', e => { const bt = e.target.closest('#kxlb,#kxeb,[data-ned],[data-kxl]'); if(!bt) return; const go = () => bt.dataset.ned != null ? window.KOXL.editar(DATA[+bt.dataset.ned].n) : bt.id === 'kxeb' ? window.KOXL.editar() : window.KOXL.abrir();
+document.addEventListener('click', e => { const bt = e.target.closest('#kxlb,#kxeb,[data-ned],[data-kxl],[data-knew]'); if(!bt) return; const go = () => bt.dataset.knew != null ? window.KOXL.nuevo(window.KOSEV ? window.KOSEV() : '') : bt.dataset.ned != null ? window.KOXL.editar(DATA[+bt.dataset.ned].n) : bt.id === 'kxeb' ? window.KOXL.editar() : window.KOXL.abrir();
   if(window.KOXL) return go(); const sc = document.createElement('script'); sc.src = 'ko-excel.js?v=' + APP_V; sc.onload = go; sc.onerror = () => alert('No se pudo abrir el actualizador. Revisa tu conexión.'); document.head.appendChild(sc); });
 document.addEventListener('click', e => { const b = e.target.closest('#clafase [data-fase]'); if(!b) return; CLA.fase = b.dataset.fase; CLA.dec = false; CLA.rol = ''; claRender(); });
 document.addEventListener('click', e => { const b = e.target.closest('#cbody [data-cfase]'); if(!b) return; CLA.fase = b.dataset.cfase; CLA.dec = false; CLA.rol = ''; claRender(); }); /* aviso del buscador: cambia de lista sin borrar la búsqueda */
@@ -3451,7 +3456,7 @@ function askPw(msg){
     const done = v => { m.hidden = true; f.onsubmit = null; $('#pwm-c').onclick = null; m.onclick = null; document.removeEventListener('keydown', esc); setTimeout(() => { DLG = false; awaySince = 0; }, 300); res(v); };
     const esc = e => { if(e.key === 'Escape') (document.documentElement.classList.contains('tmload') ? $('#pwm-c').onclick() : done(null)); };
     document.addEventListener('keydown', esc);
-    f.onsubmit = e => { e.preventDefault(); done(i.value); };
+    f.onsubmit = async e => { e.preventDefault(); let v = i.value; if(window.Cifra && Cifra.staff){ const k = await Cifra.staff(v); if(k === '') v = '\u0000'; else if(k) v = k; } done(v); }; /* .com: contraseña nueva de Staff; la anterior ya no entra */
     const sal = () => { const tm = document.documentElement.classList.contains('tmload'); done(null); if(tm || (REPORTE && (/(^|\.)manifiestodevuelos\.com$/i.test(location.hostname) || /[?&]ko=1/.test(location.search)))) location.href = '/#staff'; }; $('#pwm-c').onclick = sal; /* .com: Cancelar en el Reporte o en Telemarketing regresa al acceso de Staff */ /* .com: Cancelar en el Reporte regresa al menú de eventos */
     m.onclick = e => { if(e.target === m && !document.documentElement.classList.contains('tmload')) done(null); };
   });
@@ -3821,7 +3826,7 @@ $('#creset').addEventListener('click', async () => {
   window.addEventListener('resize', setH);
   if(window.ResizeObserver) new ResizeObserver(setH).observe(h); setH(); requestAnimationFrame(setH);
 })();
-const APP_V = 780;
+const APP_V = 788;
 const PIN_KEY = 'manifiesto-pin';
 const OPEN_PIN = 'abierto'; // acceso abierto: la página ya no pide PIN. Para volver a pedirlo, dejar vacío ('').
 try{ localStorage.removeItem(PIN_KEY); }catch(e){}
@@ -4041,9 +4046,12 @@ const hero = (ey, t, p, paso) => `<section class="hero"><div class="bg" aria-hid
   <div class="tx"><span class="ey fade" style="animation-delay:.05s">${ey}</span><h2 class="fade" style="animation-delay:.15s">${t}</h2><p class="fade" style="animation-delay:.25s">${p}</p>
   <div class="kosteps fade" style="animation-delay:.35s">${['Elige tu evento','Escribe tu nombre','Consulta tu itinerario'].map((x, i) => `<span class="kostep${i < paso ? ' on' : ''}"><b>${i + 1}</b>${x}</span>`).join('')}</div></div></section>`;
 const inc = () => `<p class="ttl2 fade" style="animation-delay:.65s">En tu itinerario encontrarás</p><div class="inc fade" style="animation-delay:.7s">${INC.map(([ic, t, d]) => `<div>${SV(ic)}<p><b>${t}</b>${d ? `<span>${d}</span>` : ''}</p></div>`).join('')}</div>`;
+/* Pie informativo con todos los eventos paralelos del Kick Off y enlaces legales del evento */
+const koPie = cls => { const L = EVK.map(e => e.n), lista = L.length > 1 ? L.slice(0, -1).join(', ') + ' y ' + L[L.length - 1] : L.join(''), q = `?ev=${encodeURIComponent('Kick Off 2027')}&par=${encodeURIComponent(L.join('|'))}&cli=MetLife`;
+  return `<p class="foot kofoot ${cls}">Sitio informativo operado por la agencia de viajes que coordina el evento Kick Off 2027 (${lista}) para que sus invitados consulten su itinerario. No es un sitio oficial de MetLife ni de ninguna aerolínea, y no solicita contraseñas de otros servicios ni datos de pago. · <a href="/privacidad.html${q}" style="color:inherit">Aviso de privacidad</a> · <a href="/terminos.html${q}" style="color:inherit">Términos y Condiciones</a></p>`; };
 const elegir = () => { w.innerHTML = hero('Kick Off 2027', 'Tu viaje <span>despega</span> aquí', 'Elige tu evento y consulta tus vuelos, traslados y hospedaje con tu nombre.', 1)
   + `<div class="evs">${EVK.map((e, i) => `<button type="button" class="ev fade" data-ev="${e.k}" style="--c:${e.c};animation-delay:${.45 + i * .1}s"><b>${e.n}</b><span class="dt">${C}${e.d}</span>${e.sede ? `<span class="dt">${SV('<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>')}${e.sede}</span>` : ''}<span class="go">Consultar mi itinerario ${AR}</span></button>`).join('')}</div>` + inc()
-    + `<p class="foot kofoot fade" style="animation-delay:.75s">Sitio informativo operado por la agencia de viajes que coordina el evento Kick Off 2027 (KO Promotores y KO Agentes) para que sus invitados consulten su itinerario. No es un sitio oficial de MetLife ni de ninguna aerolínea, y no solicita contraseñas de otros servicios ni datos de pago. · <a href="privacidad.html" style="color:inherit">Aviso de privacidad</a></p>`;
+    + koPie('fade" style="animation-delay:.75s');
   w.querySelectorAll('.ev').forEach(b => { const st = on => w.querySelectorAll('.kostep').forEach((s, i) => s.classList.toggle('on', i < (on ? 2 : 1)));
     b.addEventListener('mouseenter', () => st(1)); b.addEventListener('mouseleave', () => st(0)); b.addEventListener('focus', () => st(1)); b.addEventListener('blur', () => st(0)); }); };
 const agHTML = e => { if(!e.ag) return '';
@@ -4071,7 +4079,7 @@ const agHTML = e => { if(!e.ag) return '';
     <div class="icard dress"><span class="ii" aria-hidden="true">🧳</span><div><p class="ik">Código de vestimenta</p><p class="iv">${!dcs.length ? 'Se compartirá más adelante.' : new Set(dcs).size === 1 ? `<b>${dcs[0].replace(/^Dress code:\s*/i, '')}</b>` : e.ag.filter(d => d[2]).map(([dia, , dc]) => `<b>${dia}:</b> ${dc.replace(/^Dress code:\s*/i, '')}`).join('<br>')}</p></div></div>
   </div></section>
   <section class="faq kofaq"><h2>Preguntas frecuentes</h2>${faq.map(([q, r]) => `<details><summary>${q}</summary><p>${r}</p></details>`).join('')}</section>
-  <p class="foot kofoot">Sitio informativo operado por la agencia de viajes que coordina el evento ${e.n} 2027 para que sus invitados consulten su itinerario. No es un sitio oficial de MetLife ni de ninguna aerolínea, y no solicita contraseñas de otros servicios ni datos de pago. · <a href="privacidad.html" style="color:inherit">Aviso de privacidad</a></p>`; };
+  ${koPie('')}`; };
 /* Datos de cada KO para el itinerario del invitado */
 const KOX = {wsg:{ini:'2027-01-18', fin:'2027-01-20', ci:'Lunes 18 de enero', co:'Miércoles 20 de enero', noches:2, reg:'Lunes 18 de enero (horario por confirmar)'}, promotores:{ini:'2027-01-18', fin:'2027-01-20', ci:'Lunes 18 de enero', co:'Miércoles 20 de enero', noches:2, reg:'Lunes 18 de enero, de 10:00 a 13:00 h'},
              agentes:{ini:'2027-01-20', fin:'2027-01-21', ci:'Miércoles 20 de enero', co:'Jueves 21 de enero', noches:1, reg:'Miércoles 20 de enero, a partir de las 11:00 h'}};
@@ -4235,13 +4243,15 @@ if(SEL){ document.body.classList.add('kosel'); const h = location.hash.slice(1);
 /* Grupos agregados al Kick Off desde el Panel (mismo evento): se suman solos a las tarjetas, a Telemarketing y al reporte con sus fechas y hotel */
 fetch('/eventos.php', {cache: 'no-store'}).then(r => r.ok ? r.json() : null).then(j => { if(!j || !j.eventos) return; let n = 0;
   const M = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
-  j.eventos.filter(x => x.padre === 'KickOff2027' && (x.av || 0) >= 3 && x.n).forEach(x => {
+  const nKO = t => /^KO\b/i.test(t) ? t : 'KO ' + t; /* el nombre editado en el Panel (Evento paralelo) se publica en tarjetas, Telemarketing y reporte */
+  j.eventos.filter(x => x.padre === 'KickOff2027' && /^KickOff2027-/.test(x.slug)).forEach(x => { const k = x.slug.slice(12).toLowerCase(), e = EVK.find(z => z.k === k); if(!e) return; if(x.oculto){ if(EVK.length > 1){ EVK.splice(EVK.indexOf(e), 1); n++; } return; } if(x.n && e.n !== nKO(x.n)){ e.n = nKO(x.n); n++; } }); /* grupo eliminado en el Panel: se oculta (sus invitados se conservan) */
+  j.eventos.filter(x => x.padre === 'KickOff2027' && !/^KickOff2027-/.test(x.slug) && (x.av || 0) >= 3 && x.n).forEach(x => {
     const k = x.slug === 'WSG2027' ? 'wsg' : String(x.slug).toLowerCase().replace(/[^a-z0-9]/g, ''), sd = (x.sedes || [])[0] || [], pz = String(sd[1] || '').split(' · ');
     let e = EVK.find(z => z.k === k); if(!e){ e = {k, slug: x.slug, grupo: true, c: '#6B4E9C', dir: '', ag: [], dc: 'Smart Casual'}; EVK.push(e); n++; }
-    if(!e.n) e.n = x.n; if(pz.length > 1){ const DS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'], mm = pz[0].match(/^(\d+)(?: (?:al|y) (\d+))? de (\w+)/), dw = (d, mi) => DS[new Date(2027, mi, d).getDay()];
+    if(e.n !== nKO(x.n)) e.n = nKO(x.n); if(pz.length > 1){ const DS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'], mm = pz[0].match(/^(\d+)(?: (?:al|y) (\d+))? de (\w+)/), dw = (d, mi) => DS[new Date(2027, mi, d).getDay()];
     e.d = mm && M.indexOf(mm[3]) >= 0 ? (t => t.replace(/^./, c => c.toUpperCase()))(mm[2] ? `${dw(+mm[1], M.indexOf(mm[3]))} ${mm[1]} ${+mm[2] === +mm[1] + 1 ? 'y' : 'al'} ${dw(+mm[2], M.indexOf(mm[3]))} ${mm[2]} de ${mm[3]} de 2027` : `${dw(+mm[1], M.indexOf(mm[3]))} ${mm[1]} de ${mm[3]} de 2027`) : pz[0].replace(/^./, c => c.toUpperCase()) + ' de 2027'; e.sede = pz.slice(1).join(' · ').replace(/ · Evento en .*$/, ''); n++; }
     if(!KOX[k] && x.fin) KOX[k] = {ini: x.fin, fin: x.fin, ci: '', co: '', noches: 1, reg: 'Por confirmar'}; });
-  if(n && SEL && w && w.querySelector('.evs') && !location.hash) elegir(); }).catch(() => {});
+  if(n && SEL && w && w.querySelector('.evs') && !location.hash) elegir(); if(n && SEL && w && location.hash) evento(location.hash.slice(1)); if(n && window.KORENOM) window.KORENOM(); }).catch(() => {});
 /* ---------- .com: todo lo del evento es KO (Staff, invitaciones, confirmaciones y WhatsApp) ---------- */
 const evDe = r => EVK.find(e => (r.ev || []).includes(e.k)) || EVK[0];
 const evsDe = r => EVK.filter(e => (r.ev || []).includes(e.k));
@@ -4581,10 +4591,11 @@ const koConfTxt = (r, e) => { const L = [], x = kXr(r, e), t = kTipo(r), legs = 
   const rr0 = repRender;
   repRender = function(){ if(!REP || !REP.filas) return rr0();
     if(!REP._all) REP._all = REP.filas; const all = REP._all;
+    if(REV && !EVK.some(e => e.k === REV)) REV = EVK[0].k;
     REP.filas = REV ? all.filter(x => evOf(x).includes(REV)) : all; rr0();
     const el = $('#rout'); if(!el) return; const cnt = k => all.filter(x => evOf(x).includes(k)).length, amb = all.filter(x => evOf(x).length > 1).length;
-    if(!REV) REV = EVK[0].k;
-    const opts = EVK.filter(e => !e.grupo || cnt(e.k)).map(e => [e.k, e.n + ' 2027', cnt(e.k), e.d]);
+    if(!REV || !EVK.some(e => e.k === REV)) REV = EVK[0].k;
+    const opts = EVK.map(e => [e.k, e.n + ' 2027', cnt(e.k), e.d]); /* todos los eventos y grupos del Panel, aunque aún no tengan invitados */
     el.insertAdjacentHTML('afterbegin', `<div class="korev" role="tablist" aria-label="Evento">${opts.map(([k, n, c, d]) => `<button type="button" role="tab" data-rev="${k}" aria-selected="${REV === k}"><b>${n}</b><span>${c} ${c === 1 ? 'invitado' : 'invitados'} · ${d}</span></button>`).join('')}</div>`);
     if(!REV) el.querySelectorAll('.rlist tbody tr').forEach(tr => { const b = tr.querySelector('td b'); if(!b) return; const x = all.find(y => tcase(y.n) === b.textContent); if(x) b.insertAdjacentHTML('afterend', evOf(x).map(k => ` <span class="rtag ttag kevt">${(EVK.find(e => e.k === k) || {}).n || k}</span>`).join('')); }); };
   document.addEventListener('click', ev => { const b = ev.target.closest('#rout [data-rev]'); if(!b) return; REV = b.dataset.rev; repRender(); });
@@ -4594,6 +4605,7 @@ const koConfTxt = (r, e) => { const L = [], x = kXr(r, e), t = kTipo(r), legs = 
 { let SEV = (k => EVK.some(e => e.k === k) ? k : EVK[0].k)((new URLSearchParams(location.search).get('sev') || '').toLowerCase()), ALL = null; /* ?sev=wsg abre directo esa pestaña */ const evOf = x => (x.ev && x.ev.length ? x.ev : ['promotores']);
   const ct0 = ctlTab;
   window.KOSEV = () => SEV;
+  window.KORENOM = () => { try{ if(!EVK.some(e => e.k === SEV)) SEV = EVK[0].k; if(typeof CTL !== 'undefined' && CTL.tab && (ALL || CTL.tab === 'rep')) ctlTab(CTL.tab); else if(typeof repRender === 'function' && document.querySelector('#rout .korev')) repRender(); }catch(e){} };
   ctlTab = function(t){
     if(!DATA._sev) ALL = DATA;
     const stf = t !== 'man' && t !== 'rep';

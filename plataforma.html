@@ -9,6 +9,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/fonts/fonts.css">
 <script src="/cifra.js" defer></script>
+<script src="/evento-pub.js" defer></script>
 <style>
 :root{--green:#126B30;--green-dark:#0C4F23;--green-soft:#E6F2EA;--green-line:#B9D9C3;--bg:#F7FAF8;--ink:#16301F;--muted:#55705E;--line:#D3E4D8;
   --display:"Barlow Condensed","Arial Narrow",Arial,sans-serif;--body:"Barlow",system-ui,-apple-system,"Segoe UI",sans-serif}
@@ -51,7 +52,7 @@ section{padding:34px 0}
 .acc .btn{background:#fff;border-color:#fff;color:var(--green-dark)}
 .acc .btn:hover{background:var(--green-soft);color:var(--green-dark)}
 dialog#acc{border:0;border-radius:18px;padding:24px;max-width:560px;width:calc(100% - 32px);color:var(--ink);box-shadow:0 24px 70px rgba(0,0,0,.25)}
-dialog#acc::backdrop{background:rgba(12,40,24,.45)}
+dialog#acc::backdrop,dialog#del::backdrop{background:rgba(12,40,24,.45)}dialog#del{border:0;border-radius:14px;padding:18px 20px;max-width:400px;width:calc(100% - 32px);color:var(--ink);box-shadow:0 24px 70px rgba(0,0,0,.25)}dialog#del .dh{display:flex;justify-content:space-between;align-items:center}dialog#del h2{margin:0;font:700 20px var(--display)}dialog#del .dx{background:none;border:0;cursor:pointer;color:var(--muted)}dialog#del .sub{font-size:14px;line-height:1.45;margin:8px 0 12px}dialog#del .pw{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:600}dialog#del input{height:42px;border:1px solid var(--line);border-radius:10px;padding:0 12px;font-size:15px}dialog#del .err{color:#B3261E;font-size:13px;min-height:18px;margin:6px 0}.delb{display:flex;gap:8px;justify-content:flex-end}.delw{display:block;font-weight:600;color:#8A1C14;margin-bottom:6px;font-size:15px}.btn.dng{background:#B3261E!important;border-color:#B3261E!important;color:#fff!important}.lkd{color:#B3261E!important}.c-s .eacc{display:block;margin-top:1px}.c-s .eacc .lkg{margin-right:2px}
 #acc .dh{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}#acc h2{font-size:26px}
 #acc .dx{border:0;background:transparent;color:var(--muted);cursor:pointer;padding:4px;line-height:0}
 #acc .ae{display:flex;justify-content:space-between;align-items:center;gap:14px;border:1px solid var(--line);border-left:5px solid var(--green);border-radius:12px;padding:14px 16px;margin-top:10px;flex-wrap:wrap}
@@ -186,6 +187,23 @@ footer{font-size:13.5px}
 
 #evs{display:grid;gap:12px}
 .tag.sm{font-size:10px;padding:1px 7px;margin-left:4px;vertical-align:middle}
+
+/* Menú de eventos compacto (opción A): una línea por evento, sedes como etiquetas */
+#p_rows .tr,.tr.th{display:flex!important;align-items:center;gap:10px;padding:8px 14px}.tr.th{display:none!important}
+#p_rows .c-n{order:1;flex:none}#p_rows .c-n b{font-size:16px!important;white-space:nowrap}#p_rows .c-e{order:2;flex:none}#p_rows .c-e .tag{font-size:10.5px;padding:2px 8px}
+#p_rows .c-s{order:3;flex:1;min-width:0;display:flex;flex-direction:row;flex-wrap:wrap;gap:6px;font-size:12.5px}
+#p_rows .c-s>span{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);border-radius:999px;padding:2px 6px 2px 10px;background:#FAFCFA;white-space:nowrap;max-width:100%}
+#p_rows .c-s strong{margin:0;font-weight:600}#p_rows .c-s em{font-style:normal;color:var(--muted);overflow:hidden;text-overflow:ellipsis}
+#p_rows .c-s .lkg{font-size:12px;text-decoration:none;padding:0 2px}#p_rows .c-s .lkg:hover{text-decoration:underline}
+#p_rows .c-s .rst,#p_rows .c-s .evac{border-style:dashed;color:var(--muted)}
+#p_rows .c-a{order:4;flex:none;flex-wrap:nowrap}#p_rows .c-a .btn.sm{padding:5px 11px;font-size:13px}
+@media(max-width:980px){#p_rows .tr{flex-wrap:wrap}#p_rows .c-a{margin-left:auto}#p_rows .c-s{order:5;flex-basis:100%;flex-wrap:nowrap;overflow-x:auto;padding-bottom:2px}}
+@media(max-width:600px){#p_rows .c-a{flex-basis:100%;justify-content:flex-start;order:4}#p_rows .c-a .btn.sm{padding:5px 10px;font-size:12.5px}}
+/* Sugerencia: en celular las sedes se pliegan (opción D); en computadora siguen en una línea (opción A) */
+.sdt{display:none}
+@media(max-width:980px){#p_rows .c-e{display:flex;align-items:center;gap:6px}.sdt{display:inline-flex;align-items:center;gap:4px;font:500 12.5px var(--body);color:var(--muted);background:#fff;border:1px solid var(--line);border-radius:999px;padding:2px 10px;cursor:pointer}.sdt i{font-style:normal;transition:transform .15s}
+  #p_rows .tr .c-s{display:none}#p_rows .tr.abr .c-s{display:flex;flex-direction:column;flex-wrap:nowrap;overflow:visible;gap:4px}#p_rows .tr.abr .sdt i{transform:rotate(180deg)}
+  #p_rows .tr.abr .c-s>span{border-radius:10px;white-space:normal;justify-content:flex-start}#p_rows .tr.abr .c-s .lkg{margin-left:auto}#p_rows .tr.abr .c-s .lkg+.lkg{margin-left:0}}
 </style>
 
 <style>.sg.f4 .s{flex-direction:row!important;align-items:flex-start;gap:14px!important;padding:18px 18px!important}.sg.f4 .s .ic{flex:0 0 44px;width:44px;height:44px;border-radius:50%;background:#E6F2EA;display:grid;place-items:center;color:var(--green)}.sg.f4 .s .ic svg{width:21px!important;height:21px!important;stroke-width:1.8}.sg.f4 .s h4{font-size:16.5px!important;margin:2px 0 4px!important}.sg.f4 .s p{font-size:14px!important;line-height:1.45!important}</style>
@@ -213,11 +231,11 @@ ul.fx b{display:block;font:700 15.5px var(--display);text-transform:uppercase;le
 @media(max-width:600px){.pres button{padding:6px 9px!important;font-size:12.5px!important}}
 .tsel{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:4px 0 14px}.tsel label{display:flex;gap:10px;align-items:flex-start;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer;background:#fff}.tsel label.on{border-color:var(--green);background:#EEF6F0}.tsel input{margin-top:3px;accent-color:var(--green)}.tsel b{display:block;font-size:14.5px}.tsel small{display:block;color:var(--muted);font-size:12.5px;line-height:1.35;margin-top:2px}@media(max-width:640px){.tsel{grid-template-columns:1fr}}
 /* Datos generales: los 4 campos en una sola línea, en computadora y en celular */
-.fg .sc{display:none}.fg.g4{grid-template-columns:minmax(0,1.15fr) minmax(0,1.45fr) minmax(0,1fr) minmax(0,1fr)}.fg.g4 .w2{grid-column:auto}
+.fg .sc{display:none}.fg.g4{grid-template-columns:repeat(4,minmax(0,1fr))}.fg.g4 .w2{grid-column:auto}.fg.g4.gf{margin-top:10px}@media(max-width:700px){.fg.g4:not(.gf){grid-template-columns:1fr 1fr!important;gap:8px 8px!important}.fg.g4:not(.gf) input,.fg.g4:not(.gf) input:disabled{font-size:13px!important;padding:8px 8px!important}.fg.g4.gf{grid-template-columns:1fr 1fr!important;gap:8px!important;margin-top:8px}.fg.g4.gf input[type=date]{font-size:13px;padding:8px 6px}}.parh{margin:10px 0 0!important}.pch{display:inline-block;margin:2px 4px 2px 0;padding:1px 9px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font-size:12.5px;font-weight:600}.pch.on{background:var(--green);border-color:var(--green);color:#fff}
 @media(max-width:700px){.fg.g4{grid-template-columns:minmax(0,1.05fr) minmax(0,.8fr) minmax(0,1.05fr) minmax(0,1.05fr);gap:5px}.fg.g4 input,.fg.g4 select{height:38px}.fg.g4 input:disabled,.fg.g4 select{font-size:11px!important;padding-left:4px!important;padding-right:2px!important}.fg.g4 label{font-size:10.5px;gap:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:-.1px}
   .fg.g4 input,.fg.g4 select{font-size:12.5px;padding:8px 5px;border-radius:8px}.fg.g4 input[type=date]{font-size:11px;padding:8px 2px;letter-spacing:-.3px}.fg.g4 input[type=date]::-webkit-calendar-picker-indicator{display:none}
   .fg.g4 .lc{display:none}.fg.g4 .sc{display:inline}}
-.lugck{display:flex;gap:9px;align-items:flex-start;margin:12px 0 6px;font-size:14px;color:var(--ink);cursor:pointer}.lugck input{margin-top:3px;accent-color:var(--green);width:16px;height:16px}.lugck b{font-weight:700}
+.lugck.pend b{color:#9A5B00}.lugck{display:flex;gap:9px;align-items:flex-start;margin:12px 0 6px;font-size:14px;color:var(--ink);cursor:pointer}.lugck input{margin-top:3px;accent-color:var(--green);width:16px;height:16px}.lugck b{font-weight:700}
 .lkg{font:600 12px var(--body);color:var(--green);background:none;border:0;text-decoration:underline;cursor:pointer;padding:0 2px}.pav{background:#E6F2EA;border:1px solid #BFDCC9;color:#16301F;border-radius:10px;padding:10px 14px;margin:0 0 10px;font-size:14px;font-weight:600}
 </style>
 </head>
@@ -239,6 +257,15 @@ ul.fx b{display:block;font:700 15.5px var(--display);text-transform:uppercase;le
     <label class="pw"><span>Contraseña</span><input id="acc_pw" type="password" autocomplete="current-password" required></label>
     <p class="err" id="acc_e" role="alert"></p>
     <button type="submit" class="btn p">Entrar</button>
+  </form>
+</dialog>
+<dialog id="del" aria-labelledby="del_t">
+  <div class="dh"><h2 id="del_t">Eliminar evento</h2><button type="button" class="dx" onclick="this.closest('dialog').close()" aria-label="Cerrar"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg></button></div>
+  <form id="del_f" autocomplete="off">
+    <p class="sub" id="del_sub"></p><span id="del_n" hidden></span>
+    <label class="pw"><span>Contraseña</span><input id="del_pw" type="password" autocomplete="off" required></label>
+    <p class="err" id="del_e" role="alert"></p>
+    <div class="delb"><button type="button" class="btn" onclick="this.closest('dialog').close()">Cancelar</button><button type="submit" class="btn dng">Eliminar</button></div>
   </form>
 </dialog>
 <div id="cfg" hidden role="dialog" aria-modal="true" aria-labelledby="cfg_t">
@@ -282,7 +309,9 @@ const EVENTOS = [
 ];
 /* Un evento pasa a Pasados automáticamente al día siguiente de su fecha final (fin: 'AAAA-MM-DD') */
 const HOY = (d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`)(new Date());
-const est = e => e.fin && e.fin < HOY ? 'pas' : e.estado === 'prep' ? 'prep' : 'act';
+const listo = e => !!(e.slug && !e.padre && !e.fijo && (e.av || 0) >= 3 && SRV.some(x => x.slug === e.slug)); /* evento nuevo ya guardado: se habilitan Telemarketing, Itinerarios y Reporte */
+const evLinks = e => { if(listo(e)){ const u = '/evento.html?e=' + encodeURIComponent(e.slug); e.tm = u + '&v=tm'; e.inv = u; e.rep = u + '&v=rep'; } return e; };
+const est = e => e.fin && e.fin < HOY ? 'pas' : e.estado === 'prep' && !listo(e) ? 'prep' : 'act';
 const esc = t => String(t).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
 /* Eventos públicos: los fijos en curso + los que el Staff va capturando (resumen público de eventos.php) */
 const pintaPub = (X = []) => { if(!document.getElementById('evs')) return; const L = EVENTOS.filter(e => est(e) === 'act').map(e => ({...e, extra: []})), hoy = HOY, PC = 'Fechas y sede por confirmar';
@@ -303,38 +332,66 @@ let PW = '';
 let FIL = 'todos', LST = [], PWH = '', SRV = [];
 const nomPadre = p => (EVENTOS.find(z => z.inv === '/' + p) || LST.find(z => z.slug === p && !z.padre) || SRV.find(z => z.slug === p && !z.padre) || {}).n || p;
 const ESTT = {act: 'En curso', prep: 'En preparación', pas: 'Pasado'};
+/* Opción A: fechas cortas en las etiquetas de sede (18–19 ene · Hyatt Regency) */
+const corto = t => { const M = {enero: 'ene', febrero: 'feb', marzo: 'mar', abril: 'abr', mayo: 'may', junio: 'jun', julio: 'jul', agosto: 'ago', septiembre: 'sep', octubre: 'oct', noviembre: 'nov', diciembre: 'dic'};
+  const p = String(t || '').split(' · '), f = (p[0] || '').replace(/(\d+) (y|al) (\d+)/g, '$1–$3').replace(/ de (\w+)/g, (m, x) => M[x] ? ' ' + M[x] : m), h = p.slice(1).join(' · ').split(',')[0];
+  return p.length > 1 ? `${f} · ${h}` : f; };
 const fila = e => { const t = est(e);
   const G = e.grp || [], gS = G.flatMap(g => (g.sedes || []).map(([a, b]) => [g.grupo || a, b, g.slug]));
   return `<div class="tr ${t}" role="row" data-q="${esc((e.n + ' ' + e.sedes.flat().join(' ') + ' ' + gS.map(x => x[0] + ' ' + x[1]).join(' ')).toLowerCase())}">
     <span class="c-n" role="cell"><b>${esc(e.n)}</b></span>
-    <span class="c-s" role="cell">${e.sedes.map(([a, b], gi) => `<span><strong>${esc(a)}</strong> ${esc(b)}${t === 'act' && e.slug ? ` <button type="button" class="lkg" data-cfg="${esc(e.slug)}" data-tab="sed" data-g="${gi}" title="Editar fechas y sede de ${esc(a)}">Editar</button>` : ''}</span>`).join('') || (gS.length ? '' : '<span>Sedes por capturar</span>')}${gS.map(([a, b, sl]) => `<span><strong>${esc(a)}</strong> ${esc(b)} <button type="button" class="lkg" data-cfg="${esc(sl)}" title="Editar datos del grupo">Editar</button></span>`).join('')}</span>
-    <span class="c-e" role="cell"><span class="tag${t === 'act' ? '' : ' gris'}">${ESTT[t]}</span></span>
+    <span class="c-s" role="cell">${e.sedes.map((S, gi) => { if(!S) return ''; const [a, b] = S, fx = e.grupos && e.grupos[gi] ? `${e.slug}-${gKey(e.grupos[gi].g)}` : ''; return `<span class="sch"><strong>${esc(a)}</strong> <em>${esc(corto(b))}</em>${t === 'act' && e.slug ? (fx ? ` <button type="button" class="lkg" data-cfg="${esc(e.slug)}" data-tab="sed" data-g="${gi}" title="Editar ${esc(a)}" aria-label="Editar ${esc(a)}">✎</button>` : ` <button type="button" class="lkg" data-cfg="${esc(e.slug)}" title="Editar ${esc(e.n)}: datos generales, sedes e invitados" aria-label="Editar ${esc(e.n)}">✎</button>`) : ''}${t === 'act' && fx ? `<button type="button" class="lkg lkd" data-del="${esc(fx)}" data-nom="${esc(a)}" data-fijo="1" title="Eliminar ${esc(a)}" aria-label="Eliminar ${esc(a)}">✕</button>` : ''}${!fx && guardado(e) && gi === e.sedes.map((z, k) => z ? k : -1).filter(k => k >= 0).pop() ? `${t === 'act' ? '' : `<button type="button" class="lkg" data-cfg="${esc(e.slug)}" title="Editar ${esc(e.n)}" aria-label="Editar ${esc(e.n)}">✎</button>`}<button type="button" class="lkg lkd" data-del="${esc(e.slug)}" data-nom="${esc(e.n)}" title="Eliminar ${esc(e.n)}" aria-label="Eliminar ${esc(e.n)}">✕</button>` : ''}</span>`; }).join('') || (gS.length ? '' : '<span>Sedes por capturar</span>')}${gS.map(([a, b, sl]) => `<span class="sch"><strong>${esc(a)}</strong> <em>${esc(corto(b))}</em> <button type="button" class="lkg" data-cfg="${esc(sl)}" title="Editar datos del evento paralelo" aria-label="Editar ${esc(a)}">✎</button><button type="button" class="lkg lkd" data-del="${esc(sl)}" data-nom="${esc(a)}" title="Eliminar ${esc(a)}" aria-label="Eliminar ${esc(a)}">✕</button></span>`).join('')}${(e.ocultos || []).length ? `<span class="sch rst">Eliminados: ${e.ocultos.map(r => `${esc(r.grupo || r.slug.split('-').pop())} <button type="button" class="lkg" data-rest="${esc(r.slug)}">Restaurar</button>`).join(' · ')}</span>` : ''}${guardado(e) && !e.sedes.some(Boolean) ? `<span class="sch evac"><button type="button" class="lkg" data-cfg="${esc(e.slug)}" title="Editar ${esc(e.n)}">✎ Editar evento</button><button type="button" class="lkg lkd" data-del="${esc(e.slug)}" data-nom="${esc(e.n)}" title="Eliminar ${esc(e.n)}">✕</button></span>` : ''}</span>
+    <span class="c-e" role="cell"><span class="tag${t === 'act' ? '' : ' gris'}">${ESTT[t]}</span>${(() => { const k = e.sedes.filter(Boolean).length + gS.length; return k ? `<button type="button" class="sdt" data-sdt aria-expanded="false">${k} ${k === 1 ? 'sede' : e.grupos || gS.length ? 'eventos paralelos' : 'sedes'} <i>▾</i></button>` : ''; })()}</span>
     <span class="c-a" role="cell">${t === 'prep' ? `<span class="avc"><span class="avb"><i style="width:${Math.min(100, (e.av || 0) / 3 * 100)}%"></i></span><small>${Math.min(e.av || 0, 3)} de 3 apartados${e.ninv ? ` · ${e.ninv} invitados` : ''}</small></span><button type="button" class="btn p sm" data-cfg="${esc(e.slug || '')}">Capturar datos</button>`
-      : t === 'pas' ? (e.rep ? `<a class="btn sm" href="${e.rep}" target="_blank" rel="noopener">Ver reporte</a>` : '<em>Sin reporte</em>')
-      : `<a class="btn p sm" data-st href="${e.tm || e.staff + '?tm=1'}">Telemarketing</a><a class="btn sm" href="${e.inv}">Itinerarios</a><a class="btn sm" href="${e.rep}">Reporte</a>`}</span></div>`; };
+      : t === 'pas' ? (evLinks(e).rep ? `<a class="btn sm" href="${e.rep}" target="_blank" rel="noopener">Ver reporte</a>` : '<em>Sin reporte</em>')
+      : `<a class="btn p sm" data-st href="${evLinks(e).tm || e.staff + '?tm=1'}">Telemarketing</a><a class="btn sm" href="${e.inv}">Itinerarios</a><a class="btn sm" href="${e.rep}">Reporte</a>`}</span></div>`; };
+const guardado = e => !!(e.slug && !e.fijo && SRV.some(x => x.slug === e.slug) && !EVENTOS.some(z => z.slug === e.slug));
 const padreDe = e => e.padre && LST.find(z => !z.padre && (z.inv === '/' + e.padre || z.slug === e.padre));
 const grpListo = e => !e.fijo && e.padre && (e.av || 0) >= 3 && padreDe(e);
 const gKey = g => String(g).normalize('NFD').replace(/[^A-Za-z0-9]/g, '');
 const grpFijo = (e, gi) => { const G = (e.grupos || [])[gi]; if(!G) return null; const slug = `${e.slug}-${gKey(G.g)}`;
   return LST.find(z => z.slug === slug) || {slug, padre: e.slug, grupo: G.g, n: `${e.n} · ${G.g}`, estado: 'prep', fijo: true, base: G, sedes: [[G.g, (e.sedes[gi] || [])[1] || '']], ini: G.ini, fin: G.fin, h: e.h}; }; /* grupo con sus 3 apartados: se muestra dentro de su evento */
 const pintar = () => { const q = ($('pq').value || '').trim().toLowerCase(), ord = {act: 0, prep: 1, pas: 2};
-  const L = LST.filter(e => !grpListo(e) && !e.fijo).map(e => e.grupos ? {...e, sedes: e.grupos.map((G, gi) => { const r = LST.find(z => z.slug === `${e.slug}-${gKey(G.g)}`); return r && r.sedes && r.sedes.length ? [r.grupo || G.g, r.sedes[0][1]] : e.sedes[gi]; })} : e).map(e => { const G = LST.filter(g => { const P = grpListo(g); return P && (P === e || (P.slug || P.inv) === (e.slug || e.inv)); }); return G.length ? {...e, grp: G} : e; }).filter(e => FIL === 'todos' ? est(e) !== 'pas' : est(e) === FIL).sort((a, b) => ord[est(a)] - ord[est(b)] || (FIL === 'pas' ? (b.fin || '').localeCompare(a.fin || '') : 0));
+  const L = LST.filter(e => !grpListo(e) && !e.fijo).map(e => e.grupos ? {...e, sedes: e.grupos.map((G, gi) => { const r = LST.find(z => z.slug === `${e.slug}-${gKey(G.g)}`); return r && r.oculto ? null : r && r.sedes && r.sedes.length ? [r.grupo || G.g, r.sedes[0][1]] : e.sedes[gi]; }), ocultos: e.grupos.map(G => LST.find(z => z.slug === `${e.slug}-${gKey(G.g)}` && z.oculto)).filter(Boolean)} : e).map(e => { const G = LST.filter(g => { const P = grpListo(g); return P && (P === e || (P.slug || P.inv) === (e.slug || e.inv)); }); return G.length ? {...e, grp: G} : e; }).filter(e => FIL === 'todos' ? est(e) !== 'pas' : est(e) === FIL).sort((a, b) => ord[est(a)] - ord[est(b)] || (FIL === 'pas' ? (b.fin || '').localeCompare(a.fin || '') : 0));
   $('p_rows').innerHTML = L.map(fila).join('');
   let n = 0; $('p_rows').querySelectorAll('.tr').forEach(r => { const ok = !q || r.dataset.q.includes(q); r.hidden = !ok; if(ok) n++; });
   $('p_vac').hidden = n > 0;
   { const V = LST.filter(e => !grpListo(e) && !e.fijo), k = x => V.filter(e => est(e) === x).length, N = {todos: k('act') + k('prep'), act: k('act'), prep: k('prep'), pas: k('pas')}; $('pres').querySelectorAll('[data-f]').forEach(b => { const bb = b.querySelector('b'); if(bb) bb.textContent = N[b.dataset.f]; }); }
   $('p_rows').querySelectorAll('[data-cfg]').forEach(b => b.onclick = () => { const e = LST.find(z => z.slug === b.dataset.cfg); if(e && e.grupos && b.dataset.g != null && b.dataset.g !== ''){ const G = grpFijo(e, +b.dataset.g); if(G){ G.base = G.base || e.grupos[+b.dataset.g]; G.fijo = true; return CFG.abrir(G); } } CFG.abrir(e, b.dataset.tab, b.dataset.g); });
+  $('p_rows').querySelectorAll('.c-s .lkg').forEach(b => { const t = b.textContent.trim(); if(t === '✎') b.title = 'Editar'; else if(t === '✕') b.title = 'Eliminar'; }); /* al pasar el cursor solo dice Editar o Eliminar */
+  $('p_rows').querySelectorAll('[data-sdt]').forEach(b => b.onclick = () => { const r = b.closest('.tr'), on = !r.classList.contains('abr'); r.classList.toggle('abr', on); b.setAttribute('aria-expanded', on); });
+  $('p_rows').querySelectorAll('[data-del]').forEach(b => b.onclick = ev => { ev.stopPropagation(); eliminar(b.dataset.del, b.dataset.nom, !!b.dataset.fijo); });
+  $('p_rows').querySelectorAll('[data-rest]').forEach(b => b.onclick = async () => { b.disabled = true; try{ const r = await fetch('/eventos.php', {method: 'POST', headers: {'Content-Type': 'application/json', 'X-Key': PW}, body: JSON.stringify({slug: b.dataset.rest, restaurar: 1})}); if(!r.ok) throw 0; const z = LST.find(x => x.slug === b.dataset.rest); if(z) z.oculto = 0; const y = SRV.find(x => x.slug === b.dataset.rest); if(y) y.oculto = 0; pintar(); }catch(e){ b.disabled = false; } });
   $('p_rows').querySelectorAll('[data-st]').forEach(a => a.onclick = () => { try{ sessionStorage.setItem('stf', JSON.stringify({pw: PW, t: Date.now()})); }catch(e){} });
   $('p_rows').querySelectorAll('.c-a a').forEach(a => { a.title = 'Clic: abrir · Clic derecho: copiar link'; a.oncontextmenu = ev => { ev.preventDefault(); copiar(a.href, a.textContent.trim()); }; }); };
+const eliminar = (slug, nom, fijo) => { const d = $('del'); d.dataset.fijo = fijo ? '1' : ''; d.dataset.paso = ''; DEL_K = ''; $('del_pw').closest('label').style.display = ''; d.querySelector('button[type=submit]').textContent = 'Continuar'; d.querySelector('button[type=submit]').disabled = false; $('del_sub').innerHTML = fijo ? `Se quitará <b>${esc(nom || slug)}</b> del panel, de la página de invitados, de Telemarketing y del reporte. Sus invitados no se borran y puedes restaurarlo después. Para confirmar, escribe la contraseña de Staff.` : `Se eliminará <b>${esc(nom || slug)}</b> de forma definitiva: sus datos, invitados e itinerarios se borran del servidor y no se pueden recuperar. Para confirmar, escribe la contraseña de Staff.`; $('del_n').textContent = nom || slug; $('del_pw').value = ''; $('del_e').textContent = ''; d.dataset.slug = slug; d.showModal(); setTimeout(() => $('del_pw').focus(), 50); };
+let DEL_K = '';
+const eliminarOk = async ev => { ev.preventDefault(); const d = $('del'), pw = $('del_pw').value.trim(), b = d.querySelector('button[type=submit]');
+  if(!d.dataset.paso){ /* paso 1: contraseña */
+    if(!pw){ $('del_e').textContent = 'Escribe la contraseña.'; return; }
+    const k1 = window.Cifra && Cifra.staff ? await Cifra.staff(pw) : null; /* la contraseña de Staff vigente; la anterior ya no se acepta */
+    if(!k1 || await sha(k1.toLowerCase()) !== PWH){ $('del_e').textContent = 'Contraseña incorrecta.'; return; }
+    /* paso 2: aviso antes de eliminar */
+    DEL_K = k1; d.dataset.paso = '2'; $('del_e').textContent = ''; $('del_pw').closest('label').style.display = 'none'; const nm = esc($('del_n').textContent);
+    $('del_sub').innerHTML = d.dataset.fijo ? `<span class="delw">⚠️ ¿Quieres eliminar <b>${nm}</b>?</span>Se ocultará del panel, de la página de invitados, de Telemarketing y del reporte. Podrás restaurarlo después.`
+      : `<span class="delw">⚠️ ¿Quieres eliminar <b>${nm}</b> definitivamente?</span>Se borrarán sus datos, invitados e itinerarios del servidor. <b>Esta acción no se puede deshacer.</b>`;
+    b.textContent = d.dataset.fijo ? 'Sí, eliminar' : 'Sí, eliminar definitivamente'; return; }
+  const k = DEL_K; if(!k){ d.dataset.paso = ''; return; }
+  b.disabled = true; $('del_e').textContent = 'Eliminando…';
+  try{ const r = await fetch('/eventos.php', {method: 'POST', headers: {'Content-Type': 'application/json', 'X-Key': k}, body: JSON.stringify({slug: d.dataset.slug, borrar: 1, ...(d.dataset.fijo ? {fijo: 1, n: $('del_n').textContent} : {})})}); const j = await r.json().catch(() => ({}));
+    if(!r.ok){ $('del_e').textContent = j.error || 'No se pudo eliminar.'; b.disabled = false; return; }
+    d.close(); b.disabled = false; if(d.dataset.fijo){ let z = LST.find(x => x.slug === d.dataset.slug); if(!z){ z = {slug: d.dataset.slug, padre: d.dataset.slug.split('-')[0], grupo: $('del_n').textContent, fijo: true, estado: 'prep', sedes: []}; LST.push(z); } z.oculto = 1; z.grupo = z.grupo || $('del_n').textContent; } else { LST = LST.filter(z => z.slug !== d.dataset.slug); SRV = SRV.filter(z => z.slug !== d.dataset.slug); } pintar();
+    const n = $('toast'); n.textContent = `«${$('del_n').textContent}» eliminado`; n.classList.add('on'); clearTimeout(n._t); n._t = setTimeout(() => n.classList.remove('on'), 2400);
+  }catch(e){ $('del_e').textContent = 'Sin conexión. Intenta de nuevo.'; b.disabled = false; } };
 const copiar = async (u, t) => { let ok = false; try{ await navigator.clipboard.writeText(u); ok = true; }catch(e){ const x = document.createElement('textarea'); x.value = u; document.body.appendChild(x); x.select(); try{ ok = document.execCommand('copy'); }catch(_){} x.remove(); }
   const n = document.getElementById('toast'); n.textContent = ok ? `Link de ${t} copiado` : 'No se pudo copiar el link'; n.classList.add('on'); clearTimeout(n._t); n._t = setTimeout(() => n.classList.remove('on'), 2200); };
-const panel = async L => { try{ const r = await fetch('/eventos.php', {cache: 'no-store'}); if(r.ok){ const j = await r.json(); SRV = j.eventos || []; (j.eventos || []).forEach(x => { const e = L.find(z => z.slug === x.slug); if(e){ if(x.n){ if(e.padre) e.grupo = x.n; else e.n = x.n; } if(x.sedes && x.sedes.length) e.sedes = x.sedes; if(x.fin) e.fin = x.fin; e.av = x.av; e.ninv = x.inv; e.rev = x.rev; } else L.push({fijo: EVENTOS.some(z => z.slug && z.grupos && String(x.slug).startsWith(z.slug + '-')), n: x.padre ? `${nomPadre(x.padre)} · ${x.n}` : (x.n || x.slug), grupo: x.padre ? x.n : undefined, slug: x.slug, padre: x.padre || undefined, estado: 'prep', sedes: x.sedes && x.sedes.length ? x.sedes : [], fin: x.fin || '', av: x.av, ninv: x.inv, rev: x.rev, h: PWH}); }); } }catch(e){} LST = L; const c = k => L.filter(e => !e.fijo && !(e.padre && (e.av || 0) >= 3 && L.some(z => !z.padre && (z.inv === '/' + e.padre || z.slug === e.padre))) && est(e) === k).length;
-  $('pres').innerHTML = [['todos', 'Todos', c('act') + c('prep')], ['act', 'En curso', c('act')], ['prep', 'En preparación', c('prep')], ['pas', 'Pasados', c('pas')]].map(([k, t, n]) => `<button type="button" role="tab" data-f="${k}" aria-selected="${FIL === k}"><b>${n}</b>${t}</button>`).join('');
+const panel = async L => { if($('del_f') && !$('del_f').onsubmit) $('del_f').onsubmit = eliminarOk; try{ const r = await fetch('/eventos.php', {cache: 'no-store'}); if(r.ok){ const j = await r.json(); SRV = j.eventos || []; (j.eventos || []).forEach(x => { const e = L.find(z => z.slug === x.slug); if(e){ if(x.n){ if(e.padre) e.grupo = x.n; else e.n = x.n; } if(x.sedes && x.sedes.length) e.sedes = x.sedes; if(x.fin) e.fin = x.fin; e.av = x.av; e.ninv = x.inv; e.rev = x.rev; e.oculto = x.oculto; } else L.push({fijo: EVENTOS.some(z => z.slug && z.grupos && String(x.slug).startsWith(z.slug + '-')), n: x.padre ? `${nomPadre(x.padre)} · ${x.n}` : (x.n || x.slug), grupo: x.padre ? x.n : undefined, slug: x.slug, padre: x.padre || undefined, estado: 'prep', sedes: x.sedes && x.sedes.length ? x.sedes : [], fin: x.fin || '', av: x.av, ninv: x.inv, rev: x.rev, oculto: x.oculto, h: PWH}); }); } }catch(e){} LST = L; const c = k => L.filter(e => !e.fijo && !(e.padre && (e.av || 0) >= 3 && L.some(z => !z.padre && (z.inv === '/' + e.padre || z.slug === e.padre))) && est(e) === k).length;
+  $('pres').innerHTML = [['todos', 'Todos', c('act') + c('prep')], ['act', 'En curso', c('act')], ['pas', 'Pasados', c('pas')]].map(([k, t, n]) => `<button type="button" role="tab" data-f="${k}" aria-selected="${FIL === k}"><b>${n}</b>${t}</button>`).join('');
   $('pres').querySelectorAll('[data-f]').forEach(b => b.onclick = () => { FIL = b.dataset.f; $('pres').querySelectorAll('[data-f]').forEach(x => x.setAttribute('aria-selected', x === b)); pintar(); });
   $('pq').oninput = pintar; pintar();
   document.body.classList.add('enpanel'); $('panel').hidden = false; scrollTo(0, 0); };
 const ses = () => { try{ const v = JSON.parse(sessionStorage.getItem('stf') || 'null'); return v && Date.now() - v.t < 36e5 ? v : null; }catch(e){ return null; } };
-const abrir = async pw => { const h = await sha(pw.trim().toLowerCase()), L = EVENTOS.filter(e => e.h === h); if(!L.length) return false; PWH = h;
+const abrir = async pw => { if(window.Cifra && Cifra.staff){ const k = await Cifra.staff(pw); if(k === '') return false; if(k) pw = k; } /* contraseña nueva de Staff -> llave de los datos; la anterior ya no entra */ const h = await sha(pw.trim().toLowerCase()), L = EVENTOS.filter(e => e.h === h); if(!L.length) return false; PWH = h;
   PW = pw; try{ sessionStorage.setItem('stf', JSON.stringify({pw, t: Date.now()})); }catch(e){} panel(L); return true; };
 $('acc_f').onsubmit = async ev => { ev.preventDefault();
   if(!await abrir($('acc_pw').value)){ $('acc_e').textContent = 'Contraseña incorrecta.'; $('acc_pw').select(); return; }
@@ -353,7 +410,7 @@ const CFG = (() => {
     ['alim', 'Alimentos según agenda', 'Desayunos, comidas y cenas del programa'], ['eq', 'Equipaje documentado', 'Una pieza por invitado'],
     ['pern', 'Pernocta por ruta', 'Noche adicional cuando el vuelo lo requiere'], ['local', 'Invitados locales sin vuelo', 'Llegan por su cuenta o con estacionamiento']];
   const SECS = [['gen', 'General'], ['sed', 'Sedes y hotel'], ['inv', 'Invitados']]; const OPEN = new Set();
-  const EST = ['Por mandar info', 'Por confirmar', 'Confirmado', 'Cancelado'];
+  const EST = ['Por mandar info', 'Por confirmar', 'Emitido', 'Local confirmado', 'Terrestre confirmado', 'Cancelado'];
   /* ---- Lectura de Excel en el navegador (el archivo no se sube al servidor) ---- */
   const XE = t => String(t).replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&#(\d+);/g, (m, n) => String.fromCharCode(+n)).replace(/&amp;/g, '&');
   const colN = c => [...c].reduce((a, ch) => a * 26 + ch.charCodeAt(0) - 64, 0) - 1;
@@ -390,7 +447,7 @@ const CFG = (() => {
       if(!D.inv.length) D.inv.push({...vacio().inv[0]}); XLP = null; pinta(); msg(`${a} ${a === 1 ? 'invitado agregado' : 'invitados agregados'}${u ? `, ${u} actualizados` : ''}. Revisa y toca Guardar.`, 'ok'); }; };
   const vacio = () => ({lug: {on: false, n: '', dir: ''}, gen: {n: '', slug: '', cli: '', ini: '', fin: ''}, sed: [{g: '', f: '', h: '', dir: '', ci: '', co: ''}], con: {sel: [], nota: ''}, age: [{f: '', h: '', a: '', l: ''}], inv: [{n: '', r: '', c: '', m: 'vuelo', t: '', e: '', con: [], ag: ''}]});
   let D = null, EV = null, TAB = 'gen', REV = '';
-  const ok = {gen: d => d.gen.n && d.gen.ini && d.gen.fin, sed: d => d.sed.some(x => x.h),
+  const ok = {gen: d => d.gen.n && d.gen.ini && d.gen.fin, sed: d => d.sed.some(x => x.h) || !!d.sedPend,
     inv: d => d.inv.some(x => x.n) || d.sinInv || enTlmk()};
   const av = () => SECS.filter(([k]) => ok[k](D)).length;
   const fmtF = f => { if(!f) return ''; const [y, m, d] = f.split('-').map(Number); return new Date(y, m - 1, d).toLocaleDateString('es-MX', {day: 'numeric', month: 'long'}); };
@@ -406,24 +463,26 @@ const CFG = (() => {
   const padres = () => EVENTOS.filter(z => z.inv && !z.padre).map(z => [z.inv.slice(1), z.n]).concat(LST.filter(z => z.slug && !z.padre && !EVENTOS.some(y => y.slug === z.slug) && !/^Nuevo evento$/.test(z.n)).map(z => [z.slug, z.n]));
   const tipoSel = g => `<div class="tsel" role="radiogroup" aria-label="Tipo de evento">
       <label class="${g.tipo !== 'grp' ? 'on' : ''}"><input type="radio" name="cfg_tipo" data-tipo="ind"${g.tipo !== 'grp' ? ' checked' : ''}><span><b>Evento independiente</b><small>Otra empresa o cliente: tiene su propia información, invitados, link y reporte.</small></span></label>
-      <label class="${g.tipo === 'grp' ? 'on' : ''}"><input type="radio" name="cfg_tipo" data-tipo="grp"${g.tipo === 'grp' ? ' checked' : ''}><span><b>Grupo de un evento existente</b><small>Misma empresa y mismo evento: se agrega dentro de él, en el mismo link y reporte.</small></span></label></div>`;
+      <label class="${g.tipo === 'grp' ? 'on' : ''}"><input type="radio" name="cfg_tipo" data-tipo="grp"${g.tipo === 'grp' ? ' checked' : ''}><span><b>Evento paralelo de un evento existente</b><small>Misma empresa y mismo evento (ej. Promotores, Agentes, WSG): se agrega dentro de él, en el mismo link y reporte.</small></span></label></div>`;
+  const paral = p => { if(!p) return []; const P = LST.find(z => !z.padre && (z.slug === p || z.inv === '/' + p)) || EVENTOS.find(z => z.inv === '/' + p) || {}, GG = P.grupos || [];
+    return GG.map(G => G.g).concat(LST.filter(z => z.padre && (z.padre === p || '/' + z.padre === P.inv) && !z.fijo && z.n && !/^Nuevo evento$/.test(z.n) && !GG.some(G => z.slug === `${P.slug}-${gKey(G.g)}`)).map(z => String(z.n).replace(new RegExp('^' + String(P.n || '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ' · '), ''))); };
+  const parHint = (p, cur) => { const N = paral(p); return N.length ? `<p class="hint parh">Eventos paralelos en <b>${esc(nomPadre(p))}</b>: ${N.map(n => `<span class="pch${cur && (n === cur || cur.endsWith(' · ' + n)) ? ' on' : ''}">${esc(n)}</span>`).join('')}</p>` : ''; };
+  const lin2 = g => `<label class="lb"><span class="lc">Cliente</span><span class="sc">Cliente</span>${inp('gen.cli', g.cli, 'Ej. MetLife')}</label><span></span>`;
+  const fch2 = g => `<div class="fg g4 gf"><label><span class="lc">Fecha de inicio</span><span class="sc">Inicio</span>${inp('gen.ini', g.ini, '', 'date')}</label><label><span class="lc">Fecha final</span><span class="sc">Final</span>${inp('gen.fin', g.fin, '', 'date')}</label></div>`;
   const inp = (path, v, ph, type) => `<input data-p="${path}" value="${esc(v || '')}" placeholder="${esc(ph || '')}"${type ? ` type="${type}"` : ''}>`;
   const filas = (k, cols, tpl) => `<div class="rws">${D[k].map((x, i) => `<div class="rw" style="grid-template-columns:${cols} 34px">${tpl(x, i)}<button type="button" class="del" data-del="${k}.${i}" aria-label="Quitar">×</button></div>`).join('')}</div>`;
   const pinta = () => { nav(); const c = $('cfg_c'), g = D.gen;
-    if(TAB === 'gen' && EV.padre){ const P = EVENTOS.find(x => x.inv === '/' + EV.padre) || {}; c.innerHTML = `<div class="sec"><h3>Datos del grupo</h3><p class="hint">Este grupo forma parte de <b>${esc(P.n || nomPadre(EV.padre))}</b> y se publicará en el mismo link${(P.sedes || []).filter(x => x[0] !== EV.grupo).length ? `, junto a ${esc((P.sedes || []).map(x => x[0]).filter(x => x !== EV.grupo).join(' y '))}` : ''}.</p><div class="fg g4">
-      <label>Evento<input value="${esc(P.n || nomPadre(EV.padre))}" disabled></label>
-      <label class="w2"><span class="lc">Nombre del grupo</span><span class="sc">Grupo</span>${inp('gen.n', g.n, 'Ej. KO WSG')}</label>
-      <label><span class="lc">Fecha de inicio</span><span class="sc">Inicio</span>${inp('gen.ini', g.ini, '', 'date')}</label><label><span class="lc">Fecha final</span><span class="sc">Final</span>${inp('gen.fin', g.fin, '', 'date')}</label></div>
-      ${EV.fijo ? '' : '<p class="hint" style="margin:10px 0 0">Cuando se active, aparecerá como una tarjeta más del evento y como pestaña en Telemarketing, Claves y el reporte del cliente.</p>'}</div>`; }
+    if(TAB === 'gen' && EV.padre){ const P = EVENTOS.find(x => x.inv === '/' + EV.padre) || {}; c.innerHTML = `<div class="sec"><h3>Datos generales</h3><p class="hint">Este evento paralelo forma parte de <b>${esc(P.n || nomPadre(EV.padre))}</b> y se publicará en el mismo link${(P.sedes || []).filter(x => x[0] !== EV.grupo).length ? `, junto a ${esc((P.sedes || []).map(x => x[0]).filter(x => x !== EV.grupo).join(' y '))}` : ''}.</p><div class="fg g4">
+      <label><span class="lc">Evento</span><span class="sc">Evento</span><input value="${esc(P.n || nomPadre(EV.padre))}" disabled></label>
+      <label><span class="lc">Evento paralelo</span><span class="sc">Evento paralelo</span>${inp('gen.n', g.n, 'Ej. KO WSG')}</label>${lin2(g)}</div>${fch2(g)}${parHint(EV.padre, g.n)}
+      ${EV.fijo ? '' : '<p class="hint" style="margin:10px 0 0">Cuando se active, aparecerá como un evento paralelo más y como pestaña en Telemarketing, Claves y el reporte del cliente.</p>'}</div>`; }
     else if(TAB === 'gen' && EV.nuevo && g.tipo === 'grp'){ const PS = padres(); c.innerHTML = `<div class="sec"><h3>Datos generales</h3>${tipoSel(g)}<div class="fg g4">
-      <label class="w2">Evento al que pertenece<select data-p="gen.padre"><option value="">Elige el evento…</option>${PS.map(([v, t]) => `<option value="${esc(v)}"${g.padre === v ? ' selected' : ''}>${esc(t)}</option>`).join('')}</select></label>
-      <label class="w2"><span class="lc">Nombre del grupo</span><span class="sc">Grupo</span>${inp('gen.n', g.n, 'Ej. KO WSG')}</label>
-      <label><span class="lc">Fecha de inicio</span><span class="sc">Inicio</span>${inp('gen.ini', g.ini, '', 'date')}</label><label><span class="lc">Fecha final</span><span class="sc">Final</span>${inp('gen.fin', g.fin, '', 'date')}</label></div>
-      <p class="hint" style="margin:10px 0 0">Comparte el link, el cliente y el reporte del evento elegido; aparecerá como un grupo más dentro de él.</p></div>`; }
+      <label><span class="lc">Evento</span><span class="sc">Evento</span><select data-p="gen.padre"><option value="">Elige el evento…</option>${PS.map(([v, t]) => `<option value="${esc(v)}"${g.padre === v ? ' selected' : ''}>${esc(t)}</option>`).join('')}</select></label>
+      <label><span class="lc">Evento paralelo</span><span class="sc">Evento paralelo</span>${inp('gen.n', g.n, 'Ej. KO WSG')}</label>${lin2(g)}</div>${fch2(g)}${parHint(g.padre, g.n)}
+      <p class="hint" style="margin:10px 0 0">Comparte el link, el cliente y el reporte del evento elegido; aparecerá como un evento paralelo más dentro de él.</p></div>`; }
     else if(TAB === 'gen') c.innerHTML = `<div class="sec"><h3>Datos generales</h3>${EV.nuevo ? tipoSel(g) : ''}<p class="hint">Nombre con el que aparecerá el evento en el panel. El link para invitados y para el cliente lo asigna el administrador al publicarlo.</p><div class="fg g4">
-      <label class="w2">Nombre del evento${inp('gen.n', g.n, 'Ej. Convención Comercial 2027')}</label>
-      <label>Cliente${inp('gen.cli', g.cli, 'Nombre del cliente')}</label>
-      <label><span class="lc">Fecha de inicio</span><span class="sc">Inicio</span>${inp('gen.ini', g.ini, '', 'date')}</label><label><span class="lc">Fecha final</span><span class="sc">Final</span>${inp('gen.fin', g.fin, '', 'date')}</label></div>
+      <label><span class="lc">Evento</span><span class="sc">Evento</span>${inp('gen.n', g.n, 'Ej. Convención 2027')}</label>
+      <label><span class="lc">Evento paralelo</span><span class="sc">Evento paralelo</span>${inp('gen.par', g.par != null ? g.par : paral(EV.slug).join(' · '), 'Ninguno (opcional)')}</label>${lin2(g)}</div>${fch2(g)}${EV.nuevo ? '' : parHint(EV.slug)}
       <p class="hint" style="margin:10px 0 0">El evento pasará solo a <b>Pasados</b> al día siguiente de la fecha final.</p></div>`;
     else if(TAB === 'sed' && EV.solo != null && D.sed[EV.solo]){ const i = EV.solo, x = D.sed[i]; /* solo el grupo que se abrió; los demás no se muestran */
       c.innerHTML = `<div class="sec"><h3>${esc(x.g || 'Sede')}</h3><p class="hint">Fechas, hotel y dirección de este grupo.</p>
@@ -433,9 +492,11 @@ const CFG = (() => {
       ${D.sed.some(x => x.g) ? filas('sed', '.8fr 1fr 1.2fr 1.4fr', (x, i) => `${inp(`sed.${i}.g`, x.g, 'Grupo')}${inp(`sed.${i}.f`, x.f, 'Fechas (ej. 18 y 19 de enero)')}${inp(`sed.${i}.h`, x.h, 'Hotel')}${inp(`sed.${i}.dir`, x.dir, 'Dirección del hotel')}`)
         : filas('sed', '1fr 1.6fr', (x, i) => `${inp(`sed.${i}.h`, x.h, 'Hotel')}${inp(`sed.${i}.dir`, x.dir, 'Dirección del hotel')}`)}
       <button type="button" class="add" data-add="sed">＋ Agregar hotel</button>
+      <label class="lugck pend"><input type="checkbox" id="cfg_pend"${D.sedPend ? ' checked' : ''}><span><b>Sede y/o hotel pendiente</b> · aún no se tiene; se puede guardar el evento y capturarlo después</span></label>
+      ${D.sedPend ? '<p class="pav">El evento aparecerá con <b>"Sede y hotel por confirmar"</b> en el Panel, en la página de invitados y en Telemarketing hasta que lo captures.</p>' : ''}
       <label class="lugck"><input type="checkbox" id="cfg_lug"${L.on ? ' checked' : ''}><span><b>El evento es en otro lugar</b> (sede independiente del hotel)</span></label>
       ${L.on ? `<div class="rws"><div class="rw" style="grid-template-columns:1fr 1.6fr">${inp('lug.n', L.n, 'Lugar del evento (ej. Centro de convenciones)')}${inp('lug.dir', L.dir, 'Dirección del lugar')}</div></div>` : ''}</div>`;
-      $('cfg_lug').onchange = e => { D.lug.on = e.target.checked; pinta(); }; }
+      $('cfg_lug').onchange = e => { D.lug.on = e.target.checked; pinta(); }; $('cfg_pend').onchange = e => { D.sedPend = e.target.checked; pinta(); }; }
     else if(TAB === 'con') c.innerHTML = `<div class="sec"><h3>Qué se considera</h3><p class="hint">Lo que cubre el evento; se usará en invitaciones, confirmaciones y reporte.</p>
       <div class="chk">${CONS.map(([k, t, d]) => `<label><input type="checkbox" data-c="${k}"${D.con.sel.includes(k) ? ' checked' : ''}><span>${t}<small>${d}</small></span></label>`).join('')}</div>
       <div class="fg" style="margin-top:12px"><label class="w2">Notas o políticas del cliente<textarea data-p="con.nota" rows="3" placeholder="Ej. La habitación sencilla tiene un costo de $2,230 por noche.">${esc(D.con.nota)}</textarea></label></div></div>`;
@@ -455,7 +516,7 @@ const CFG = (() => {
           <button type="button" class="btn sm det-b${nd ? ' p' : ''}" data-det="${i}" aria-expanded="${op}">Detalle${nd ? ` (${nd})` : ''}</button><button type="button" class="del" data-del="inv.${i}" aria-label="Quitar">×</button>
           ${op ? `<div class="det">
             <div class="dt">Datos de telemarketing de ${esc(x.n || 'este invitado')}</div><div class="fg">
-              <label>Estatus<select data-p="inv.${i}.st">${EST.map(v => `<option${(x.st || 'Por mandar info') === v ? ' selected' : ''}>${v}</option>`).join('')}</select></label>
+              <label>Estatus<select data-p="inv.${i}.st">${EST.map(v => `<option${((x.st === 'Confirmado' ? (x.m === 'local' ? 'Local confirmado' : x.m === 'vuelo' ? 'Emitido' : 'Terrestre confirmado') : x.st) || 'Por mandar info') === v ? ' selected' : ''}>${v}</option>`).join('')}</select></label>
               <label>Promotoría${inp(`inv.${i}.pro`, x.pro, 'Promotoría')}</label><label>Medio de contacto${inp(`inv.${i}.med`, x.med, 'WhatsApp, correo…')}</label>
               <label>Fecha de nacimiento${inp(`inv.${i}.fn`, x.fn, '', 'date')}</label><label>Tipo de traslado${inp(`inv.${i}.tt`, x.tt, 'Ej. Aeropuerto – hotel')}</label><label>Estacionamiento<select data-p="inv.${i}.est">${['', 'SI', 'NO'].map(v => `<option value="${v}"${(x.est || '') === v ? ' selected' : ''}>${v || '—'}</option>`).join('')}</select></label>
               <label class="w2">Comentarios${inp(`inv.${i}.com`, x.com, 'Comentarios del telemarketing')}</label></div>
@@ -472,7 +533,7 @@ const CFG = (() => {
         <p class="hint" style="margin:8px 0 0">El link para invitados y para el cliente lo asigna el administrador al publicar el evento.</p></div>
 `+PVREST(); }
     c.querySelectorAll('[data-tipo]').forEach(el => el.onchange = () => { D.gen.tipo = el.dataset.tipo; pinta(); });
-    c.querySelectorAll('[data-p]').forEach(el => el.oninput = el.onchange = () => { const p = el.dataset.p.split('.'); let o = D; while(p.length > 1) o = o[p.shift()]; o[p[0]] = el.value; if(el.dataset.p === 'gen.slug') el.value = o[p[0]] = el.value.replace(/[^A-Za-z0-9-]/g, ''); nav(); });
+    c.querySelectorAll('[data-p]').forEach(el => el.oninput = el.onchange = () => { const p = el.dataset.p.split('.'); let o = D; while(p.length > 1) o = o[p.shift()]; o[p[0]] = el.value; if(el.dataset.p === 'gen.slug') el.value = o[p[0]] = el.value.replace(/[^A-Za-z0-9-]/g, ''); if(el.dataset.p === 'gen.padre') return pinta(); nav(); });
     c.querySelectorAll('[data-sintipo]').forEach(b => b.onclick = () => { delete EV.padre; pinta(); });
     c.querySelectorAll('[name=tipo]').forEach(r => r.onchange = () => { if(r.value === 'grupo'){ const P = EVENTOS.find(x => x.inv && est(x) === 'act'); if(P){ EV.padre = P.inv.slice(1); D.gen.slug = ''; } } else delete EV.padre; pinta(); });
     const xf = $('cfg_xl'); if(xf) xf.onchange = async () => { const f = xf.files[0]; xf.value = ''; if(!f) return; msg('Leyendo Excel…');
@@ -488,23 +549,23 @@ const CFG = (() => {
       D.inv = D.inv.filter(x => x.n).concat(L.map(n => ({...vacio().inv[0], n}))); pinta(); msg(`${L.length} nombres agregados.`, 'ok'); }; };
   const avisoP = t => { let a = $('p_av'); if(!a){ $('pq').insertAdjacentHTML('afterend', '<div id="p_av" class="pav" role="status"></div>'); a = $('p_av'); } a.textContent = '✓ ' + t; a.hidden = false; clearTimeout(avisoP.t); avisoP.t = setTimeout(() => a.hidden = true, 6000); };
   const cerrar = () => { $('cfg').hidden = true; document.body.style.overflow = ''; };
-  const guardar = async () => { const g = D.gen; if(EV.nuevo && g.tipo === 'grp' && !g.padre){ TAB = 'gen'; pinta(); msg('Elige el evento al que pertenece el grupo.', 'bad'); return; }
-    if(!g.n){ TAB = 'gen'; pinta(); msg(g.tipo === 'grp' ? 'Falta el nombre del grupo.' : 'Falta el nombre del evento.', 'bad'); return; }
+  const guardar = async () => { const g = D.gen; if(EV.nuevo && g.tipo === 'grp' && !g.padre){ TAB = 'gen'; pinta(); msg('Elige el evento al que pertenece el evento paralelo.', 'bad'); return; }
+    if(!g.n){ TAB = 'gen'; pinta(); msg(g.tipo === 'grp' ? 'Falta el nombre del evento paralelo.' : 'Falta el nombre del evento.', 'bad'); return; }
     if(EV.nuevo && g.tipo === 'grp') EV.padre = g.padre; /* mismo evento: queda como grupo dentro de él */
     if(EV.nuevo){ const base = g.n.normalize('NFD').replace(/[^A-Za-z0-9]/g, '').slice(0, 32) || 'evento'; /* identificador interno; el link público lo asigna el administrador */
       const usados = LST.map(x => (x.slug || '').toLowerCase()).concat(EVENTOS.map(x => (x.inv || '').slice(1).toLowerCase()), ['staff', 'reporte', 'telemarketing', 'privacidad', 'terminos', 'datos', 'eventos', 'index', 'plataforma']);
       let sl = 'ev-' + base, n = 2; while(usados.includes(sl.toLowerCase())) sl = `ev-${base}${n++}`; EV.slug = sl; }
     msg('Guardando…'); try{
       const fch = fRango(g.ini, g.fin), lug = D.lug && D.lug.on && D.lug.n ? ` · Evento en ${D.lug.n}` : '';
-      const enc = await Cifra.cifrar(D, PW), sedes = D.sed.filter(x => x.h).map(x => [x.g || (EV.padre ? g.n : 'Hotel'), [x.f || fch, x.h + lug].filter(Boolean).join(' · ')]);
+      const enc = await Cifra.cifrar(D, PW), sedes0 = D.sed.filter(x => x.h).map(x => [x.g || (EV.padre ? g.n : (String(g.par || '').trim() || 'Hotel')), [x.f || fch, x.h + lug].filter(Boolean).join(' · ')]), sedes = sedes0.length || !D.sedPend ? sedes0 : [[EV.padre ? g.n : (String(g.par || '').trim() || 'Sede'), [fch, 'Sede y hotel por confirmar'].filter(Boolean).join(' · ')]];
       const r = await fetch('/eventos.php', {method: 'POST', headers: {'Content-Type': 'application/json', 'X-Key': PW, ...(REV !== '' ? {'X-Base-Rev': String(REV)} : {})},
-        body: JSON.stringify({slug: EV.slug || g.slug, enc, res: {n: g.n, fin: g.fin, sedes, av: av(), inv: D.inv.filter(x => x.n).length, padre: EV.padre || ''}})});
+        body: JSON.stringify({slug: EV.slug || g.slug, enc, ...(av() >= 3 && window.EvPub && (!EV.padre || !EVENTOS.some(z => z.slug === EV.padre || z.inv === '/' + EV.padre)) ? {pub: (msg('Publicando itinerarios…'), EV.padre ? await EvPub.armar(D, EV.padre, EV.slug || g.slug) : await EvPub.armar(D, EV.slug || g.slug))} : {}), res: {n: g.n, fin: g.fin, sedes, av: av(), inv: D.inv.filter(x => x.n).length, padre: EV.padre || ''}})});
       const j = await r.json().catch(() => ({})); if(!r.ok) throw new Error(j.error || 'No se pudo guardar');
       REV = j.rev; if(EV.padre) EV.grupo = g.n || EV.grupo; else EV.n = g.n || EV.n; if(sedes.length) EV.sedes = sedes; if(g.fin) EV.fin = g.fin; EV.av = av(); EV.ninv = D.inv.filter(x => x.n).length; EV.rev = j.rev; if(EV.nuevo){ EV.nuevo = false; if(EV.padre){ EV.grupo = g.n; EV.n = `${nomPadre(EV.padre)} · ${g.n}`; } $('cfg_t').textContent = EV.n; if(!LST.includes(EV)) LST.push(EV); panel(LST); }
       if(EV.fijo && !LST.includes(EV)) LST.push(EV); /* grupo fijo: su línea dentro del evento se actualiza */
       msg(`Guardado. ${av()} de 3 apartados completos.`, 'ok'); pintar();
-      if(av() >= 3 || EV.datos){ cerrar(); avisoP(EV.padre ? `${g.n} se guardó y quedó dentro de ${nomPadre(EV.padre)}.` : `${EV.n} se guardó.`); } }catch(e){ msg(e.message, 'bad'); } };
-  const abrir = async (e, tab, gi) => { if(!e) return; EV = e; e.datos = est(e) === 'act'; e.solo = gi != null && gi !== '' ? +gi : null; OPEN.clear(); XLP = null; TAB = tab || 'gen'; REV = ''; D = vacio(); D.gen.n = e.nuevo ? '' : (e.grupo || e.n); D.gen.slug = e.padre ? '' : (e.slug || ''); msg('');
+      if(av() >= 3 || EV.datos){ cerrar(); avisoP(EV.padre ? `${g.n} se guardó como evento paralelo de ${nomPadre(EV.padre)}.` : av() >= 3 ? `${EV.n} se guardó y ya tiene Telemarketing, Itinerarios y Reporte.` : `${EV.n} se guardó.`); } }catch(e){ msg(e.message, 'bad'); } };
+  const abrir = async (e, tab, gi) => { if(!e) return; EV = e; e.datos = est(e) === 'act' && !listo(e); e.solo = gi != null && gi !== '' ? +gi : null; OPEN.clear(); XLP = null; TAB = tab || 'gen'; REV = ''; D = vacio(); D.gen.n = e.nuevo ? '' : (e.grupo || e.n); D.gen.slug = e.padre ? '' : (e.slug || ''); msg('');
     $('cfg_t').textContent = e.nuevo ? 'Nuevo evento' : e.n; $('cfg').hidden = false; document.body.style.overflow = 'hidden';
     if(e.slug){ try{ const r = await fetch('/eventos.php?e=' + encodeURIComponent(e.slug), {cache: 'no-store'}); if(r.ok){ const j = await r.json(); if(j.enc){ const x = await Cifra.descifrar(j.enc, PW); D = {...vacio(), ...x}; REV = j.rev; } } }catch(err){ msg('No se pudo leer lo guardado antes; puedes capturar de nuevo.', 'bad'); } }
     if(!REV && e.base){ /* grupo fijo (Promotores / Agentes): precarga sus datos */ D.gen.n = e.base.g; D.gen.ini = e.base.ini; D.gen.fin = e.base.fin; D.sed = [{h: e.base.h, dir: e.base.dir}]; }
@@ -512,11 +573,11 @@ const CFG = (() => {
       if(e.ini && !D.gen.ini) D.gen.ini = e.ini; if(e.fin && !D.gen.fin) D.gen.fin = e.fin;
       const S = (e.sedes || []).map(([a, b]) => { const p = String(b || '').split(' · '); return p.length > 1 ? {g: a, f: p[0], h: p.slice(1).join(' · '), dir: '', ci: '', co: ''} : null; }).filter(Boolean);
       if(S.length) D.sed = S; }
-    if(e.datos) $('cfg_t').textContent = e.n + (e.solo != null && e.sedes[e.solo] ? ' · ' + e.sedes[e.solo][0] : ' · Datos'); $('cfg_e').textContent = e.datos ? 'Evento en curso · fechas y sedes' : e.fijo ? 'Grupo del evento en curso' : 'Evento en preparación';
+    if(e.datos) $('cfg_t').textContent = e.n + (e.solo != null && e.sedes[e.solo] ? ' · ' + e.sedes[e.solo][0] : ' · Datos'); $('cfg_e').textContent = e.datos ? 'Evento en curso · fechas y sedes' : e.fijo ? 'Evento paralelo del evento en curso' : listo(e) || (e.padre && (e.av || 0) >= 3) ? 'Evento en curso' : 'Evento en preparación';
     pinta(); };
   /* Continuar → Sedes y hotel → Invitados; en Invitados el botón ya es Guardar (genera el evento) */
   const siguiente = () => { const S = PAS(), i = S.findIndex(([k]) => k === TAB), g = D.gen;
-    if(TAB === 'gen'){ if(EV.nuevo && g.tipo === 'grp' && !g.padre){ msg('Elige el evento al que pertenece el grupo.', 'bad'); return; } if(!g.n){ msg(g.tipo === 'grp' || EV.padre ? 'Falta el nombre del grupo.' : 'Falta el nombre del evento.', 'bad'); return; } }
+    if(TAB === 'gen'){ if(EV.nuevo && g.tipo === 'grp' && !g.padre){ msg('Elige el evento al que pertenece el evento paralelo.', 'bad'); return; } if(!g.n){ msg(g.tipo === 'grp' || EV.padre ? 'Falta el nombre del evento paralelo.' : 'Falta el nombre del evento.', 'bad'); return; } }
     msg(''); TAB = S[Math.min(i + 1, S.length - 1)][0]; pinta(); $('cfg_c').scrollTop = 0; };
   $('cfg_x').onclick = cerrar; $('cfg_ok').onclick = () => TAB === ULT() ? guardar() : siguiente(); 
   $('cfg').addEventListener('keydown', ev => { if(ev.key === 'Escape') cerrar(); });
