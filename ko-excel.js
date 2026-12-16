@@ -53,7 +53,7 @@ function hora(v){
   let min;
   if(v instanceof Date) min = v.getUTCHours() * 60 + v.getUTCMinutes() + (v.getUTCSeconds() >= 30 ? 1 : 0);
   else if(typeof v === 'number') min = Math.round((v % 1) * 1440) % 1440;
-  else { const k = String(v).match(/(\d{1,2}):(\d{2})/); if(!k) return ''; min = +k[1] * 60 + +k[2]; }
+  else { const t = String(v).trim(), k = t.match(/(\d{1,2})\s*[:.h]\s*(\d{2})/) || t.match(/^(\d{1,2})(\d{2})$/); if(!k || +k[1] > 23 || +k[2] > 59) return ''; min = +k[1] * 60 + +k[2]; }
   min = (min + 1440) % 1440; return `${p2(Math.floor(min / 60))}:${p2(min % 60)}`;
 }
 const txt = v => { v = val(v); if(v instanceof Date) return isNaN(v) ? '' : v.toISOString().slice(0, 10); return vacio(v) ? '' : String(v).replace(/\s+/g, ' ').trim(); };
@@ -100,6 +100,18 @@ function plantilla(hs){
         aer: loc || ter ? '' : 'POR DEFINIR', trt: ter ? 'SI REQUIERO' : '', rg: g(cz), cdr: '', eq: '', legs: {}, fixes: [], cl: '', ci: '', cr: '', tarifa: 0, iva: 0, otros: 0, total: 0}); }
     if(filas.length) return filas; throw new Error('El Excel de invitados no tiene nombres debajo del encabezado.'); }
   return null; }
+/* Fechas de nacimiento de la hoja de registro (NOMBRE(S) + APELLIDOS + FECHA DE NACIMIENTO): nombre canónico -> 'AAAA-MM-DD' */
+function nacimientos(hs){ const M = {};
+  for(const w of hs){ for(let r = 1; r <= Math.min(w.maxR, 10); r++){ const row = w.rows[r] || [], h = row.map(v => N(txt(v)));
+      const cf = h.findIndex(v => /^FECHA DE NACIMIENTO/.test(v)); if(cf < 0) continue;
+      const cn = h.findIndex(v => /^NOMBRE( ?\(S\))?$/.test(v)), cp = h.findIndex(v => /^APELLIDO PATERNO/.test(v)), cm = h.findIndex(v => /^APELLIDO MATERNO/.test(v)), cc = h.findIndex(v => /^NOMBRE COMPLETO/.test(v));
+      for(let i = r + 1; i <= w.maxR; i++){ const q = w.rows[i] || [], v = val(q[cf]); if(vacio(v)) continue;
+        let f = null; if(v instanceof Date || typeof v === 'number') f = fecha(v); else { const t = String(v).trim(), k = t.match(/^(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{4})/); f = k ? {f: `${k[3]}-${p2(+k[2])}-${p2(+k[1])}`} : fecha(t); }
+        if(!f || !/^(19|20)\d\d-/.test(f.f) || f.f.slice(0, 4) >= '2015') continue;
+        const nm = cn >= 0 ? [q[cn], q[cp], q[cm]].map(txt).join(' ') : txt(q[cc]).replace(/,/g, ' ');
+        if(N(nm).trim()) M[canonN(nm)] = f.f; }
+      break; } }
+  return M; }
 async function leerExcel(buf){
   const hs = (await hojas(buf)).sort((a, b) => (/concentrado/i.test(b.name) ? 1 : 0) - (/concentrado/i.test(a.name) ? 1 : 0));
   let ws = null, H = -1;
@@ -135,6 +147,7 @@ async function leerExcel(buf){
       tarifa: num(g(C.tar)), iva: num(g(C.iva)), otros: num(g(C.otr)), total: num(g(C.tot))});
   }
   if(!filas.length) throw new Error('El Excel no tiene invitados debajo del encabezado.');
+  const FN = nacimientos(hs); filas.forEach(e => { const f = FN[canonN(e.n)]; if(f) e.fn = f; });
   return filas;
 }
 
@@ -161,6 +174,7 @@ function comparar(xl, tel, rep, kox, evForzado){
   const E = kox[ev], cambios = [], avisos = [], nuevos = [], coms = []; let fix26 = 0;
   for(const e of xl){
     let x = byN.get(e.nk), y = repN.get(e.nk); const ch = [], nombre = tcase(e.n);
+    if(x && e.fn && x.fn !== e.fn){ ch.push(`Fecha de nacimiento: ${e.fn.split('-').reverse().join('/')}`); x.fn = e.fn; }
     /* columna "Asiste a KO Agentes" / "Asiste KO Promotores-Agentes": SÍ = va a los dos eventos (una sola carta con los dos hoteles) */
     const amb = /^S[IÍ]\b/.test(N(e.amb || '')), otro = ['promotores', 'agentes'].find(k => k !== ev && kox[k]); /* la columna "Asiste a ambos" es entre Promotores y Agentes */
     if(amb && x && !(x.ev || []).includes(ev)){ x.ev = (x.ev || []).concat(ev); if(y) y.ev = (y.ev || []).concat(ev); ch.push(`Asiste también a ${EVN[ev] || ev}`); }
@@ -257,7 +271,7 @@ async function armar(d, T, R, pw){
   const Cf = root.Cifra || require('./cifra.js'), k = T._k || {};
   if(!k.tel || !k.rep) throw new Error('Falta la configuración de cifrado. Pide a soporte que vuelva a publicar una vez desde su lado.');
   const pub = {};
-  for(const r of T.filas){ const c = canonN(r.n), id = await Cf.idDe(c); if(pub[id]) throw new Error('Nombre repetido: ' + r.n); pub[id] = await Cf.cifrar(r, c, 30000); }
+  for(const r of T.filas){ const c = canonN(r.n), id = await Cf.idDe(c); if(pub[id]) throw new Error('Nombre repetido: ' + r.n); const rp = Object.assign({}, r); delete rp.fn; pub[id] = await Cf.cifrar(rp, c, 30000); }
   const telPub = Object.assign({}, T); delete telPub._k;
   const n = new Date(Date.now() - 6 * 3600e3).toISOString();
   const out = Object.assign({}, d, {pub, tel: await Cf.cifrar(telPub, k.tel), rep: await Cf.cifrar(R, k.tel), repc: await Cf.cifrar(R, k.rep),
@@ -270,7 +284,7 @@ async function armar(d, T, R, pw){
 }
 
 /* ================= Segmentos desde GDS (Sabre / Amadeus) ================= */
-const AIRC = {AM: 'AEROMEXICO', Y4: 'VOLARIS', VB: 'VIVA AEROBUS', UA: 'UNITED', AA: 'AMERICAN', DL: 'DELTA', CM: 'COPA', AV: 'AVIANCA', IB: 'IBERIA'};
+const AIRC = {AM: 'AEROMEXICO', Y4: 'VOLARIS', VB: 'VIVA AEROBUS', MX: 'MEXICANA', GV: 'MAGNICHARTERS', YQ: 'TAR', A7: 'CALAFIA', ZV: 'AERUS', UA: 'UNITED', AA: 'AMERICAN AIRLINES', DL: 'DELTA', AS: 'ALASKA', WN: 'SOUTHWEST', B6: 'JETBLUE', NK: 'SPIRIT', F9: 'FRONTIER', AC: 'AIR CANADA', WS: 'WESTJET', CM: 'COPA', AV: 'AVIANCA', LA: 'LATAM', IB: 'IBERIA', UX: 'AIR EUROPA', AF: 'AIR FRANCE', KL: 'KLM', LH: 'LUFTHANSA', BA: 'BRITISH AIRWAYS', TK: 'TURKISH AIRLINES'};
 const MESG = {JAN: 1, FEB: 2, MAR: 3, APR: 4, MAY: 5, JUN: 6, JUL: 7, AUG: 8, SEP: 9, OCT: 10, NOV: 11, DEC: 12};
 const hGds = t => { const m = String(t).match(/^(\d{1,2}?)(\d{2})([APN])?$/); if(!m) return ''; let h = +m[1] || 0; const mi = +m[2], ap = m[3];
   if(ap === 'P' && h < 12) h += 12; if(ap === 'A' && h === 12) h = 0; if(ap === 'N') h = 12; return h > 23 || mi > 59 ? '' : `${p2(h)}:${p2(mi)}`; };
@@ -369,7 +383,10 @@ async function publicar(){
 }
 
 /* ================= Editar invitado (manual) ================= */
-const AER = [['AEROMEXICO', 'Aeroméxico'], ['VOLARIS', 'Volaris'], ['VIVA AEROBUS', 'Viva Aerobus'], ['OTRA', 'Otra…']];
+/* Aerolíneas comerciales (nacionales e internacionales) + "Otra" para escribirla a mano. Sin aerolínea preseleccionada. */
+const AER_G = [['Nacionales', [['AEROMEXICO', 'Aeroméxico'], ['VOLARIS', 'Volaris'], ['VIVA AEROBUS', 'Viva Aerobus'], ['MEXICANA', 'Mexicana de Aviación'], ['MAGNICHARTERS', 'Magnicharters'], ['TAR', 'TAR Aerolíneas'], ['CALAFIA', 'Calafia Airlines'], ['AERUS', 'Aerus']]],
+  ['Internacionales', [['AMERICAN AIRLINES', 'American Airlines'], ['UNITED', 'United Airlines'], ['DELTA', 'Delta Air Lines'], ['ALASKA', 'Alaska Airlines'], ['SOUTHWEST', 'Southwest'], ['JETBLUE', 'JetBlue'], ['SPIRIT', 'Spirit'], ['FRONTIER', 'Frontier'], ['AIR CANADA', 'Air Canada'], ['WESTJET', 'WestJet'], ['COPA', 'Copa Airlines'], ['AVIANCA', 'Avianca'], ['LATAM', 'LATAM'], ['IBERIA', 'Iberia'], ['AIR EUROPA', 'Air Europa'], ['AIR FRANCE', 'Air France'], ['KLM', 'KLM'], ['LUFTHANSA', 'Lufthansa'], ['BRITISH AIRWAYS', 'British Airways'], ['TURKISH AIRLINES', 'Turkish Airlines']]]];
+const AER = AER_G.flatMap(g => g[1]).concat([['OTRA', 'Otra (escribir a mano)']]);
 const STS = () => { try{ /* global REP_ST */ return REP_ST.map(x => x[0]); }catch(e){ return ['PENDIENTE POR MANDAR LA INFORMACIÓN', 'PENDIENTE CONFIRMAR PARTICIPANTE O INVITADO', 'INDIVIDUAL EMITIDO OK', 'LOCAL CONFIRMADO', 'TERRESTRE CONFIRMADO', 'CANCELADO']; } };
 const TIPOS = [['vuelo', '✈️ Con vuelo'], ['vueter', '✈️🚐 Vuelo + traslado terrestre'], ['terrestre', '🚐 Traslado terrestre'], ['local', '📍 Local (vive en la ciudad)'], ['cuenta', '🚗 Llega por su cuenta (con hospedaje)']];
 let ED = null;
@@ -382,6 +399,7 @@ function cssEd(){ css(); if(document.getElementById('kxe-css')) return; const s 
 #kxl .seg .tp{display:flex;gap:10px;align-items:center;font-size:14px;padding-bottom:8px}#kxl .seg .del{background:#E5484D;border:0;color:#fff;padding:0;width:42px;height:40px;display:flex;align-items:center;justify-content:center;border-radius:9px}
 #kxl .chips{display:flex;gap:8px;flex-wrap:wrap}#kxl .chips label{border:1.5px solid #D9E3DC;border-radius:999px;padding:7px 12px;cursor:pointer;font-size:14px;display:flex;gap:6px;align-items:center}#kxl .chips input{margin:0}
 #kxl .chips label:has(input:checked){border-color:#0F5A2E;background:#E8F2EB;font-weight:600}
+#kxl .kxac{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0 0}#kxl .kxab{display:flex;flex-direction:column;align-items:center;gap:5px;padding:10px 6px;border:1.5px solid #D9E3DC;border-radius:12px;background:#fff;color:#16301F;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer}#kxl .kxab:hover{border-color:#0F5A2E;background:#F4FAF6}#kxl .kxab svg{color:#5C6B66}#kxl .kxab.ok{border-color:#0F5A2E;background:#E8F2EB}#kxl .kxab.ok svg{color:#0F5A2E}
 #kxl .hint{font-size:13px;color:#B7791F;font-weight:600;margin:4px 0 0}#kxl .pv{white-space:pre-wrap;background:#F4FAF6;border:1px solid #D9E3DC;border-radius:10px;padding:12px 14px;font-size:13.5px;max-height:420px;overflow:auto}
 #kxl .kxt{display:flex;gap:6px;margin-bottom:6px}#kxl .kxt button{font:600 13.5px inherit;padding:7px 12px;border-radius:999px;border:1.5px solid #D9E3DC;background:#fff;color:#16301F}#kxl .kxt button.on{background:#0F5A2E;border-color:#0F5A2E;color:#fff}
 #kxsg{position:fixed;inset:0;z-index:10000;background:rgba(12,40,24,.45);display:flex;align-items:flex-start;justify-content:center;padding:60px 12px;overflow:auto}
@@ -419,12 +437,12 @@ async function nuevo(evSel){
   const evs = Object.keys(EVN), ev0 = evs.includes(evSel) ? evSel : evs[0], F = (id, t, h, sp) => `<label class="f"${sp ? ` style="grid-column:span ${sp}"` : ''}>${t}${h}</label>`, I = (id, ph, ty) => `<input id="${id}" placeholder="${ph || ''}"${ty ? ` type="${ty}"` : ''} autocomplete="off">`;
   pinta(`<div class="kxn" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px">
     ${F('', 'Evento', `<select id="kn_ev">${evs.map(k => `<option value="${esc(k)}"${k === ev0 ? ' selected' : ''}>${esc(EVN[k])}</option>`).join('')}</select>`)}
-    ${F('', 'Nombre (s)', I('kn_n', 'Nombre(s)'))}${F('', 'Apellido paterno', I('kn_ap'))}${F('', 'Apellido materno', I('kn_am'))}
-    ${F('', 'Fecha de nacimiento', I('kn_fn', '', 'date'))}${F('', 'Correo electrónico', I('kn_m', 'correo@ejemplo.com', 'email'))}${F('', 'Celular', I('kn_t', '10 dígitos', 'tel'))}
+    ${F('', 'Nombre (s)', I('kn_n'))}${F('', 'Apellido paterno', I('kn_ap'))}${F('', 'Apellido materno', I('kn_am'))}
+    ${F('', 'Fecha de nacimiento', I('kn_fn', '', 'date'))}${F('', 'Correo electrónico', I('kn_m', '', 'email'))}${F('', 'Celular', I('kn_t', '', 'tel'))}
     ${F('', 'Medio de contacto', `<select id="kn_med"><option value="">—</option><option>WhatsApp</option><option>Llamada</option><option>Correo</option></select>`)}
     ${F('', 'Servicio', `<select id="kn_sv"><option value="VUELO">Vuelo</option><option value="TRASLADO">Traslado</option><option value="LOCAL">Local</option><option value="POR SU CUENTA">Por su cuenta</option></select>`)}
-    ${F('', 'Perfil', `<input id="kn_p" value="${ev0 === 'agentes' ? 'Agente' : ev0 === 'promotores' ? 'Promotor' : ''}">`)}${F('', 'Promotoría', I('kn_pro'))}${F('', 'Zona', I('kn_z', 'Ej. Metro conurbado'))}
-    ${F('', 'Tipo de traslado', I('kn_tt', 'Ej. Autobús, auto propio'))}${F('', 'Estacionamiento', `<select id="kn_e"><option value="">—</option><option>SI</option><option>NO</option></select>`)}
+    ${F('', 'Perfil', `<input id="kn_p" value="${ev0 === 'agentes' ? 'Agente' : ev0 === 'promotores' ? 'Promotor' : ''}">`)}${F('', 'Promotoría', I('kn_pro'))}${F('', 'Zona', I('kn_z'))}
+    ${F('', 'Tipo de traslado', I('kn_tt'))}${F('', 'Estacionamiento', `<select id="kn_e"><option value="">—</option><option>SI</option><option>NO</option></select>`)}
     ${F('', 'Comentarios', `<input id="kn_c">`, 2)}</div>
     <div id="kn_err" class="kxe" hidden></div><div class="kxr"><button type="button" class="kxp2" id="kn_x">Cancelar</button><button type="button" class="kxp1" id="kn_ok">Ver vista previa</button></div>`);
   const $i = id => document.getElementById(id); $i('kn_n').focus(); $i('kn_x').onclick = cerrar;
@@ -456,19 +474,19 @@ function edPick(q, ev){
   document.querySelectorAll('#kxl [data-ev]').forEach(b => b.onclick = () => edPick('', b.dataset.ev));
   document.querySelectorAll('#kxl .picker [data-n]').forEach(b => b.onclick = () => edForm(b.dataset.n));
 }
-const vSplit = v => { const s = N(v); const a = AER.find(([k]) => k !== 'OTRA' && s.startsWith(k)); return a ? {a: a[0], n: s.slice(a[0].length).trim(), o: ''} : {a: s ? 'OTRA' : 'AEROMEXICO', n: (s.match(/(\d+)\s*$/) || [])[1] || '', o: s.replace(/\s*\d+\s*$/, '')}; };
+const vSplit = v => { const s = N(v); const a = AER.filter(([k]) => k !== 'OTRA' && (s === k || s.startsWith(k + ' '))).sort((p, q) => q[0].length - p[0].length)[0]; return a ? {a: a[0], n: s.slice(a[0].length).trim(), o: ''} : {a: s && !/^\d+$/.test(s) ? 'OTRA' : '', n: (s.match(/(\d+)\s*$/) || [])[1] || '', o: s.replace(/\s*\d+\s*$/, '')}; };
 function segHTML(sg, i){
   const v = vSplit(sg.v || ''), TR = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   return `<div class="seg" data-i="${i}"><div class="num">${i + 1}</div><div class="sgw">
     <div class="sg sg1"><div class="tp"><label><input type="radio" name="tp${i}" value="ida" ${sg.dir !== 'reg' ? 'checked' : ''}> Ida</label><label><input type="radio" name="tp${i}" value="reg" ${sg.dir === 'reg' ? 'checked' : ''}> Regreso</label></div>
     <label class="f">Fecha<input type="date" data-k="f" value="${esc(sg.f || '')}" min="2027-01-01" max="2027-12-31"></label>
-    <label class="f">Sale (0–24 h)<input data-k="s" value="${esc(sg.s || '')}" placeholder="07:35" inputmode="numeric" maxlength="5"></label>
-    <label class="f">Origen<input data-k="o" value="${esc(sg.o || '')}" placeholder="GDL" maxlength="3" style="text-transform:uppercase"></label>
-    <label class="f">Llega<input data-k="l" value="${esc(sg.l || '')}" placeholder="09:10" inputmode="numeric" maxlength="5"></label>
-    <label class="f">Destino<input data-k="d" value="${esc(sg.d || '')}" placeholder="MEX" maxlength="3" style="text-transform:uppercase"></label></div>
-    <div class="sg sg2"><label class="f">Aerolínea<select data-k="a">${AER.map(([k, t]) => `<option value="${k}" ${v.a === k ? 'selected' : ''}>${t}</option>`).join('')}</select></label>
-    <label class="f" data-otra style="${v.a === 'OTRA' ? '' : 'visibility:hidden'}">Nombre de la aerolínea<input data-k="ao" value="${esc(v.o)}" placeholder="Ej. UNITED"></label>
-    <label class="f">Vuelo<input data-k="n" value="${esc(v.n)}" placeholder="207" inputmode="numeric"></label>
+    <label class="f">Sale (0–24 h)<input data-k="s" value="${esc(sg.s || '')}" inputmode="numeric" maxlength="5"></label>
+    <label class="f">Origen<input data-k="o" value="${esc(sg.o || '')}" maxlength="3" style="text-transform:uppercase"></label>
+    <label class="f">Llega<input data-k="l" value="${esc(sg.l || '')}" inputmode="numeric" maxlength="5"></label>
+    <label class="f">Destino<input data-k="d" value="${esc(sg.d || '')}" maxlength="3" style="text-transform:uppercase"></label></div>
+    <div class="sg sg2"><label class="f">Aerolínea<select data-k="a"><option value="" ${v.a ? '' : 'selected'} disabled>Seleccionar aerolínea</option>${AER_G.map(([g, L]) => `<optgroup label="${g}">${L.map(([k, t]) => `<option value="${k}" ${v.a === k ? 'selected' : ''}>${t}</option>`).join('')}</optgroup>`).join('')}<option value="OTRA" ${v.a === 'OTRA' ? 'selected' : ''}>Otra (escribir a mano)</option></select></label>
+    <label class="f" data-otra style="${v.a === 'OTRA' ? '' : 'visibility:hidden'}">Nombre de la aerolínea<input data-k="ao" value="${esc(v.o)}"></label>
+    <label class="f">Vuelo<input data-k="n" value="${esc(v.n)}" inputmode="numeric"></label>
     <button type="button" class="gdsbtn sgb" data-sgb aria-expanded="false" title="Cargar este segmento desde el GDS">SEGMENTOS <b>GDS</b></button><button type="button" class="del" title="Quitar segmento" aria-label="Quitar segmento">${TR}</button></div></div></div>`;
 }
 function edForm(nombre, keep){
@@ -477,12 +495,17 @@ function edForm(nombre, keep){
   const segs = [['c1', 'ida'], ['ida', 'ida'], ['reg', 'reg'], ['c2', 'reg']].filter(([k]) => x[k]).map(([k, dir]) => Object.assign({dir}, x[k]));
   const ev = (x.ev || [])[0], E = (kox()[ev] || {}), notas = (x.notas || []).filter(n => n.k === 'ko').map(n => n.t).join('\n\n');
   const hsA = amt(x.hs), hsE = x.hsPag ? 'pag' : x.hsOk ? 'ok' : 'opc', Y = ED.y;
+  if(!x._ct) x._ct = {tel: ((ED.T.tel || {})[x.n] || ''), mail: ((ED.T.mail || {})[x.n] || '')};
+  if(!keep) ED.ct0 = Object.assign({}, x._ct);
   pinta(`<div class="kxs"><span>${esc(tcase(x.n))}</span><span>${esc(EVN[ev] || ev)}</span><span>${esc(x.rol || '')}</span></div>
+  <div class="kxac" role="group" aria-label="Itinerario"><button type="button" class="kxab" id="a_env" title="Enviar la invitación con su itinerario por WhatsApp">${ICO.env}<span>Enviar itinerario</span></button><button type="button" class="kxab" id="a_wa" title="Copiar el texto del WhatsApp sin abrir WhatsApp">${ICO.wa}<span>Copiar para WhatsApp</span></button><button type="button" class="kxab" id="a_ml" title="Copiar el correo de invitación con formato">${ICO.ml}<span>Copiar para correo</span></button></div>
+  <p class="kxm2" id="a_msg" style="margin:4px 0 0;min-height:18px;font-size:13px"></p>
+  <fieldset><legend>Datos de contacto</legend><div class="g g3"><label class="f">Correo electrónico<input id="e_mail" type="email" value="${esc(x._ct.mail)}" autocomplete="off"></label><label class="f">Celular<input id="e_tel" type="tel" value="${esc(x._ct.tel)}" inputmode="numeric" autocomplete="off"></label><label class="f">Fecha de nacimiento<input id="e_fn" type="date" value="${esc(x.fn || '')}"></label></div></fieldset>
   <div class="g g2"><label class="f">Estatus<select id="e_st">${STS().map(t => `<option ${N(t) === N(x.st) ? 'selected' : ''}>${esc(t)}</option>`).join('')}</select></label>
   <div><div class="kxm2" style="margin:0 0 4px;font-size:12.5px;font-weight:600">¿Cómo llega?</div><div class="chips" id="e_tipo">${TIPOS.map(([k, t]) => `<label><input type="radio" name="tipo" value="${k}" ${((x.tipo || 'vuelo') === 'vuelo' && x.vt ? 'vueter' : (x.tipo || 'vuelo')) === k ? 'checked' : ''}>${t}</label>`).join('')}</div></div></div>
   <fieldset data-show="vuelo vueter"><legend>Segmentos de vuelo</legend>
     <div class="g g3"><label class="f">PNR (clave de reserva)<input id="e_cl" value="${esc(x.cl || '')}" style="text-transform:uppercase"></label><label class="f">Clave de aerolínea (llegada)<input id="e_ci" value="${esc(x.ci || '')}" style="text-transform:uppercase"></label><label class="f">Clave de aerolínea (regreso)<input id="e_cr" value="${esc(x.cr || '')}" style="text-transform:uppercase"></label></div>
-    <div class="gdsbar"><p class="hint" style="margin:0">El formato de la hora es de 0 a 24 h (ej. 07:35, 18:47). Máximo 2 segmentos de ida y 2 de regreso.</p><button type="button" class="gdsbtn" id="e_gds" aria-expanded="false" hidden>SEGMENTOS <b>GDS</b></button></div>
+    <div class="gdsbar"><p class="hint" style="margin:0">La hora va en formato de 0 a 24 h: puedes escribirla con o sin dos puntos (0750 o 07:50). Máximo 2 segmentos de ida y 2 de regreso.</p><button type="button" class="gdsbtn" id="e_gds" aria-expanded="false" hidden>SEGMENTOS <b>GDS</b></button></div>
     <div id="e_gdsp" class="gdsp" hidden><div class="gdsh"><b>SEGMENTOS</b><span id="e_gdsn" class="gdsn"></span></div>
       <textarea id="e_gdst" spellcheck="false" placeholder=" 1  AM 701 N 20JAN 3 HMOMEX DK1  0605 0945  20JAN  E  0 7M8 R\n 2  AM 714 N 21JAN 4 MEXHMO DK1  2135 2335  21JAN  E  0 7M8 R"></textarea>
       <p class="kxm2" style="font-size:13px;margin:6px 0">Pega el itinerario tal como sale de <b>Sabre o Amadeus</b> (se ignoran las líneas de código compartido y <code>SEE RTSVC</code>). Acepta horas con A / P (418P → 16:18) o de 24 horas (1615), estatus como SS1 o HK1, y llegadas al día siguiente (+1 o #).</p>
@@ -490,18 +513,18 @@ function edForm(nombre, keep){
       <div class="kxr" style="margin-top:8px"><button type="button" class="kxp1" id="e_gdsok" disabled>Usar estos segmentos</button><button type="button" class="kxp2" id="e_gdsx">Borrar y pegar otra</button></div></div>
     <div id="e_segs">${segs.map(segHTML).join('')}</div>
     <div class="kxr" style="justify-content:flex-end;margin-top:4px"><button type="button" class="kxp2" id="e_add">＋ Agregar segmento</button></div>
-    <div class="g g4" style="margin-top:10px"><label class="f">Tarifa base<input id="e_tar" value="${Y.tarifa ? mx(Y.tarifa) : ''}" inputmode="decimal" placeholder="$0.00" data-mxn></label><label class="f">IVA<input id="e_iva" value="${Y.iva ? mx(Y.iva) : ''}" inputmode="decimal" placeholder="$0.00" data-mxn></label><label class="f">Otros imp. + TUA<input id="e_otr" value="${Y.otros ? mx(Y.otros) : ''}" inputmode="decimal" placeholder="$0.00" data-mxn></label><label class="f">Total del boleto<input id="e_tot" value="${Y.total ? mx(Y.total) : ''}" readonly style="background:#F4FAF6;font-weight:700"></label></div>
+    <div class="g g4" style="margin-top:10px"><label class="f">Tarifa base<input id="e_tar" value="${Y.tarifa ? mx(Y.tarifa) : ''}" inputmode="decimal" data-mxn></label><label class="f">IVA<input id="e_iva" value="${Y.iva ? mx(Y.iva) : ''}" inputmode="decimal" data-mxn></label><label class="f">Otros imp. + TUA<input id="e_otr" value="${Y.otros ? mx(Y.otros) : ''}" inputmode="decimal" data-mxn></label><label class="f">Total del boleto<input id="e_tot" value="${Y.total ? mx(Y.total) : ''}" readonly style="background:#F4FAF6;font-weight:700"></label></div>
     <div class="g g2" style="margin-top:10px"><div><div class="kxm2" style="margin:0 0 4px;font-size:12.5px;font-weight:600">Equipaje documentado</div><div class="chips">${[['', 'Preguntar al invitado'], ['si', 'Sí, una maleta 25 kg'], ['no', 'No requiere']].map(([k, t]) => `<label><input type="radio" name="eq" value="${k}" ${(x.eq || '') === k ? 'checked' : ''}>${t}</label>`).join('')}</div></div>
     <div><div class="kxm2" style="margin:0 0 4px;font-size:12.5px;font-weight:600">Pernocta por ruta (MetLife cubre hospedaje y traslados)</div><div class="chips"><label><input type="checkbox" id="e_pern" ${x.pr || x.pr2 ? 'checked' : ''}>Aplica según las fechas de sus vuelos</label></div>
-      <label class="f" style="margin-top:6px">Hotel de la noche extra al regreso (si es otro)<input id="e_ext" value="${esc(x.ext || '')}" placeholder="Hotel NH Terminal 2 (Aeropuerto CDMX)"></label></div></div>
+      <label class="f" style="margin-top:6px">Hotel de la noche extra al regreso (vacío = Hotel NH Terminal 2)<input id="e_ext" value="${esc(x.ext || '')}"></label></div></div>
   </fieldset>
-  <fieldset data-show="terrestre vueter"><legend>Traslado terrestre</legend><div class="g g2"><label class="f">Ciudad de origen<input id="e_cd" value="${esc(x.cd || '')}" placeholder="Ej. Metepec"></label><div class="kxm2" style="align-self:end">Si se deja vacía, la invitación le pide confirmar su ciudad de origen.<span class="vtn"><br><b>Vuelo + traslado:</b> aplica de su ciudad al aeropuerto (ida) y del aeropuerto a su ciudad (regreso), con las fechas de sus vuelos.</span></div></div></fieldset>
+  <fieldset data-show="terrestre vueter"><legend>Traslado terrestre</legend><div class="g g2"><label class="f">Ciudad de origen<input id="e_cd" value="${esc(x.cd || '')}"></label><div class="kxm2" style="align-self:end">Si se deja vacía, la invitación le pide confirmar su ciudad de origen.<span class="vtn"><br><b>Vuelo + traslado:</b> aplica de su ciudad al aeropuerto (ida) y del aeropuerto a su ciudad (regreso), con las fechas de sus vuelos.</span></div></div></fieldset>
   <fieldset data-show="local cuenta"><legend>Estacionamiento</legend><div class="chips"><label><input type="radio" name="est" value="1" ${x.est ? 'checked' : ''}>Incluido</label><label><input type="radio" name="est" value="0" ${x.est ? '' : 'checked'}>No aplica</label></div></fieldset>
   <fieldset data-show="vuelo vueter terrestre cuenta"><legend>Hospedaje</legend><div class="g g3">
     <div><div class="kxm2" style="margin:0 0 4px;font-size:12.5px;font-weight:600">Habitación</div><div class="chips"><label><input type="radio" name="hab" value="compartida" ${x.hab !== 'nocomp' ? 'checked' : ''}>Compartida</label><label><input type="radio" name="hab" value="nocomp" ${x.hab === 'nocomp' ? 'checked' : ''}>Prefiere no compartir</label></div></div>
-    <label class="f">Costo de habitación sencilla por noche<input id="e_hs" value="${mxn(hsA)}" inputmode="decimal" placeholder="Ej. $6,396.80"></label>
+    <label class="f">Costo de habitación sencilla por noche<input id="e_hs" value="${mxn(hsA)}" inputmode="decimal"></label>
     <div><div class="kxm2" style="margin:0 0 4px;font-size:12.5px;font-weight:600">Sencilla</div><div class="chips">${[['opc', 'Opcional'], ['ok', 'Confirmada (pago pendiente)'], ['pag', 'Pagada']].map(([k, t]) => `<label><input type="radio" name="hse" value="${k}" ${hsE === k ? 'checked' : ''}>${t}</label>`).join('')}</div></div></div></fieldset>
-  <fieldset><legend>Comentarios</legend><div class="g g2"><label class="f">Observación para el invitado (aparece en su invitación)<textarea id="e_obs" placeholder="Ej. Las noches fuera de las fechas del evento corren por su cuenta.">${esc(notas)}</textarea></label>
+  <fieldset><legend>Comentarios</legend><div class="g g2"><label class="f">Observación para el invitado (aparece en su invitación)<textarea id="e_obs">${esc(notas)}</textarea></label>
     <label class="f">Comentario interno (solo Staff)<textarea id="e_com">${esc(x.com || '')}</textarea></label></div></fieldset>
   <div id="e_err"></div>
   <div class="kxr"><button type="button" class="kxp1" id="e_pub">Guardar cambios</button><button type="button" class="kxp2" id="e_prev">Vista previa</button></div>
@@ -509,6 +532,7 @@ function edForm(nombre, keep){
   const $ = id => document.getElementById(id), box = $('e_segs');
   const showT = () => { const t = (document.querySelector('#kxl [name=tipo]:checked') || {}).value; document.querySelectorAll('#kxl fieldset[data-show]').forEach(f => f.style.display = f.dataset.show.split(' ').includes(t) ? '' : 'none'); document.querySelectorAll('#kxl .vtn').forEach(z => z.style.display = t === 'vueter' ? '' : 'none'); };
   document.querySelectorAll('#kxl [name=tipo]').forEach(r => r.onchange = showT); showT();
+  edAcciones(x);
   const tot = () => { const t = num($('e_tar').value) + num($('e_iva').value) + num($('e_otr').value); $('e_tot').value = t ? mx(t) : ''; };
   ['e_tar', 'e_iva', 'e_otr'].forEach(k => { const el = $(k); el.oninput = tot; /* formato MXN: al escribir se ve el número, al salir del campo se ve $6,420.00 */
     el.onfocus = () => { const n = num(el.value); el.value = n ? String(n) : ''; setTimeout(() => el.select(), 0); };
@@ -517,7 +541,7 @@ function edForm(nombre, keep){
   const wire = () => box.querySelectorAll('.seg').forEach((sg, i) => { sg.querySelector('.num').textContent = i + 1; sg.querySelector('.del').onclick = () => { sg.remove(); wire(); };
     sg.querySelector('[data-k=a]').onchange = e => sg.querySelector('[data-otra]').style.visibility = e.target.value === 'OTRA' ? 'visible' : 'hidden';
     sg.querySelector('[data-sgb]').onclick = () => sgGds(sg, i);
-    sg.querySelectorAll('[data-k=s],[data-k=l]').forEach(t => t.onblur = () => { const k = t.value.replace(/\D/g, ''); if(k.length >= 3){ const h = k.slice(0, k.length - 2), mm = k.slice(-2); t.value = p2(+h) + ':' + mm; } }); });
+    sg.querySelectorAll('[data-k=s],[data-k=l]').forEach(t => t.onblur = () => { const k = t.value.replace(/\D/g, ''); if(k.length >= 3 && k.length <= 4){ const h = +k.slice(0, k.length - 2), mm = k.slice(-2); t.value = h <= 23 && +mm <= 59 ? p2(h) + ':' + mm : t.value; } else if(k.length && k.length <= 2 && +k <= 23) t.value = p2(+k) + ':00'; }); });
   const XS = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>';
   const sgGds = (sg, i) => { const old = $('kxsg'); if(old) old.remove();
     $('kxl').insertAdjacentHTML('beforeend', `<div id="kxsg" role="dialog" aria-modal="true" aria-label="Segmento ${i + 1} desde GDS"><div class="sgm">
@@ -576,6 +600,32 @@ function edForm(nombre, keep){
       $('kxm').innerHTML = `Cambios: ${ch.map(esc).join(' · ')}`; edPublicar(x, y, ch.length);
     }catch(err){ $('e_err').innerHTML = `<div class="kxe">${esc(err.message)}</div>`; } };
 }
+/* Botones de itinerario dentro de Editar invitado: los mismos textos que los botones de la lista (información guardada) */
+const ICO = {env: '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5" stroke="currentColor" stroke-width="1.8" fill="none"/><path d="M11 18h2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>',
+  wa: '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 4v-4H6.5A2.5 2.5 0 0 1 4 13.5z" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linejoin="round"/><path d="M8.5 9.5h7M8.5 12.5h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>',
+  ml: '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5" stroke="currentColor" stroke-width="1.8" fill="none"/><path d="M4 7l8 6 8-6" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>'};
+function edAcciones(x){
+  const $ = id => document.getElementById(id), msg = t => { const m = $('a_msg'); if(m) m.innerHTML = t; };
+  const fila = () => { try{ /* global DATA */ return DATA.find(r => r.n === x.n && !r.staff) || null; }catch(e){ return null; } };
+  const sinFila = () => msg('<span style="color:#B3261E">Guarda primero al invitado y recarga Staff para usar estos botones.</span>');
+  const marca = b => { b.classList.add('ok'); setTimeout(() => b.classList.remove('ok'), 1800); };
+  const copiaTxt = (t, ok) => { const f = () => { const a = document.createElement('textarea'); a.value = t; document.body.appendChild(a); a.select(); try{ document.execCommand('copy'); ok(); }catch(e){} a.remove(); };
+    try{ navigator.clipboard.writeText(t).then(ok, f); }catch(e){ f(); } };
+  $('a_env').onclick = () => { const r = fila(); if(!r) return sinFila(); const tel = ($('e_tel').value || '').replace(/\D/g, '').slice(-10);
+    if(tel.length !== 10) return msg('<span style="color:#B3261E">Escribe un celular de 10 dígitos para enviar el itinerario.</span>');
+    let t = ''; try{ /* global invWa */ t = invWa(r); }catch(e){ return msg('<span style="color:#B3261E">No se pudo armar el texto de la invitación.</span>'); }
+    window.open(`https://wa.me/52${tel}?text=${encodeURIComponent(t)}`, '_blank', 'noopener'); marca($('a_env'));
+    msg(`Se abrió WhatsApp con la invitación de <b>${esc(tcase(x.n))}</b>.`); };
+  $('a_wa').onclick = () => { const r = fila(); if(!r) return sinFila(); let t = '';
+    try{ t = root.KO && root.KO.waSeg ? root.KO.waSeg(r) : invWa(r); }catch(e){ return msg('<span style="color:#B3261E">No se pudo armar el texto de WhatsApp.</span>'); }
+    copiaTxt(t, () => { marca($('a_wa')); msg(`<b>Texto de WhatsApp copiado</b> (${(t.length + (t.match(/\n/g) || []).length).toLocaleString('es-MX')} caracteres). Pégalo en el chat del invitado.`); }); };
+  $('a_ml').onclick = () => { const r = fila(); if(!r) return sinFila(); let asunto = ''; try{ /* global invAsunto */ asunto = invAsunto(r); }catch(e){}
+    const ok = () => { marca($('a_ml')); msg(`<b>Correo de invitación copiado con formato.</b> Pégalo en el cuerpo del correo.${asunto ? ` Asunto sugerido: <b>${esc(asunto)}</b>` : ''}`); };
+    let plano = ''; try{ /* global invTxt */ plano = invTxt(r); }catch(e){ return msg('<span style="color:#B3261E">No se pudo armar el correo de invitación.</span>'); }
+    try{ /* global vueloPropPNG, invHTML */ const html = Promise.resolve().then(() => vueloPropPNG(r)).catch(() => '').then(v => new Blob([invHTML(r, v)], {type: 'text/html'}));
+      navigator.clipboard.write([new ClipboardItem({'text/html': html, 'text/plain': new Blob([plano], {type: 'text/plain'})})]).then(ok, () => copiaTxt(plano, ok)); }
+    catch(e){ copiaTxt(plano, ok); } };
+}
 function edLeer(){
   const x = JSON.parse(JSON.stringify(ED.x)), y = JSON.parse(JSON.stringify(ED.y)), $ = id => document.getElementById(id), q = s => document.querySelector('#kxl ' + s);
   const ev = (x.ev || [])[0], E = kox()[ev] || {};
@@ -586,6 +636,7 @@ function edLeer(){
     const segs = [...document.querySelectorAll('#kxl .seg')].map((sg, i) => { const g = k => (sg.querySelector(`[data-k=${k}]`) || {}).value || '';
       const dir = (sg.querySelector(`[name=tp${sg.dataset.i}]:checked`) || {}).value || 'ida', a = g('a'), aer = a === 'OTRA' ? N(g('ao')) : a;
       const sgm = {dir, f: g('f'), s: hora(g('s')), l: hora(g('l')), o: N(g('o')), d: N(g('d')), v: (aer + ' ' + g('n').replace(/\D/g, '')).trim()};
+      if(!a) throw new Error(`Segmento ${i + 1}: selecciona la aerolínea (o elige "Otra" y escríbela).`); if(a === 'OTRA' && !N(g('ao'))) throw new Error(`Segmento ${i + 1}: escribe el nombre de la aerolínea.`);
       const falta = ['f', 's', 'l', 'o', 'd'].filter(k => !sgm[k]); if(falta.length || !g('n')) throw new Error(`Segmento ${i + 1}: completa fecha, horas, origen, destino y número de vuelo.`);
       if(!/^[A-Z]{3}$/.test(sgm.o) || !/^[A-Z]{3}$/.test(sgm.d)) throw new Error(`Segmento ${i + 1}: origen y destino van con el código de 3 letras del aeropuerto (ej. GDL, MEX).`);
       return sgm; });
@@ -608,6 +659,10 @@ function edLeer(){
   const obs = $('e_obs').value.split(/\n\s*\n/).map(t => t.trim()).filter(Boolean);
   x.notas = (x.notas || []).filter(n => n.k !== 'ko').concat(obs.map(t => ({k: 'ko', t})));
   x.com = $('e_com').value.trim();
+  const tel = ($('e_tel').value || '').replace(/\D/g, ''), mail = ($('e_mail').value || '').trim().toLowerCase(), fn = $('e_fn').value;
+  if(tel && tel.length < 10) throw new Error('El celular debe tener 10 dígitos.');
+  if(mail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)) throw new Error('Revisa el correo electrónico.');
+  x._ct = {tel: tel.slice(-10), mail}; if(fn) x.fn = fn; else delete x.fn;
   y.st = x.st; y.tipo = x.tipo;
   return {x, y};
 }
@@ -615,6 +670,10 @@ function edCambios(a, b, ya, yb){
   const ch = [], F = {st: 'Estatus', tipo: 'Cómo llega', cl: 'PNR', ci: 'Clave de aerolínea (llegada)', cr: 'Clave de aerolínea (regreso)', cd: 'Ciudad de origen', hab: 'Habitación', eq: 'Equipaje documentado', est: 'Estacionamiento', ext: 'Hotel de la noche extra', com: 'Comentario interno'};
   for(const k of ['c1', 'ida', 'reg', 'c2']) if(!legEq(a[k], b[k])) ch.push(`${LEGN[k]}: ${legTxt(a[k])} → ${legTxt(b[k])}`);
   for(const [k, t] of Object.entries(F)) if(String(a[k] == null ? '' : a[k]) !== String(b[k] == null ? '' : b[k])) ch.push(`${t}: ${a[k] === '' || a[k] == null ? '—' : a[k]} → ${b[k] === '' || b[k] == null ? '—' : b[k]}`);
+  const c0 = ED.ct0 || {}, c1 = b._ct || c0;
+  if((c0.mail || '') !== (c1.mail || '')) ch.push(`Correo: ${c0.mail || '—'} → ${c1.mail || '—'}`);
+  if((c0.tel || '') !== (c1.tel || '')) ch.push(`Celular: ${c0.tel || '—'} → ${c1.tel || '—'}`);
+  if((a.fn || '') !== (b.fn || '')) ch.push(`Fecha de nacimiento: ${a.fn ? fcorta(a.fn) : '—'} → ${b.fn ? fcorta(b.fn) : '—'}`);
   if(!!a.vt !== !!b.vt) ch.push(`Traslado terrestre adicional (su ciudad ↔ aeropuerto): ${b.vt ? 'sí aplica' : 'no aplica'}`);
   if((a.pr || '') !== (b.pr || '') || (a.pr2 || '') !== (b.pr2 || '')) ch.push(`Pernocta por ruta: ${b.pr || b.pr2 ? [b.pr && 'llega ' + fcorta(b.pr), b.pr2 && 'regresa ' + fcorta(b.pr2)].filter(Boolean).join(' · ') : 'no aplica'}`);
   if(String(a.hs || '') !== String(b.hs || '') || !!a.hsOk !== !!b.hsOk || !!a.hsPag !== !!b.hsPag) ch.push(`Habitación sencilla: ${b.hs ? mx(amt(b.hs)) + ' por noche · ' + (b.hsPag ? 'pagada' : b.hsOk ? 'confirmada, pago pendiente' : 'opcional') : 'sin costo'}`);
@@ -652,7 +711,9 @@ async function edPublicar(x, y, n){
       const j = R.rep.filas.findIndex(r => N(r.n) === N(x.n)), yr = j >= 0 ? R.rep.filas[j] : {};
       if(d.rev !== ED.rev && ED.nuevo !== x.n && (!igual(T.filas[i], ED.orig) || CAMPOS.some(k => !igual(yr[k], (ED.origR || {})[k]))))
         throw new Error('Otra persona guardó cambios en este mismo invitado mientras editabas. Cierra y vuelve a abrirlo para ver lo más reciente.');
-      T.filas[i] = x;
+      const ct = x._ct, xs = Object.assign({}, x); delete xs._ct;
+      if(ct){ T.tel = T.tel || {}; T.mail = T.mail || {}; if(ct.tel) T.tel[x.n] = ct.tel; else delete T.tel[x.n]; if(ct.mail) T.mail[x.n] = ct.mail; else delete T.mail[x.n]; }
+      T.filas[i] = xs;
       if(j >= 0) Object.assign(R.rep.filas[j], {st: y.st, tipo: y.tipo, tarifa: y.tarifa, iva: y.iva, otros: y.otros, total: y.total}); else R.rep.filas.push(Object.assign({n: x.n, ev: x.ev, rol: x.rol}, y));
       catAll(T, R);
       out = await armar(d, T, R, pw); out.via = 'staff-manual';
@@ -663,7 +724,8 @@ async function edPublicar(x, y, n){
       ED.rev = j2.rev; break;
     }
     pinta(`<div class="kxo"><b>Guardado.</b> ${esc(tcase(x.n))}: ${n} cambio${n === 1 ? '' : 's'} · ${esc(out.actualizado)}.</div><div class="kxr"><button class="kxp1" id="kxrl">Recargar Staff</button></div>`);
-    document.getElementById('kxrl').onclick = () => location.reload();
+    document.getElementById('kxrl').textContent = 'Recargar y volver al invitado';
+    document.getElementById('kxrl').onclick = () => root.KOVOLVER ? root.KOVOLVER(x.n) : location.reload();
   }catch(err){ b.disabled = false; m.innerHTML = `<span style="color:#B3261E">${esc(err.message || String(err))}</span>`; }
 }
 root.KOXL = {abrir, editar, nuevo};
