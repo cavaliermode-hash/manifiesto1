@@ -3081,7 +3081,7 @@ function llegaDe(r){
 const rolVer = rol => /^staff/i.test(rol || '') ? 'STAFF' + (/INSPECCI/i.test(rol) ? ' · VISITA DE INSPECCIÓN' : '') : String(rol || ''); // staff sin distinguir agencia o MetLife
 const TIPO_L = {vuelo:'Vuelo', local:'Local', terrestre:'Traslado terrestre', cuenta:'Terrestre por su cuenta'};
 const fnTag = r => { const f = r && (r.fn || ((typeof DATA !== 'undefined' && DATA.find(d => d.n === r.n)) || {}).fn); return f ? `<span class="rtag fntag" title="Fecha de nacimiento">Nac. ${esc(f.split('-').reverse().join('/'))}</span>` : ''; };
-const rolTag = (rol, r) => (rol ? `<span class="rtag">${esc(rolVer(rol).toUpperCase())}</span>` : '') + tipoTag(r) + fnTag(r);
+const rolTag = (rol, r) => (rol ? `<span class="rtag">${esc(rolVer(rol).toUpperCase())}</span>` : '') + tipoTag(r);
 const tipoTag = r => { if(!r) return ''; const t = r.tipo || ((typeof DATA !== 'undefined' && DATA.find(d => d.n === r.n)) || {}).tipo; return TIPO_L[t] ? `<span class="rtag ttag ttag-${t}">${TIPO_L[t]}</span>` : ''; };
 document.addEventListener('click', e => { const b = e.target.closest('[data-ncp]'); if(!b) return; e.stopPropagation(); const n = b.dataset.ncp, ok = () => { b.textContent = '✓'; setTimeout(() => b.textContent = '📋', 1400); };
   Promise.resolve().then(() => navigator.clipboard.writeText(n)).then(ok).catch(() => { const ta = document.createElement('textarea'); ta.value = n; document.body.appendChild(ta); ta.select(); try{ document.execCommand('copy'); ok(); }catch(err){} ta.remove(); }); });
@@ -3838,7 +3838,7 @@ $('#creset').addEventListener('click', async () => {
   window.addEventListener('resize', setH);
   if(window.ResizeObserver) new ResizeObserver(setH).observe(h); setH(); requestAnimationFrame(setH);
 })();
-const APP_V = 805;
+const APP_V = 810;
 const PIN_KEY = 'manifiesto-pin';
 const OPEN_PIN = 'abierto'; // acceso abierto: la página ya no pide PIN. Para volver a pedirlo, dejar vacío ('').
 try{ localStorage.removeItem(PIN_KEY); }catch(e){}
@@ -4625,12 +4625,14 @@ const koConfTxt = (r, e) => { const L = [], x = kXr(r, e), t = kTipo(r), legs = 
   L.push('', 'Importante.- ' + (t === 'loc' ? `Le recordamos que su registro es el ${x.reg.charAt(0).toLowerCase() + x.reg.slice(1)} en el ${e.sede}.` : KMET(x)), '', KBYE(r, e), '', CFG.firma || '');
   return L.join('\n'); };
 /* Reporte del .com separado por evento: KO Promotores / KO Agentes, cada uno con sus nombres y totales (quien va a los dos aparece en cada evento) */
-{ let REV = 'promotores'; const evOf = x => (x.ev && x.ev.length ? x.ev : ['promotores']);
+{ let REV = 'promotores'; const evOf = x => (x.rp && x.rp.length ? x.rp : x.ev && x.ev.length ? x.ev : ['promotores']); /* rp: reportes (Excel) donde aparece; cada reporte cuenta solo a los suyos */
   const rr0 = repRender;
   repRender = function(){ if(!REP || !REP.filas) return rr0();
     if(!REP._all) REP._all = REP.filas; const all = REP._all;
     if(REV && !EVK.some(e => e.k === REV)) REV = EVK[0].k;
-    REP.filas = REV ? all.filter(x => evOf(x).includes(REV)) : all; rr0();
+    /* cada evento con los montos de su propio reporte (x.cs[evento]); sin desglose, quien va a varios eventos no suma el mismo boleto dos veces */
+    const csEv = x => { const c = x.cs ? (x.cs[REV] || {tarifa: 0, iva: 0, otros: 0, total: 0}) : evOf(x).length > 1 && evOf(x)[0] !== REV ? {tarifa: 0, iva: 0, otros: 0, total: 0} : null; return c ? Object.assign({}, x, c) : x; };
+    REP.filas = REV ? all.filter(x => evOf(x).includes(REV)).map(csEv) : all; rr0();
     const el = $('#rout'); if(!el) return; const cnt = k => all.filter(x => evOf(x).includes(k)).length, amb = all.filter(x => evOf(x).length > 1).length;
     if(!REV || !EVK.some(e => e.k === REV)) REV = EVK[0].k;
     const opts = EVK.map(e => [e.k, e.n + ' 2027', cnt(e.k), e.d]); /* todos los eventos y grupos del Panel, aunque aún no tengan invitados */
@@ -4640,7 +4642,7 @@ const koConfTxt = (r, e) => { const L = [], x = kXr(r, e), t = kTipo(r), legs = 
   window.KO.rev = () => REV; window.KO.revEv = () => EVK.find(e => e.k === REV);
 }
 /* Staff y /telemarketing del .com separados por evento: cada sección muestra solo los invitados del evento elegido */
-{ let SEV = (k => EVK.some(e => e.k === k) ? k : EVK[0].k)((new URLSearchParams(location.search).get('sev') || '').toLowerCase()), ALL = null; /* ?sev=wsg abre directo esa pestaña */ const evOf = x => (x.ev && x.ev.length ? x.ev : ['promotores']);
+{ let SEV = (k => EVK.some(e => e.k === k) ? k : EVK[0].k)((new URLSearchParams(location.search).get('sev') || '').toLowerCase()), ALL = null; /* ?sev=wsg abre directo esa pestaña */ const evOf = x => (x.rp && x.rp.length ? x.rp : x.ev && x.ev.length ? x.ev : ['promotores']); /* rp: Excel donde aparece; cada evento muestra y cuenta solo a los suyos */
   const ct0 = ctlTab;
   window.KOSEV = () => SEV;
   window.KORENOM = () => { try{ if(!EVK.some(e => e.k === SEV)) SEV = EVK[0].k; if(typeof CTL !== 'undefined' && CTL.tab && (ALL || CTL.tab === 'rep')) ctlTab(CTL.tab); else if(typeof repRender === 'function' && document.querySelector('#rout .korev')) repRender(); }catch(e){} };
